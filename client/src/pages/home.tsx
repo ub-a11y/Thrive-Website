@@ -34,49 +34,73 @@ export default function Home() {
       <section className="relative h-screen min-h-[800px] flex items-center justify-center overflow-hidden">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0 z-0">
-          <img
-            src={heroBg}
-            alt="Luxury Clinic"
-            className="w-full h-full object-cover scale-105"
-          />
-          <div className="absolute inset-0 bg-primary/40 mix-blend-multiply" />
-          <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-black/20" />
+          <motion.div 
+            initial={{ scale: 1.1 }}
+            animate={{ scale: 1.05 }}
+            transition={{ duration: 10, repeat: Infinity, repeatType: "reverse", ease: "linear" }}
+            className="w-full h-full"
+          >
+            <img
+              src={heroBg}
+              alt="Luxury Clinic"
+              className="w-full h-full object-cover"
+            />
+          </motion.div>
+          
+          {/* Layered Overlays for Depth and Readability */}
+          <div className="absolute inset-0 bg-primary/60 mix-blend-multiply" />
+          <div className="absolute inset-0 bg-black/40" /> {/* Added black overlay for better text pop */}
+          <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/50 to-transparent opacity-90" />
         </div>
 
-        <div className="relative z-10 container mx-auto px-6 text-center text-white max-w-4xl">
+        <div className="relative z-10 container mx-auto px-6 text-center text-white max-w-5xl">
           <motion.div
             initial="hidden"
             animate="visible"
             variants={staggerContainer}
-            className="space-y-8"
+            className="space-y-10"
           >
-            <motion.div variants={fadeIn}>
-              <span className="inline-block py-1 px-3 border border-secondary/50 rounded-full text-[10px] uppercase tracking-[0.2em] text-secondary font-heading mb-4 backdrop-blur-sm bg-primary/10">
-                Exclusive Concierge Medicine
-              </span>
+            <motion.div variants={fadeIn} className="flex justify-center">
+              <div className="flex items-center gap-3 px-4 py-1.5 border border-white/20 rounded-full backdrop-blur-md bg-white/5">
+                <Star size={12} className="text-secondary fill-secondary" />
+                <span className="text-[11px] uppercase tracking-[0.25em] text-white/90 font-heading font-medium">
+                  Exclusive Concierge Medicine
+                </span>
+                <Star size={12} className="text-secondary fill-secondary" />
+              </div>
             </motion.div>
             
             <motion.h1
               variants={fadeIn}
-              className="text-5xl md:text-7xl lg:text-8xl font-serif font-medium leading-[1.1] text-white drop-shadow-lg"
+              className="text-5xl md:text-7xl lg:text-8xl font-serif font-medium leading-[1.05] text-white drop-shadow-2xl tracking-tight"
             >
-              Your Health, <br />
-              <span className="text-secondary italic">Masterfully Curated.</span>
+              The Art of <br />
+              <span className="text-secondary/90 italic font-light">Living Well.</span>
             </motion.h1>
 
             <motion.p
               variants={fadeIn}
-              className="text-lg md:text-xl font-light text-white/90 max-w-2xl mx-auto leading-relaxed"
+              className="text-lg md:text-xl font-light text-white/80 max-w-2xl mx-auto leading-relaxed font-sans"
             >
-              Experience the pinnacle of personalized healthcare. We combine world-class medical expertise with the attentive service of a luxury concierge.
+              Your health is your ultimate asset. We curate a bespoke medical experience that blends world-class clinical precision with the grace of hospitality.
             </motion.p>
 
-            <motion.div variants={fadeIn} className="pt-8">
+            <motion.div variants={fadeIn} className="pt-10 flex flex-col md:flex-row items-center justify-center gap-6">
               <a
                 href="#contact"
-                className="inline-flex items-center gap-3 bg-secondary hover:bg-white text-primary px-10 py-4 font-heading text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-[0_0_20px_rgba(201,169,110,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]"
+                className="group relative px-10 py-4 bg-secondary text-primary font-heading text-xs font-bold uppercase tracking-widest overflow-hidden transition-all duration-300 hover:shadow-[0_0_40px_rgba(201,169,110,0.4)]"
               >
-                Begin Your Journey <ArrowRight size={16} />
+                <span className="relative z-10 flex items-center gap-3">
+                  Begin Membership <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                </span>
+                <div className="absolute inset-0 bg-white transform scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300 ease-out" />
+              </a>
+              
+              <a 
+                href="#philosophy"
+                className="text-white/80 hover:text-white font-heading text-xs uppercase tracking-widest border-b border-transparent hover:border-white/50 transition-all pb-1"
+              >
+                Discover Our Philosophy
               </a>
             </motion.div>
           </motion.div>
