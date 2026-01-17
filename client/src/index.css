@@ -34,33 +34,33 @@
 
 :root {
   /* 
-    Primary #1A3A52 (Deep Navy) -> HSL(206, 52%, 21%)
-    Secondary #C9A96E (Champagne Gold) -> HSL(39, 47%, 61%)
-    Background #F8F6F3 (Warm Cream) -> HSL(36, 33%, 96%)
-    Foreground #2C2C2C (Charcoal) -> HSL(0, 0%, 17%)
-    Highlight #8B7355 (Muted Bronze) -> HSL(33, 24%, 44%)
+    Primary #1D5536 (Thrive Green) -> HSL(147, 49%, 22%)
+    Secondary #C9A96E (Champagne Gold/Luxury Accent) -> HSL(39, 47%, 61%) 
+    Background #FFFFFF (Pure White) -> HSL(0, 0%, 100%)
+    Foreground #184A38 (Darker Green/Text) -> HSL(158, 51%, 19%)
+    Muted Background #F5F9F7 (Very light green tint) -> HSL(150, 20%, 97%)
   */
 
-  --background: 36 33% 96%;
-  --foreground: 206 52% 21%; /* Deep navy for text feels richer than black */
+  --background: 0 0% 100%;
+  --foreground: 158 51% 19%;
 
-  --primary: 206 52% 21%;
-  --primary-foreground: 39 47% 61%; /* Gold text on navy buttons */
+  --primary: 147 49% 22%;
+  --primary-foreground: 39 47% 61%; /* Gold text on green looks very premium */
 
   --secondary: 39 47% 61%;
-  --secondary-foreground: 206 52% 21%;
+  --secondary-foreground: 147 49% 22%;
 
-  --muted: 36 20% 90%;
-  --muted-foreground: 206 20% 40%;
+  --muted: 150 20% 97%;
+  --muted-foreground: 158 30% 40%;
 
-  --accent: 33 24% 44%;
-  --accent-foreground: 36 33% 96%;
+  --accent: 158 51% 19%;
+  --accent-foreground: 0 0% 100%;
 
   --card: 0 0% 100%;
-  --card-foreground: 206 52% 21%;
+  --card-foreground: 158 51% 19%;
 
   --border: 39 47% 61%; /* Gold borders */
-  --input: 36 20% 85%;
+  --input: 150 20% 90%;
   
   --radius: 0.5rem;
 }

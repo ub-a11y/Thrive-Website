@@ -1,0 +1,114 @@
+{
+  "colorScheme": "light",
+  "fonts": [
+    {
+      "family": "Poppins",
+      "count": 77
+    },
+    {
+      "family": "Afacad",
+      "count": 43
+    },
+    {
+      "family": "sans-serif",
+      "count": 38
+    },
+    {
+      "family": "afacad",
+      "count": 12
+    },
+    {
+      "family": "Arial",
+      "count": 12
+    },
+    {
+      "family": "-apple-system",
+      "count": 2
+    },
+    {
+      "family": "BlinkMacSystemFont",
+      "count": 2
+    },
+    {
+      "family": "Segoe UI",
+      "count": 2
+    },
+    {
+      "family": "Roboto",
+      "count": 2
+    },
+    {
+      "family": "Oxygen-Sans",
+      "count": 2
+    }
+  ],
+  "colors": {
+    "primary": "#1D5536",
+    "accent": "#184A38",
+    "background": "#FFFFFF",
+    "textPrimary": "#184A38",
+    "link": "#184A38"
+  },
+  "typography": {
+    "fontFamilies": {
+      "primary": "Poppins",
+      "heading": "Poppins"
+    },
+    "fontStacks": {
+      "body": [
+        "Poppins",
+        "sans-serif"
+      ],
+      "heading": [
+        "Poppins",
+        "sans-serif"
+      ],
+      "paragraph": [
+        "Afacad",
+        "Poppins"
+      ]
+    },
+    "fontSizes": {
+      "h1": "14px",
+      "h2": "30.8px",
+      "body": "16px"
+    }
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "borderRadius": "8px"
+  },
+  "components": {},
+  "images": {
+    "logo": "https://thrivedoctor.health/wp-content/uploads/2020/12/Blue-and-Black-Minimalist-Brand-Logo-3-e1764665337569.png",
+    "favicon": "https://thrivedoctor.health/wp-content/uploads/2025/12/Blue-and-Black-Minimalist-Brand-Logo-4.png",
+    "ogImage": null
+  },
+  "__framework_hints": [
+    "WordPress 6.8.3",
+    "bootstrap"
+  ],
+  "__llm_logo_reasoning": {
+    "selectedIndex": 0,
+    "reasoning": "Strong indicators: header logo linking to homepage, header location, visible, top-left position, src contains logo, reasonable size. Score: 105 (clear winner by 55 points)",
+    "confidence": 0.9
+  },
+  "__llm_button_reasoning": {
+    "primary": {
+      "index": -1,
+      "text": "N/A",
+      "reasoning": "LLM failed"
+    },
+    "secondary": {
+      "index": -1,
+      "text": "N/A",
+      "reasoning": "LLM failed"
+    },
+    "confidence": 0
+  },
+  "confidence": {
+    "buttons": 0,
+    "colors": 0,
+    "overall": 0
+  }
+}
