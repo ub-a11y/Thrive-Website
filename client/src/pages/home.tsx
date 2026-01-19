@@ -1,4 +1,5 @@
 import { Layout } from "@/components/layout";
+import { ConsultationForm } from "@/components/consultation-form";
 import { motion } from "framer-motion";
 import { 
   ArrowRight, 
@@ -36,8 +37,7 @@ const fadeIn = {
     opacity: 1, 
     y: 0, 
     transition: { 
-      duration: 0.8,
-      ease: [0.22, 1, 0.36, 1]
+      duration: 0.8
     } 
   },
 };
@@ -522,27 +522,42 @@ export default function Home() {
       </section>
 
       {/* BOOKING / CTA SECTION */}
-      <section id="booking" className="py-24 bg-[#1D5536] relative overflow-hidden text-white">
+      <section id="booking" className="py-24 bg-[#1D5536] relative overflow-hidden">
          <div className="absolute inset-0 bg-grid-white opacity-[0.05]" />
          <div className="absolute inset-0 opacity-20 bg-gradient-to-r from-black/50 to-transparent" />
         
-        <div className="container mx-auto px-6 relative z-10 text-center max-w-3xl">
-          <div className="inline-block border border-white/20 px-4 py-1 rounded-full bg-white/5 backdrop-blur-sm mb-8">
-            <span className="text-[10px] font-mono text-secondary uppercase tracking-widest animate-pulse">● Accepting New Clients</span>
-          </div>
-          
-          <h3 className="text-5xl md:text-6xl font-serif mb-8 leading-tight">Ready to Engineer <br/> Your Future?</h3>
-          <p className="text-white/80 text-lg leading-relaxed mb-10 max-w-xl mx-auto">
-            Book a complimentary 30-minute strategy call. We'll map your priorities, assess risks, and identify your biggest opportunities for optimization.
-          </p>
-          
-          <div className="flex flex-col md:flex-row gap-6 justify-center">
-            <button className="px-10 py-4 bg-secondary text-primary font-heading text-xs font-bold uppercase tracking-widest hover:bg-white transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-1">
-              Book Strategy Call
-            </button>
-            <button className="px-10 py-4 border border-white/20 text-white font-heading text-xs font-bold uppercase tracking-widest hover:bg-white/10 transition-all duration-300 backdrop-blur-sm">
-              View Membership Tiers
-            </button>
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-5xl mx-auto bg-white shadow-2xl overflow-hidden flex flex-col md:flex-row">
+            <div className="md:w-5/12 bg-[#1D5536] text-white p-12 flex flex-col justify-between border-r border-secondary/10">
+              <div>
+                <div className="inline-block border border-white/20 px-3 py-1 rounded-full bg-white/5 backdrop-blur-sm mb-6">
+                  <span className="text-[10px] font-mono text-secondary uppercase tracking-widest">● Live Intake</span>
+                </div>
+                
+                <h3 className="font-serif text-4xl mb-6 leading-tight">Book Your Strategy Call</h3>
+                <p className="text-white/70 mb-8 text-sm leading-relaxed">
+                  Complimentary 30-minute consultation. We'll map your priorities, assess key risks, and identify your biggest opportunities for biological optimization.
+                </p>
+                
+                <div className="space-y-6">
+                  <div>
+                    <h4 className="font-mono text-[10px] font-bold uppercase text-secondary mb-2">Location</h4>
+                    <p className="text-white/80 text-sm">Video Consultation<br/>London-Based Doctors</p>
+                  </div>
+                  <div>
+                    <h4 className="font-mono text-[10px] font-bold uppercase text-secondary mb-2">Response Time</h4>
+                    <p className="text-white/80 text-sm">Within 24 Hours</p>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-12 pt-8 border-t border-white/10">
+                <p className="font-serif italic text-white/60 text-sm">"Your health is your ultimate currency."</p>
+              </div>
+            </div>
+
+            <div className="md:w-7/12 p-12 bg-white">
+              <ConsultationForm />
+            </div>
           </div>
         </div>
       </section>

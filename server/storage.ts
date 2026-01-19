@@ -1,38 +1,55 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { eq, desc } from "drizzle-orm";
+import pg from "pg";
+import { 
+  type User, 
+  type InsertUser, 
+  users,
+  type ConsultationRequest,
+  type InsertConsultationRequest,
+  consultationRequests
+} from "@shared/schema";
 
-// modify the interface with any CRUD methods
-// you might need
+const { Pool } = pg;
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  createConsultationRequest(request: InsertConsultationRequest): Promise<ConsultationRequest>;
+  getAllConsultationRequests(): Promise<ConsultationRequest[]>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+});
 
-  constructor() {
-    this.users = new Map();
-  }
+const db = drizzle(pool);
 
+export class DatabaseStorage implements IStorage {
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+    const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
+    return result[0];
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const result = await db.select().from(users).where(eq(users.username, username)).limit(1);
+    return result[0];
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+    const result = await db.insert(users).values(insertUser).returning();
+    return result[0];
+  }
+
+  async createConsultationRequest(request: InsertConsultationRequest): Promise<ConsultationRequest> {
+    const result = await db.insert(consultationRequests).values(request).returning();
+    return result[0];
+  }
+
+  async getAllConsultationRequests(): Promise<ConsultationRequest[]> {
+    return await db.select().from(consultationRequests).orderBy(desc(consultationRequests.createdAt));
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
