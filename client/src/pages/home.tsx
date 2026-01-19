@@ -20,9 +20,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import heroBg from "@assets/generated_images/corporate_executive_wellness_lounge.png";
+import heroBg from "@assets/generated_images/premium_wellness_club_dark_aesthetic.png";
 // Alternate options available in assets:
-// import heroBgDark from "@assets/generated_images/premium_wellness_club_dark_aesthetic.png";
+// import heroBgCorporate from "@assets/generated_images/corporate_executive_wellness_lounge.png";
 // import heroBgAbstract from "@assets/generated_images/abstract_longevity_science_art.png";
 
 import doctorImg from "@assets/generated_images/professional_concierge_doctor_portrait.png";
