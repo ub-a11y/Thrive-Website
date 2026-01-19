@@ -33,10 +33,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         )}
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <Link href="/">
-            <a className="text-2xl md:text-3xl font-serif font-bold text-white tracking-wide cursor-pointer flex items-center gap-2">
-              <span className="text-secondary">✦</span> THRIVE DOCTOR
-            </a>
+          <Link href="/" className="text-2xl md:text-3xl font-serif font-bold text-white tracking-wide cursor-pointer flex items-center gap-2">
+            <span className="text-secondary">✦</span> THRIVE DOCTOR
           </Link>
 
           {/* Desktop Menu */}

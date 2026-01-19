@@ -76,17 +76,18 @@ export function ConsultationForm() {
 
   if (mutation.isSuccess) {
     return (
-      <div className="p-12 bg-white text-center">
+      <div className="p-12 bg-white text-center" data-testid="consultation-success">
         <div className="w-16 h-16 mx-auto bg-[#1D5536] rounded-full flex items-center justify-center mb-6">
           <CheckCircle className="text-secondary" size={32} />
         </div>
         <h3 className="font-serif text-3xl text-primary mb-4">Request Submitted</h3>
-        <p className="text-muted-foreground leading-relaxed mb-8">
+        <p className="text-muted-foreground leading-relaxed mb-8" data-testid="text-success-message">
           Thank you for your interest in Thrive Doctor. One of our longevity specialists will contact you within 24 hours to schedule your complimentary consultation.
         </p>
         <button
           onClick={() => mutation.reset()}
           className="text-xs font-mono uppercase tracking-widest text-primary hover:text-secondary transition-colors border-b border-primary pb-1"
+          data-testid="button-submit-another"
         >
           Submit Another Request
         </button>
@@ -95,7 +96,7 @@ export function ConsultationForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-6" data-testid="consultation-form">
       <div className="grid grid-cols-2 gap-6">
         <div className="space-y-2">
           <label className="text-xs font-mono font-bold uppercase tracking-widest text-primary/60">
@@ -108,8 +109,9 @@ export function ConsultationForm() {
             onChange={handleChange}
             className={`w-full border-b ${errors.firstName ? 'border-red-500' : 'border-primary/20'} py-2 focus:outline-none focus:border-secondary transition-colors bg-transparent font-serif text-primary`}
             placeholder="Jane"
+            data-testid="input-first-name"
           />
-          {errors.firstName && <p className="text-xs text-red-500 mt-1">{errors.firstName}</p>}
+          {errors.firstName && <p className="text-xs text-red-500 mt-1" data-testid="error-first-name">{errors.firstName}</p>}
         </div>
         <div className="space-y-2">
           <label className="text-xs font-mono font-bold uppercase tracking-widest text-primary/60">
@@ -122,8 +124,9 @@ export function ConsultationForm() {
             onChange={handleChange}
             className={`w-full border-b ${errors.lastName ? 'border-red-500' : 'border-primary/20'} py-2 focus:outline-none focus:border-secondary transition-colors bg-transparent font-serif text-primary`}
             placeholder="Doe"
+            data-testid="input-last-name"
           />
-          {errors.lastName && <p className="text-xs text-red-500 mt-1">{errors.lastName}</p>}
+          {errors.lastName && <p className="text-xs text-red-500 mt-1" data-testid="error-last-name">{errors.lastName}</p>}
         </div>
       </div>
 
@@ -138,8 +141,9 @@ export function ConsultationForm() {
           onChange={handleChange}
           className={`w-full border-b ${errors.email ? 'border-red-500' : 'border-primary/20'} py-2 focus:outline-none focus:border-secondary transition-colors bg-transparent font-serif text-primary`}
           placeholder="jane@example.com"
+          data-testid="input-email"
         />
-        {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email}</p>}
+        {errors.email && <p className="text-xs text-red-500 mt-1" data-testid="error-email">{errors.email}</p>}
       </div>
 
       <div className="space-y-2">
@@ -153,6 +157,7 @@ export function ConsultationForm() {
           onChange={handleChange}
           className="w-full border-b border-primary/20 py-2 focus:outline-none focus:border-secondary transition-colors bg-transparent font-serif text-primary"
           placeholder="+44 20 1234 5678"
+          data-testid="input-phone"
         />
       </div>
 
@@ -165,6 +170,7 @@ export function ConsultationForm() {
           value={formData.interest}
           onChange={handleChange}
           className={`w-full border-b ${errors.interest ? 'border-red-500' : 'border-primary/20'} py-2 focus:outline-none focus:border-secondary transition-colors bg-transparent font-serif text-primary`}
+          data-testid="select-interest"
         >
           <option>Membership Application</option>
           <option>Executive Physical</option>
@@ -172,7 +178,7 @@ export function ConsultationForm() {
           <option>Corporate Wellness Programme</option>
           <option>Other Inquiry</option>
         </select>
-        {errors.interest && <p className="text-xs text-red-500 mt-1">{errors.interest}</p>}
+        {errors.interest && <p className="text-xs text-red-500 mt-1" data-testid="error-interest">{errors.interest}</p>}
       </div>
 
       <div className="space-y-2">
@@ -186,11 +192,12 @@ export function ConsultationForm() {
           rows={4}
           className="w-full border border-primary/20 p-3 focus:outline-none focus:border-secondary transition-colors bg-transparent font-serif text-primary resize-none"
           placeholder="Tell us about your health goals or any specific concerns..."
+          data-testid="textarea-message"
         />
       </div>
 
       {mutation.isError && (
-        <div className="p-4 bg-red-50 border border-red-200 text-red-700 text-sm">
+        <div className="p-4 bg-red-50 border border-red-200 text-red-700 text-sm" data-testid="consultation-error">
           {mutation.error instanceof Error ? mutation.error.message : "An error occurred. Please try again."}
         </div>
       )}
@@ -200,6 +207,7 @@ export function ConsultationForm() {
           type="submit"
           disabled={mutation.isPending}
           className="w-full bg-primary text-white py-4 font-mono text-xs font-bold uppercase tracking-widest hover:bg-primary/90 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+          data-testid="button-submit-consultation"
         >
           {mutation.isPending ? (
             <>

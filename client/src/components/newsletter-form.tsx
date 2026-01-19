@@ -1,0 +1,96 @@
+import { useState } from "react";
+import { ArrowRight, Loader2, CheckCircle, AlertCircle } from "lucide-react";
+
+export function NewsletterForm() {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "already_subscribed" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+    
+    setStatus("loading");
+    setErrorMessage("");
+    
+    try {
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      
+      const data = await response.json();
+      
+      if (response.ok) {
+        if (data.message?.includes("already")) {
+          setStatus("already_subscribed");
+        } else {
+          setStatus("success");
+          setEmail("");
+        }
+      } else {
+        setStatus("error");
+        setErrorMessage(data.message || "Failed to subscribe. Please try again.");
+      }
+    } catch {
+      setStatus("error");
+      setErrorMessage("Connection error. Please try again.");
+    }
+  };
+
+  if (status === "success") {
+    return (
+      <div className="flex items-center justify-center gap-3 text-secondary" data-testid="newsletter-success">
+        <CheckCircle size={20} />
+        <span className="font-mono text-sm">You're on the list. Welcome to Thrive.</span>
+      </div>
+    );
+  }
+
+  if (status === "already_subscribed") {
+    return (
+      <div className="flex items-center justify-center gap-3 text-secondary" data-testid="newsletter-already-subscribed">
+        <CheckCircle size={20} />
+        <span className="font-mono text-sm">You're already subscribed. Thank you!</span>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4" data-testid="newsletter-form">
+      <div className="flex flex-col sm:flex-row gap-4">
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Enter your email"
+          className="flex-1 bg-white/10 border border-white/20 px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-secondary transition-colors font-mono text-sm"
+          required
+          data-testid="input-newsletter-email"
+        />
+        <button
+          type="submit"
+          disabled={status === "loading"}
+          className="px-6 py-3 bg-secondary text-primary font-mono text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+          data-testid="button-newsletter-subscribe"
+        >
+          {status === "loading" ? (
+            <Loader2 className="animate-spin" size={16} />
+          ) : (
+            <>
+              Subscribe <ArrowRight size={14} />
+            </>
+          )}
+        </button>
+      </div>
+      
+      {status === "error" && (
+        <div className="flex items-center justify-center gap-2 text-red-300 text-sm" data-testid="newsletter-error">
+          <AlertCircle size={16} />
+          <span>{errorMessage}</span>
+        </div>
+      )}
+    </form>
+  );
+}

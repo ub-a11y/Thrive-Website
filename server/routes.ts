@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertConsultationRequestSchema } from "@shared/schema";
+import { insertConsultationRequestSchema, insertNewsletterSchema } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 
 export async function registerRoutes(
@@ -50,6 +50,41 @@ export async function registerRoutes(
       res.status(500).json({
         success: false,
         message: "Failed to fetch consultation requests",
+      });
+    }
+  });
+
+  // Newsletter subscription
+  app.post("/api/newsletter", async (req, res) => {
+    try {
+      const validatedData = insertNewsletterSchema.parse(req.body);
+      const subscriber = await storage.createNewsletterSubscriber(validatedData);
+      
+      res.status(201).json({
+        success: true,
+        message: "Successfully subscribed to the newsletter.",
+        data: subscriber
+      });
+    } catch (error: any) {
+      if (error.name === "ZodError") {
+        const validationError = fromZodError(error);
+        return res.status(400).json({
+          success: false,
+          message: validationError.message,
+        });
+      }
+      
+      if (error.code === "23505") {
+        return res.status(200).json({
+          success: true,
+          message: "You're already subscribed.",
+        });
+      }
+      
+      console.error("Error subscribing to newsletter:", error);
+      res.status(500).json({
+        success: false,
+        message: "Failed to subscribe. Please try again.",
       });
     }
   });

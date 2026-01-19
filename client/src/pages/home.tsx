@@ -1,5 +1,7 @@
 import { Layout } from "@/components/layout";
 import { ConsultationForm } from "@/components/consultation-form";
+import { NewsletterForm } from "@/components/newsletter-form";
+import { CalendlyEmbed } from "@/components/calendly-embed";
 import { motion } from "framer-motion";
 import { 
   ArrowRight, 
@@ -160,7 +162,23 @@ export default function Home() {
             </p>
             <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
                {["Goldman Sachs", "McKinsey & Co", "Google", "NHS", "BBC"].map((company, i) => (
-                  <span key={i} className="text-lg md:text-xl font-serif font-bold text-primary/60 hover:text-primary transition-colors cursor-default">{company}</span>
+                  <span key={i} className="text-lg md:text-xl font-serif font-bold text-primary/60 hover:text-primary transition-colors cursor-default" data-testid={`text-trusted-company-${i}`}>{company}</span>
+               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* AS FEATURED IN - PRESS SECTION */}
+      <section className="py-8 bg-muted/20 border-b border-primary/5">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
+            <p className="text-[10px] font-mono font-medium uppercase tracking-widest text-primary/30 whitespace-nowrap">
+              As Featured In
+            </p>
+            <div className="flex flex-wrap justify-center items-center gap-10 md:gap-16 opacity-40 hover:opacity-60 transition-opacity">
+               {["The Lancet", "Tatler", "Evening Standard", "City A.M.", "Health & Fitness"].map((press, i) => (
+                  <span key={i} className="text-sm font-heading font-medium uppercase tracking-wider text-primary/50" data-testid={`text-press-${i}`}>{press}</span>
                ))}
             </div>
           </div>
@@ -185,7 +203,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-0 border border-primary/10 bg-white shadow-sm">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-0 border border-primary/10 bg-white shadow-sm">
             {[
               { 
                 icon: Shield, 
@@ -383,6 +401,41 @@ export default function Home() {
         </div>
       </section>
 
+      {/* WHAT'S INCLUDED */}
+      <section className="py-24 bg-white border-t border-primary/5">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-xs font-mono font-bold text-secondary uppercase tracking-widest mb-4">Programme Details</h2>
+            <h3 className="text-4xl font-serif text-primary">What's Included</h3>
+          </div>
+          
+          <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+            {[
+              "Weekly or fortnightly video consultations",
+              "Direct doctor support between sessions",
+              "Comprehensive longevity assessment",
+              "Personalised Blueprint across Five Pillars",
+              "Diagnostic kit with live glucose monitors",
+              "VO₂ max assessments",
+              "Sleep and recovery analysis",
+              "Optional biomarkers and genetic testing"
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+                className="flex items-start gap-4 p-4 bg-muted/30 border-l-2 border-secondary"
+              >
+                <Check className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
+                <span className="text-primary font-sans">{item}</span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* JOURNEY SECTION - TECHNICAL TIMELINE */}
       <section id="journey" className="py-24 bg-background relative">
         <div className="container mx-auto px-6">
@@ -391,7 +444,7 @@ export default function Home() {
             <h3 className="text-4xl md:text-5xl font-serif text-primary">Your Optimization Path</h3>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-12 relative">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12 relative">
             {/* Connecting Line */}
             <div className="hidden md:block absolute top-8 left-[16%] right-[16%] h-px bg-gradient-to-r from-transparent via-secondary/50 to-transparent -z-10" />
 
@@ -434,8 +487,12 @@ export default function Home() {
       {/* TESTIMONIALS - DATA FOCUSED */}
       <section className="py-24 bg-muted/30 border-y border-primary/5">
         <div className="container mx-auto px-6">
-          <h3 className="text-3xl md:text-4xl font-serif text-center text-primary mb-16">Client Outcomes</h3>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="text-center mb-16">
+            <h2 className="text-xs font-mono font-bold text-secondary uppercase tracking-widest mb-4">Case Studies</h2>
+            <h3 className="text-4xl font-serif text-primary">Success Stories from High Achievers</h3>
+            <p className="mt-4 text-muted-foreground max-w-xl mx-auto">Join the professionals investing in their long-term performance.</p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
                 quote: "I stopped one medication I thought I’d be on for life... and I’m sharper than I’ve been in years.",
@@ -450,7 +507,25 @@ export default function Home() {
                 role: "Product Lead, Big Tech"
               },
               {
-                quote: "I reversed my diabetes in 3 months. I feel 20 years younger.",
+                quote: "I was burning out… but now I'm stronger, feel calmer, and just feel like myself again.",
+                author: "Natasha, 23",
+                metric: "Burnout Recovery",
+                role: "Resident Doctor"
+              },
+              {
+                quote: "I train daily so was shocked to find out I was pre-diabetic. I learnt exactly how to reverse it.",
+                author: "James, 35",
+                metric: "Pre-Diabetes Reversal",
+                role: "Gym Owner"
+              },
+              {
+                quote: "With my busy life I thought my declining health was inevitable. I'm now empowered with a trusted routine.",
+                author: "Vinay, 34",
+                metric: "Lifestyle Integration",
+                role: "Finance Professional"
+              },
+              {
+                quote: "I stopped 6 out of 9 of my tablets and reversed my diabetes in 3 months. I feel 20 years younger.",
                 author: "Matthew, 58",
                 metric: "Disease Reversal",
                 role: "Entrepreneur"
@@ -486,6 +561,24 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
+          
+          <div className="mt-12 text-center">
+            <div className="inline-flex items-center gap-4 bg-white px-6 py-4 border border-primary/10 shadow-sm">
+              <div className="flex -space-x-2">
+                {["A", "S", "N", "J", "V", "M"].map((initial, i) => (
+                  <div key={i} className="w-8 h-8 rounded-full bg-primary/10 border-2 border-white flex items-center justify-center text-primary font-serif font-bold text-xs">
+                    {initial}
+                  </div>
+                ))}
+              </div>
+              <div className="text-left">
+                <div className="flex items-center gap-1 text-secondary">
+                  {[1,2,3,4,5].map(s => <Star key={s} size={12} className="fill-current" />)}
+                </div>
+                <p className="text-xs text-muted-foreground font-mono">5.0 from 9 Google reviews</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -499,16 +592,21 @@ export default function Home() {
 
           <Accordion type="single" collapsible className="w-full">
             {[
-              { q: "Who is this program designed for?", a: "Founders, executives, and high achievers seeking measurable improvements in healthspan, energy, and cognitive performance. Ideal for those who value data-driven, structured medical guidance." },
-              { q: "What is the role of a Longevity Doctor?", a: "Unlike a GP who treats illness, a Longevity Doctor optimizes biology. We use advanced diagnostics (VO₂ max, CGM, biomarkers) to identify your unique levers for performance and disease prevention." },
-              { q: "Do you replace my current GP?", a: "No. We work alongside them. Your GP manages acute illness; we focus on long-term optimization, prevention, and performance enhancement." },
-              { q: "Is the protocol safe with existing conditions?", a: "Absolutely. We routinely support clients with diabetes, hypertension, and high cholesterol. Our goal is often to safely de-prescribe medication through physiological improvement." },
-              { q: "What is the time requirement?", a: "Minimal. The blueprint is designed to run in the background of a busy life. Consultations are efficient (1 hour/fortnight), and protocols are integrated into your existing routine." },
+              { q: "Who is this program designed for?", a: "This programme is for founders, executives, and high achievers who want measurable improvement in long-term health, energy, performance and disease risk. If you value precision, structured medical guidance and clear results, you are the right fit." },
+              { q: "What does a Longevity Doctor do?", a: "A Longevity Doctor specialises in preventative and performance medicine. They analyse your biology using glucose data, VO₂ max testing, biomarkers and sleep metrics. Their role is to identify your biggest levers, design an efficient system for your long-term health and support you between consultations." },
+              { q: "What does a programme include?", a: "A typical three-month programme includes weekly or fortnightly video consultations, direct doctor support between sessions, a comprehensive longevity assessment, a personalised Blueprint covering all Five Pillars, a diagnostic kit with live glucose monitors, VO₂ max assessments, sleep and recovery analysis, and optional biomarkers and genetic testing." },
+              { q: "What results can I expect?", a: "Previous clients have seen more stable glucose and stronger metabolic control, improved blood pressure and diabetes control, reduction in medication reliance, higher VO₂ max, deeper sleep and faster recovery, lower stress and sharper cognition, and gains in muscle mass and strength. Results compound with ongoing medical supervision." },
+              { q: "Is this safe if I have existing conditions?", a: "Yes. We routinely support individuals managing diabetes, hypertension, high cholesterol and mood disorders. Our goal is to improve your underlying physiology so that medication use can often be safely reduced under medical guidance." },
+              { q: "Can you work with my GP or other specialists?", a: "Yes. With your consent we can collaborate with your existing healthcare team to create a unified plan. We do not replace them. We focus on proactive, preventative and performance medicine." },
+              { q: "What is the time commitment?", a: "Consultations are one hour each week or fortnight. Your Blueprint is designed to run quietly in the background of your life, adapting to work, travel and family demands with minimal additional time required." },
+              { q: "Why is the programme three months?", a: "Biology needs time to change. Three months allows us to collect meaningful data, implement precise interventions and ensure improvements are sustainable." },
+              { q: "What happens after the three-month programme?", a: "Clients can join The Longevity Club for fortnightly, monthly or quarterly reviews. This ongoing support maintains progress, prevents passive ageing and strengthens long-term results." },
+              { q: "How is this different from wellness coaching?", a: "This is medical, not cosmetic. All consultations are with doctors using diagnostics, biomarkers, metabolic data, sleep analysis and VO₂ max assessments. Everything is measurable, evidence-based and designed to produce meaningful improvements in healthspan." },
             ].map((item, i) => (
               <AccordionItem key={i} value={`item-${i}`} className="border-b border-primary/5">
                 <AccordionTrigger className="font-serif text-lg text-primary hover:text-secondary text-left py-6 transition-colors">
                   <span className="flex items-center gap-4">
-                    <span className="text-xs font-mono text-primary/30">0{i+1}</span>
+                    <span className="text-xs font-mono text-primary/30">{String(i+1).padStart(2, '0')}</span>
                     {item.q}
                   </span>
                 </AccordionTrigger>
@@ -518,6 +616,73 @@ export default function Home() {
               </AccordionItem>
             ))}
           </Accordion>
+        </div>
+      </section>
+
+      {/* CORPORATE WELLNESS SECTION */}
+      <section id="corporate" className="py-24 bg-white border-t border-primary/5">
+        <div className="container mx-auto px-6">
+          <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-xs font-mono font-bold text-secondary uppercase tracking-widest mb-4">Corporate Wellness</h2>
+              <h3 className="text-4xl font-serif text-primary mb-6 leading-tight">
+                Invest in Your <span className="italic">Leadership Team</span>
+              </h3>
+              <p className="text-muted-foreground leading-relaxed mb-8">
+                High-performing organisations recognise that executive health is a business asset. Our corporate programmes deliver bespoke longevity strategies for leadership teams, with measurable outcomes in energy, cognition, and resilience.
+              </p>
+              <ul className="space-y-4 mb-8">
+                {[
+                  "Longevity Masterclasses for leadership teams",
+                  "Executive health assessments and optimisation",
+                  "On-site and virtual delivery options",
+                  "Measurable ROI through performance metrics"
+                ].map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 text-primary">
+                    <Check className="w-5 h-5 text-secondary shrink-0" />
+                    <span className="text-sm">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <a 
+                href="#booking" 
+                className="inline-flex items-center gap-2 px-8 py-3 bg-primary text-white font-mono text-xs font-bold uppercase tracking-widest hover:bg-secondary hover:text-primary transition-colors"
+                data-testid="link-corporate-enquiry"
+              >
+                Corporate Enquiry <ArrowRight size={14} />
+              </a>
+            </div>
+            <div className="relative">
+              <div className="aspect-[4/3] bg-muted/30 border border-primary/10 p-8 flex flex-col justify-center">
+                <blockquote className="font-serif text-xl text-primary italic mb-6 leading-relaxed">
+                  "We hosted Dr. Gupta and the Thrive Doctor team for a longevity masterclass – one of the most impactful events we've run. Several members joined the programme immediately."
+                </blockquote>
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-serif font-bold">
+                    T
+                  </div>
+                  <div>
+                    <p className="font-heading text-xs font-bold uppercase tracking-widest text-primary">Tom Forrest</p>
+                    <p className="text-[10px] text-muted-foreground">Owner, Exclusive Fitness</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* NEWSLETTER SECTION */}
+      <section className="py-16 bg-primary text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid-white opacity-[0.03]" />
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-2xl mx-auto text-center">
+            <h3 className="font-serif text-3xl mb-4">Stay Informed</h3>
+            <p className="text-white/70 mb-8 text-sm">
+              Join our newsletter for longevity insights, performance strategies, and exclusive invitations to events.
+            </p>
+            <NewsletterForm />
+          </div>
         </div>
       </section>
 
@@ -555,8 +720,19 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="md:w-7/12 p-12 bg-white">
-              <ConsultationForm />
+            <div className="md:w-7/12 bg-white">
+              <div className="p-8 border-b border-primary/5">
+                <div className="flex gap-4 mb-6">
+                  <span className="text-xs font-mono text-primary/60 uppercase tracking-widest">Choose Your Booking Method</span>
+                </div>
+                <div className="mb-6">
+                  <CalendlyEmbed url="https://calendly.com/thrivedoctor/longevity-strategy-call" />
+                </div>
+              </div>
+              <div className="p-8 bg-muted/20">
+                <p className="text-xs font-mono text-primary/60 uppercase tracking-widest mb-4 text-center">Or submit a consultation request</p>
+                <ConsultationForm />
+              </div>
             </div>
           </div>
         </div>
