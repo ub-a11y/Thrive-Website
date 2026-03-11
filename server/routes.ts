@@ -9,6 +9,10 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   
+  app.get("/api/health", (_req, res) => {
+    res.status(200).json({ status: "ok" });
+  });
+
   // Submit consultation request
   app.post("/api/consultation-requests", async (req, res) => {
     try {
