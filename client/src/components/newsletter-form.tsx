@@ -41,18 +41,18 @@ export function NewsletterForm() {
 
   if (status === "success") {
     return (
-      <div className="flex items-center justify-center gap-3 text-secondary" data-testid="newsletter-success">
-        <CheckCircle size={20} />
-        <span className="font-mono text-sm">You're on the list. Welcome to Thrive.</span>
+      <div className="flex items-center justify-center gap-3 text-secondary" data-testid="newsletter-success" role="status" aria-live="polite">
+        <CheckCircle size={20} aria-hidden="true" />
+        <span className="text-sm">You're on the list. Welcome to Thrive.</span>
       </div>
     );
   }
 
   if (status === "already_subscribed") {
     return (
-      <div className="flex items-center justify-center gap-3 text-secondary" data-testid="newsletter-already-subscribed">
-        <CheckCircle size={20} />
-        <span className="font-mono text-sm">You're already subscribed. Thank you!</span>
+      <div className="flex items-center justify-center gap-3 text-secondary" data-testid="newsletter-already-subscribed" role="status" aria-live="polite">
+        <CheckCircle size={20} aria-hidden="true" />
+        <span className="text-sm">You're already subscribed. Thank you!</span>
       </div>
     );
   }
@@ -60,34 +60,37 @@ export function NewsletterForm() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4" data-testid="newsletter-form">
       <div className="flex flex-col sm:flex-row gap-4">
+        <label htmlFor="newsletter-email" className="sr-only">Email address</label>
         <input
           type="email"
+          id="newsletter-email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email"
-          className="flex-1 bg-white/10 border border-white/20 px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-secondary transition-colors font-mono text-sm"
+          className="flex-1 bg-white/10 border border-white/20 px-4 py-3 rounded text-white placeholder:text-white/40 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/50 transition-colors text-sm"
           required
+          aria-required="true"
           data-testid="input-newsletter-email"
         />
         <button
           type="submit"
           disabled={status === "loading"}
-          className="px-6 py-3 bg-secondary text-primary font-mono text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+          className="px-6 py-3 bg-secondary text-primary font-heading text-xs font-bold uppercase tracking-widest rounded hover:bg-white focus:outline-none focus:ring-2 focus:ring-white transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
           data-testid="button-newsletter-subscribe"
         >
           {status === "loading" ? (
-            <Loader2 className="animate-spin" size={16} />
+            <Loader2 className="animate-spin" size={16} aria-hidden="true" />
           ) : (
             <>
-              Subscribe <ArrowRight size={14} />
+              Subscribe <ArrowRight size={14} aria-hidden="true" />
             </>
           )}
         </button>
       </div>
       
       {status === "error" && (
-        <div className="flex items-center justify-center gap-2 text-red-300 text-sm" data-testid="newsletter-error">
-          <AlertCircle size={16} />
+        <div className="flex items-center justify-center gap-2 text-red-300 text-sm" role="alert" data-testid="newsletter-error">
+          <AlertCircle size={16} aria-hidden="true" />
           <span>{errorMessage}</span>
         </div>
       )}

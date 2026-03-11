@@ -1,8 +1,8 @@
-# Thrive Doctor - Luxury Concierge Healthcare Platform
+# Thrive Doctor - Doctor-led Longevity Medicine Platform
 
 ## Overview
 
-Thrive Doctor is a premium longevity medicine platform targeting CEOs, founders, and high-net-worth individuals. The application serves as a marketing and lead generation website for a UK-based concierge healthcare service specializing in preventative and high-performance medicine. Key features include consultation request forms, newsletter subscriptions, and Calendly integration for appointment booking.
+Thrive Doctor is a longevity medicine platform for a UK-based doctor-led healthcare service. The application serves as a marketing and lead generation website with consultation booking, newsletter subscriptions, and Calendly integration. The site uses clear, approachable language aligned with UX best practices (Krug, Jakob's Law, Hick's Law, POUR accessibility).
 
 ## User Preferences
 
@@ -20,6 +20,14 @@ Preferred communication style: Simple, everyday language.
 - **Build Tool**: Vite with custom plugins for Replit integration
 
 The frontend follows a component-based architecture with pages in `client/src/pages/`, reusable components in `client/src/components/`, and UI primitives in `client/src/components/ui/`.
+
+### Key Design Decisions
+- **No technical jargon**: CTAs use "Book a Consultation", "Start Longevity Assessment" etc. instead of code-style language
+- **Visual hierarchy**: Sections separated by spacing, shadows, and background color shifts (not borders)
+- **Accessibility**: WCAG 4.5:1 contrast ratios, keyboard navigable, aria labels, focus indicators
+- **Calendly URL**: `calendly.com/thrivedoctor/longevitymasterplan` (matching live site)
+- **Pricing**: £50 initial consultation clearly displayed
+- **Two conversion paths**: Free assessment (Google Form link) and paid consultation (Calendly)
 
 ### Backend Architecture
 - **Runtime**: Node.js with Express 5

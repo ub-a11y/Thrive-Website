@@ -13,7 +13,7 @@ interface CalendlyEmbedProps {
   url?: string;
 }
 
-export function CalendlyEmbed({ url = "https://calendly.com/thrivedoctor" }: CalendlyEmbedProps) {
+export function CalendlyEmbed({ url = "https://calendly.com/thrivedoctor/longevitymasterplan" }: CalendlyEmbedProps) {
   useEffect(() => {
     const script = document.createElement("script");
     script.src = "https://assets.calendly.com/assets/external/widget.js";
@@ -30,12 +30,13 @@ export function CalendlyEmbed({ url = "https://calendly.com/thrivedoctor" }: Cal
       className="calendly-inline-widget" 
       data-url={url}
       style={{ minWidth: "320px", height: "700px" }}
+      aria-label="Book a consultation calendar"
     />
   );
 }
 
 export function CalendlyButton({ 
-  url = "https://calendly.com/thrivedoctor",
+  url = "https://calendly.com/thrivedoctor/longevitymasterplan",
   children,
   className = ""
 }: { 
@@ -67,7 +68,7 @@ export function CalendlyButton({
   };
 
   return (
-    <button onClick={openCalendly} className={className}>
+    <button onClick={openCalendly} className={className} aria-label="Book a consultation">
       {children}
     </button>
   );
