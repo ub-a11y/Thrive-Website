@@ -41,7 +41,7 @@ export function NewsletterForm() {
 
   if (status === "success") {
     return (
-      <div className="flex items-center justify-center gap-3 text-secondary" data-testid="newsletter-success" role="status" aria-live="polite">
+      <div className="flex items-center justify-center gap-3 text-[#1D5536]" data-testid="newsletter-success" role="status" aria-live="polite">
         <CheckCircle size={20} aria-hidden="true" />
         <span className="text-sm">You're on the list. Welcome to Thrive.</span>
       </div>
@@ -50,7 +50,7 @@ export function NewsletterForm() {
 
   if (status === "already_subscribed") {
     return (
-      <div className="flex items-center justify-center gap-3 text-secondary" data-testid="newsletter-already-subscribed" role="status" aria-live="polite">
+      <div className="flex items-center justify-center gap-3 text-[#1D5536]" data-testid="newsletter-already-subscribed" role="status" aria-live="polite">
         <CheckCircle size={20} aria-hidden="true" />
         <span className="text-sm">You're already subscribed. Thank you!</span>
       </div>
@@ -66,8 +66,8 @@ export function NewsletterForm() {
           id="newsletter-email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="Enter your email"
-          className="flex-1 bg-white/10 border border-white/20 px-4 py-3 rounded text-white placeholder:text-white/40 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/50 transition-colors text-sm"
+          placeholder="Your email address"
+          className="flex-grow px-6 py-4 bg-white border border-gray-200 font-light focus:outline-none focus:border-[#1D5536] transition-colors text-sm"
           required
           aria-required="true"
           data-testid="input-newsletter-email"
@@ -75,7 +75,7 @@ export function NewsletterForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="px-6 py-3 bg-secondary text-primary font-heading text-xs font-bold uppercase tracking-widest rounded hover:bg-white focus:outline-none focus:ring-2 focus:ring-white transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+          className="px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#163f28] transition-colors whitespace-nowrap disabled:opacity-50 flex items-center justify-center gap-2"
           data-testid="button-newsletter-subscribe"
         >
           {status === "loading" ? (
@@ -89,7 +89,7 @@ export function NewsletterForm() {
       </div>
       
       {status === "error" && (
-        <div className="flex items-center justify-center gap-2 text-red-300 text-sm" role="alert" data-testid="newsletter-error">
+        <div className="flex items-center justify-center gap-2 text-red-600 text-sm" role="alert" data-testid="newsletter-error">
           <AlertCircle size={16} aria-hidden="true" />
           <span>{errorMessage}</span>
         </div>

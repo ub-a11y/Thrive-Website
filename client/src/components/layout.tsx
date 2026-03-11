@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { CalendlyButton } from "@/components/calendly-embed";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
@@ -22,57 +23,67 @@ export function Layout({ children }: { children: React.ReactNode }) {
   }, [location]);
 
   const navItems = [
-    { label: "About", href: "#about" },
-    { label: "Services", href: "#services" },
-    { label: "Testimonials", href: "#testimonials" },
-    { label: "Contact", href: "#booking" },
+    { label: "Approach", href: "#approach" },
+    { label: "The Pillars", href: "#pillars" },
+    { label: "Programme", href: "#programme" },
+    { label: "Journal", href: "#journal" },
   ];
 
   return (
-    <div className="min-h-screen flex flex-col font-sans text-foreground">
+    <div className="min-h-screen flex flex-col bg-[#F9F8F6] text-[#1A1A1A] selection:bg-[#1D5536] selection:text-[#F9F8F6]">
       <nav
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out px-6 md:px-12 py-4 md:py-6",
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-700",
           scrolled
-            ? "bg-primary/95 backdrop-blur-md shadow-lg py-4 border-b border-white/10"
-            : "bg-transparent py-6"
+            ? "bg-[#F9F8F6]/95 backdrop-blur-md py-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)]"
+            : "bg-transparent py-8"
         )}
         role="navigation"
         aria-label="Main navigation"
       >
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <Link href="/" className="text-2xl md:text-3xl font-serif font-bold text-white tracking-wide cursor-pointer flex items-center gap-2" aria-label="Thrive Doctor - Home">
-            <span className="text-secondary">✦</span> THRIVE DOCTOR
+        <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
+          <Link
+            href="/"
+            className="flex items-center gap-2 cursor-pointer"
+            aria-label="Thrive Doctor - Home"
+            data-testid="link-nav-home"
+          >
+            <span className="text-[#C9A96E] text-xl">✦</span>
+            <span className={cn(
+              "font-serif text-2xl tracking-widest uppercase transition-colors duration-700",
+              scrolled ? "text-[#1D5536]" : "text-[#1A1A1A]"
+            )}>
+              Thrive Doctor
+            </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-8 lg:gap-12">
+          <div className="hidden md:flex items-center gap-10 font-heading text-[10px] uppercase tracking-[0.2em] font-medium">
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className="text-sm font-heading font-medium tracking-widest text-white/90 hover:text-secondary focus:text-secondary focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:ring-offset-primary rounded transition-colors uppercase text-[11px]"
-                data-testid={`link-nav-${item.label.toLowerCase()}`}
+                className="hover:text-[#C9A96E] transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[1px] after:bg-[#C9A96E] hover:after:w-full after:transition-all after:duration-300 focus:outline-none focus:text-[#C9A96E]"
+                data-testid={`link-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
               >
                 {item.label}
               </a>
             ))}
-            <a
-              href="#booking"
-              className="px-6 py-2.5 bg-secondary text-primary font-heading font-semibold text-xs uppercase tracking-widest hover:bg-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary rounded transition-all duration-300"
-              data-testid="link-nav-book-now"
+            <CalendlyButton
+              className="px-6 py-3 bg-[#1D5536] text-[#F9F8F6] hover:bg-[#163f28] transition-colors duration-500 tracking-widest border border-[#1D5536] font-heading text-[10px] uppercase tracking-[0.2em] font-medium focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
+              data-testid="link-nav-consultation"
             >
-              Book Now
-            </a>
+              Consultation
+            </CalendlyButton>
           </div>
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-white focus:outline-none focus:ring-2 focus:ring-secondary rounded p-1"
+            className="md:hidden text-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#C9A96E] rounded p-1"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
             data-testid="button-mobile-menu"
           >
-            {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            {mobileMenuOpen ? <X size={24} strokeWidth={1} /> : <Menu size={24} strokeWidth={1} />}
           </button>
         </div>
       </nav>
@@ -83,78 +94,77 @@ export function Layout({ children }: { children: React.ReactNode }) {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-40 bg-primary pt-24 px-6 md:hidden"
+            className="fixed inset-0 bg-[#F9F8F6] z-40 pt-32 px-6 flex flex-col gap-8 font-serif text-4xl md:hidden"
             role="dialog"
             aria-label="Mobile navigation menu"
           >
-            <div className="flex flex-col gap-8 items-center text-center">
-              {navItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="text-2xl font-serif text-white hover:text-secondary focus:text-secondary focus:outline-none focus:ring-2 focus:ring-secondary rounded px-2 py-1 transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                  data-testid={`link-mobile-${item.label.toLowerCase()}`}
-                >
-                  {item.label}
-                </a>
-              ))}
+            {navItems.map((item) => (
               <a
-                href="#booking"
-                className="mt-4 px-8 py-3 bg-secondary text-primary font-heading font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-white rounded transition-colors"
+                key={item.label}
+                href={item.href}
+                className="hover:text-[#C9A96E] transition-colors focus:outline-none focus:text-[#C9A96E]"
                 onClick={() => setMobileMenuOpen(false)}
-                data-testid="link-mobile-book-now"
+                data-testid={`link-mobile-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
               >
-                Book a Consultation
+                {item.label}
               </a>
-            </div>
+            ))}
+            <CalendlyButton
+              className="mt-8 px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-xs uppercase tracking-widest w-full focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
+              onClick={() => setMobileMenuOpen(false)}
+              data-testid="link-mobile-consultation"
+            >
+              Book Consultation
+            </CalendlyButton>
           </motion.div>
         )}
       </AnimatePresence>
 
       <main className="flex-grow">{children}</main>
 
-      <footer className="bg-primary text-white py-20 px-6 md:px-12" role="contentinfo">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-24">
-          <div className="col-span-1 md:col-span-1">
-            <h3 className="text-2xl font-serif font-bold text-white mb-6">
-              <span className="text-secondary">✦</span> THRIVE DOCTOR
-            </h3>
-            <p className="text-white/60 text-sm leading-relaxed font-sans">
-              Doctor-led longevity medicine. Clear next steps for energy, performance and long-term health.
-            </p>
-          </div>
-          
-          <div>
-            <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-secondary mb-6">Services</h4>
-            <ul className="space-y-4 text-sm text-white/70">
-              <li><a href="#services" className="hover:text-white focus:text-white focus:outline-none transition-colors" data-testid="link-footer-longevity-assessment">Longevity Assessment</a></li>
-              <li><a href="#services" className="hover:text-white focus:text-white focus:outline-none transition-colors" data-testid="link-footer-health-optimisation">Health Optimisation</a></li>
-              <li><a href="#services" className="hover:text-white focus:text-white focus:outline-none transition-colors" data-testid="link-footer-preventative-medicine">Preventative Medicine</a></li>
-              <li><a href="#corporate" className="hover:text-white focus:text-white focus:outline-none transition-colors" data-testid="link-footer-corporate-wellness">Corporate Wellness</a></li>
-            </ul>
+      <footer className="py-16 bg-[#163f28] px-6 md:px-12 text-[#F9F8F6]" role="contentinfo">
+        <div className="container mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center gap-2">
+                <span className="text-[#C9A96E]">✦</span>
+                <span className="font-serif text-2xl uppercase tracking-widest text-[#F9F8F6]">
+                  Thrive Doctor
+                </span>
+              </div>
+              <p className="font-sans font-light text-sm text-[#F9F8F6]/60">
+                Doctor-led longevity medicine. Harley Street, London.
+              </p>
+            </div>
+
+            <div className="flex flex-col md:flex-row gap-12">
+              <div>
+                <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-4">Services</h4>
+                <ul className="space-y-3 text-sm text-[#F9F8F6]/60 font-light">
+                  <li><a href="#programme" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-longevity-assessment">Longevity Assessment</a></li>
+                  <li><a href="#programme" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-health-optimisation">Health Optimisation</a></li>
+                  <li><a href="#corporate" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-corporate-wellness">Corporate Wellness</a></li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-4">Contact</h4>
+                <ul className="space-y-3 text-sm text-[#F9F8F6]/60 font-light">
+                  <li>London, UK</li>
+                  <li>Video Consultations Available</li>
+                  <li><a href="mailto:concierge@thrivedoctor.health" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-email">concierge@thrivedoctor.health</a></li>
+                </ul>
+              </div>
+            </div>
           </div>
 
-          <div>
-            <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-secondary mb-6">Contact</h4>
-            <ul className="space-y-4 text-sm text-white/70">
-              <li>London, UK</li>
-              <li>Video Consultations Available</li>
-              <li><a href="mailto:concierge@thrivedoctor.health" className="hover:text-white focus:text-white focus:outline-none transition-colors" data-testid="link-footer-email">concierge@thrivedoctor.health</a></li>
-            </ul>
+          <div className="pt-8 border-t border-[#F9F8F6]/10 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-xs text-[#F9F8F6]/40 font-heading">&copy; {new Date().getFullYear()} Thrive Doctor. All Rights Reserved.</p>
+            <div className="flex flex-wrap justify-center gap-8 font-heading text-[9px] uppercase tracking-[0.2em] text-[#F9F8F6]/60">
+              <a href="#" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-privacy">Privacy</a>
+              <a href="#" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-terms">Terms</a>
+              <a href="mailto:concierge@thrivedoctor.health" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-contact">Contact</a>
+            </div>
           </div>
-
-          <div>
-            <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-secondary mb-6">Legal</h4>
-            <ul className="space-y-4 text-sm text-white/70">
-              <li><a href="#" className="hover:text-white focus:text-white focus:outline-none transition-colors" data-testid="link-footer-privacy">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-white focus:text-white focus:outline-none transition-colors" data-testid="link-footer-terms">Terms of Service</a></li>
-            </ul>
-          </div>
-        </div>
-        <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/10 text-center md:text-left flex flex-col md:flex-row justify-between items-center text-xs text-white/40 font-heading">
-          <p>&copy; {new Date().getFullYear()} Thrive Doctor. All Rights Reserved.</p>
-          <p className="mt-4 md:mt-0">Doctor-led Longevity Medicine</p>
         </div>
       </footer>
     </div>

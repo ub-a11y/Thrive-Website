@@ -100,17 +100,17 @@ export function ConsultationForm() {
 
   if (mutation.isSuccess) {
     return (
-      <div className="p-12 bg-white text-center" data-testid="consultation-success" role="status" aria-live="polite">
-        <div className="w-16 h-16 mx-auto bg-[#1D5536] rounded-full flex items-center justify-center mb-6">
-          <CheckCircle className="text-secondary" size={32} />
+      <div className="p-12 text-center" data-testid="consultation-success" role="status" aria-live="polite">
+        <div className="w-16 h-16 mx-auto bg-[#C9A96E] rounded-full flex items-center justify-center mb-6">
+          <CheckCircle className="text-[#1D5536]" size={32} />
         </div>
-        <h3 className="font-serif text-3xl text-primary mb-4">Request Submitted</h3>
-        <p className="text-muted-foreground leading-relaxed mb-8" data-testid="text-success-message">
+        <h3 className="font-serif text-3xl text-[#F9F8F6] mb-4">Request Submitted</h3>
+        <p className="text-[#F9F8F6]/70 leading-relaxed mb-8" data-testid="text-success-message">
           Thank you for your interest in Thrive Doctor. One of our doctors will contact you within 24 hours to arrange your consultation.
         </p>
         <button
           onClick={() => mutation.reset()}
-          className="text-xs font-heading uppercase tracking-widest text-primary hover:text-secondary focus:text-secondary focus:outline-none focus:ring-2 focus:ring-secondary rounded transition-colors border-b border-primary pb-1"
+          className="text-xs font-heading uppercase tracking-widest text-[#C9A96E] hover:text-[#F9F8F6] focus:outline-none focus:ring-2 focus:ring-[#C9A96E] rounded transition-colors border-b border-[#C9A96E] pb-1"
           data-testid="button-submit-another"
         >
           Submit Another Request
@@ -123,8 +123,8 @@ export function ConsultationForm() {
     <form onSubmit={handleSubmit} className="space-y-6" data-testid="consultation-form" noValidate>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div className="space-y-2">
-          <label htmlFor="firstName" className="text-xs font-heading font-bold uppercase tracking-widest text-primary/60">
-            First Name <span className="text-red-500" aria-hidden="true">*</span>
+          <label htmlFor="firstName" className="text-xs font-heading font-bold uppercase tracking-widest text-[#F9F8F6]/60">
+            First Name <span className="text-red-400" aria-hidden="true">*</span>
           </label>
           <input
             type="text"
@@ -132,18 +132,18 @@ export function ConsultationForm() {
             name="firstName"
             value={formData.firstName}
             onChange={handleChange}
-            className={`w-full border-b ${errors.firstName ? 'border-red-500' : 'border-primary/20'} py-2 focus:outline-none focus:border-secondary focus:ring-0 transition-colors bg-transparent font-sans text-primary`}
+            className={`w-full border-b ${errors.firstName ? 'border-red-400' : 'border-[#F9F8F6]/20'} py-2 focus:outline-none focus:border-[#C9A96E] focus:ring-0 transition-colors bg-transparent text-[#F9F8F6] placeholder:text-[#F9F8F6]/30`}
             placeholder="Jane"
             aria-required="true"
             aria-invalid={!!errors.firstName}
             aria-describedby={errors.firstName ? "error-firstName" : undefined}
             data-testid="input-first-name"
           />
-          {errors.firstName && <p id="error-firstName" className="text-xs text-red-500 mt-1" role="alert" data-testid="error-first-name">{errors.firstName}</p>}
+          {errors.firstName && <p id="error-firstName" className="text-xs text-red-400 mt-1" role="alert" data-testid="error-first-name">{errors.firstName}</p>}
         </div>
         <div className="space-y-2">
-          <label htmlFor="lastName" className="text-xs font-heading font-bold uppercase tracking-widest text-primary/60">
-            Last Name <span className="text-red-500" aria-hidden="true">*</span>
+          <label htmlFor="lastName" className="text-xs font-heading font-bold uppercase tracking-widest text-[#F9F8F6]/60">
+            Last Name <span className="text-red-400" aria-hidden="true">*</span>
           </label>
           <input
             type="text"
@@ -151,20 +151,20 @@ export function ConsultationForm() {
             name="lastName"
             value={formData.lastName}
             onChange={handleChange}
-            className={`w-full border-b ${errors.lastName ? 'border-red-500' : 'border-primary/20'} py-2 focus:outline-none focus:border-secondary focus:ring-0 transition-colors bg-transparent font-sans text-primary`}
+            className={`w-full border-b ${errors.lastName ? 'border-red-400' : 'border-[#F9F8F6]/20'} py-2 focus:outline-none focus:border-[#C9A96E] focus:ring-0 transition-colors bg-transparent text-[#F9F8F6] placeholder:text-[#F9F8F6]/30`}
             placeholder="Doe"
             aria-required="true"
             aria-invalid={!!errors.lastName}
             aria-describedby={errors.lastName ? "error-lastName" : undefined}
             data-testid="input-last-name"
           />
-          {errors.lastName && <p id="error-lastName" className="text-xs text-red-500 mt-1" role="alert" data-testid="error-last-name">{errors.lastName}</p>}
+          {errors.lastName && <p id="error-lastName" className="text-xs text-red-400 mt-1" role="alert" data-testid="error-last-name">{errors.lastName}</p>}
         </div>
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="email" className="text-xs font-heading font-bold uppercase tracking-widest text-primary/60">
-          Email Address <span className="text-red-500" aria-hidden="true">*</span>
+        <label htmlFor="email" className="text-xs font-heading font-bold uppercase tracking-widest text-[#F9F8F6]/60">
+          Email Address <span className="text-red-400" aria-hidden="true">*</span>
         </label>
         <input
           type="email"
@@ -172,18 +172,18 @@ export function ConsultationForm() {
           name="email"
           value={formData.email}
           onChange={handleChange}
-          className={`w-full border-b ${errors.email ? 'border-red-500' : 'border-primary/20'} py-2 focus:outline-none focus:border-secondary focus:ring-0 transition-colors bg-transparent font-sans text-primary`}
+          className={`w-full border-b ${errors.email ? 'border-red-400' : 'border-[#F9F8F6]/20'} py-2 focus:outline-none focus:border-[#C9A96E] focus:ring-0 transition-colors bg-transparent text-[#F9F8F6] placeholder:text-[#F9F8F6]/30`}
           placeholder="jane@example.com"
           aria-required="true"
           aria-invalid={!!errors.email}
           aria-describedby={errors.email ? "error-email" : undefined}
           data-testid="input-email"
         />
-        {errors.email && <p id="error-email" className="text-xs text-red-500 mt-1" role="alert" data-testid="error-email">{errors.email}</p>}
+        {errors.email && <p id="error-email" className="text-xs text-red-400 mt-1" role="alert" data-testid="error-email">{errors.email}</p>}
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="phone" className="text-xs font-heading font-bold uppercase tracking-widest text-primary/60">
+        <label htmlFor="phone" className="text-xs font-heading font-bold uppercase tracking-widest text-[#F9F8F6]/60">
           Phone Number (Optional)
         </label>
         <input
@@ -192,40 +192,40 @@ export function ConsultationForm() {
           name="phone"
           value={formData.phone}
           onChange={handleChange}
-          className="w-full border-b border-primary/20 py-2 focus:outline-none focus:border-secondary focus:ring-0 transition-colors bg-transparent font-sans text-primary"
+          className="w-full border-b border-[#F9F8F6]/20 py-2 focus:outline-none focus:border-[#C9A96E] focus:ring-0 transition-colors bg-transparent text-[#F9F8F6] placeholder:text-[#F9F8F6]/30"
           placeholder="+44 20 1234 5678"
           aria-describedby="phone-helper"
           data-testid="input-phone"
         />
-        <p id="phone-helper" className="text-xs text-muted-foreground mt-1">In case we need to contact you about your appointment</p>
+        <p id="phone-helper" className="text-xs text-[#F9F8F6]/40 mt-1">In case we need to contact you about your appointment</p>
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="interest" className="text-xs font-heading font-bold uppercase tracking-widest text-primary/60">
-          Area of Interest <span className="text-red-500" aria-hidden="true">*</span>
+        <label htmlFor="interest" className="text-xs font-heading font-bold uppercase tracking-widest text-[#F9F8F6]/60">
+          Area of Interest <span className="text-red-400" aria-hidden="true">*</span>
         </label>
         <select
           id="interest"
           name="interest"
           value={formData.interest}
           onChange={handleChange}
-          className={`w-full border-b ${errors.interest ? 'border-red-500' : 'border-primary/20'} py-2 focus:outline-none focus:border-secondary focus:ring-0 transition-colors bg-transparent font-sans text-primary`}
+          className={`w-full border-b ${errors.interest ? 'border-red-400' : 'border-[#F9F8F6]/20'} py-2 focus:outline-none focus:border-[#C9A96E] focus:ring-0 transition-colors bg-transparent text-[#F9F8F6]`}
           aria-required="true"
           aria-invalid={!!errors.interest}
           aria-describedby={errors.interest ? "error-interest" : undefined}
           data-testid="select-interest"
         >
-          <option>Longevity Consultation</option>
-          <option>Health Assessment</option>
-          <option>Longevity Programme</option>
-          <option>Corporate Wellness</option>
-          <option>Other Enquiry</option>
+          <option className="text-[#1A1A1A]">Longevity Consultation</option>
+          <option className="text-[#1A1A1A]">Health Assessment</option>
+          <option className="text-[#1A1A1A]">Longevity Programme</option>
+          <option className="text-[#1A1A1A]">Corporate Wellness</option>
+          <option className="text-[#1A1A1A]">Other Enquiry</option>
         </select>
-        {errors.interest && <p id="error-interest" className="text-xs text-red-500 mt-1" role="alert" data-testid="error-interest">{errors.interest}</p>}
+        {errors.interest && <p id="error-interest" className="text-xs text-red-400 mt-1" role="alert" data-testid="error-interest">{errors.interest}</p>}
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="message" className="text-xs font-heading font-bold uppercase tracking-widest text-primary/60">
+        <label htmlFor="message" className="text-xs font-heading font-bold uppercase tracking-widest text-[#F9F8F6]/60">
           Message (Optional)
         </label>
         <textarea
@@ -234,14 +234,14 @@ export function ConsultationForm() {
           value={formData.message}
           onChange={handleChange}
           rows={4}
-          className="w-full border border-primary/20 p-3 focus:outline-none focus:border-secondary focus:ring-0 transition-colors bg-transparent font-sans text-primary resize-none rounded"
+          className="w-full border border-[#F9F8F6]/20 p-3 focus:outline-none focus:border-[#C9A96E] focus:ring-0 transition-colors bg-transparent text-[#F9F8F6] placeholder:text-[#F9F8F6]/30 resize-none"
           placeholder="Tell us about your health goals or any specific concerns..."
           data-testid="textarea-message"
         />
       </div>
 
       {mutation.isError && (
-        <div className="p-4 bg-red-50 border border-red-200 text-red-700 text-sm rounded" role="alert" data-testid="consultation-error">
+        <div className="p-4 bg-red-900/30 border border-red-400/30 text-red-300 text-sm" role="alert" data-testid="consultation-error">
           {mutation.error instanceof Error ? mutation.error.message : "Something went wrong. Please try again."}
         </div>
       )}
@@ -250,7 +250,7 @@ export function ConsultationForm() {
         <button
           type="submit"
           disabled={mutation.isPending}
-          className="w-full bg-primary text-white py-4 font-heading text-xs font-bold uppercase tracking-widest hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 rounded transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+          className="w-full bg-[#C9A96E] text-[#1D5536] py-4 font-heading text-xs font-bold uppercase tracking-widest hover:bg-[#F9F8F6] focus:outline-none focus:ring-2 focus:ring-[#C9A96E] focus:ring-offset-2 focus:ring-offset-[#163f28] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
           data-testid="button-submit-consultation"
         >
           {mutation.isPending ? (
@@ -266,7 +266,7 @@ export function ConsultationForm() {
         </button>
       </div>
 
-      <p className="text-xs text-center text-muted-foreground">
+      <p className="text-xs text-center text-[#F9F8F6]/40">
         We respect your privacy. Your information is secure.
       </p>
     </form>

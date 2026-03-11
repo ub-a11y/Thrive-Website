@@ -41,8 +41,8 @@
     Foreground #184A38 (Darker Green/Text) -> HSL(158, 51%, 19%)
   */
 
-  --background: 0 0% 100%;
-  --foreground: 158 51% 19%;
+  --background: 40 20% 97%;
+  --foreground: 0 0% 10%;
 
   --primary: 147 49% 22%;
   --primary-foreground: 39 47% 61%;
