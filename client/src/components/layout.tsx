@@ -132,7 +132,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   Thrive Doctor
                 </span>
               </div>
-              <p className="font-sans font-light text-sm text-[#F9F8F6]/60">
+              <p className="font-sans font-light text-sm text-[#F9F8F6]/70">
                 Doctor-led longevity medicine. Harley Street, London.
               </p>
             </div>
@@ -140,7 +140,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <div className="flex flex-col md:flex-row gap-12">
               <div>
                 <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-4">Services</h4>
-                <ul className="space-y-3 text-sm text-[#F9F8F6]/60 font-light">
+                <ul className="space-y-3 text-sm text-[#F9F8F6]/70 font-light">
                   <li><a href="#programme" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-longevity-assessment">Longevity Assessment</a></li>
                   <li><a href="#programme" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-health-optimisation">Health Optimisation</a></li>
                   <li><a href="#corporate" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-corporate-wellness">Corporate Wellness</a></li>
@@ -148,7 +148,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </div>
               <div>
                 <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-4">Contact</h4>
-                <ul className="space-y-3 text-sm text-[#F9F8F6]/60 font-light">
+                <ul className="space-y-3 text-sm text-[#F9F8F6]/70 font-light">
                   <li>London, UK</li>
                   <li>Video Consultations Available</li>
                   <li><a href="mailto:concierge@thrivedoctor.health" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-email">concierge@thrivedoctor.health</a></li>
@@ -158,8 +158,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="pt-8 border-t border-[#F9F8F6]/10 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-xs text-[#F9F8F6]/40 font-heading">&copy; {new Date().getFullYear()} Thrive Doctor. All Rights Reserved.</p>
-            <div className="flex flex-wrap justify-center gap-8 font-heading text-[9px] uppercase tracking-[0.2em] text-[#F9F8F6]/60">
+            <p className="text-xs text-[#F9F8F6]/60 font-heading">&copy; {new Date().getFullYear()} Thrive Doctor. All Rights Reserved.</p>
+            <div className="flex flex-wrap justify-center gap-8 font-heading text-[9px] uppercase tracking-[0.2em] text-[#F9F8F6]/70">
               <a href="#" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-privacy">Privacy</a>
               <a href="#" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-terms">Terms</a>
               <a href="mailto:concierge@thrivedoctor.health" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-contact">Contact</a>

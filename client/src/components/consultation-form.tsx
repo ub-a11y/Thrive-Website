@@ -197,7 +197,7 @@ export function ConsultationForm() {
           aria-describedby="phone-helper"
           data-testid="input-phone"
         />
-        <p id="phone-helper" className="text-xs text-[#F9F8F6]/40 mt-1">In case we need to contact you about your appointment</p>
+        <p id="phone-helper" className="text-xs text-[#F9F8F6]/60 mt-1">In case we need to contact you about your appointment</p>
       </div>
 
       <div className="space-y-2">
@@ -266,7 +266,7 @@ export function ConsultationForm() {
         </button>
       </div>
 
-      <p className="text-xs text-center text-[#F9F8F6]/40">
+      <p className="text-xs text-center text-[#F9F8F6]/60">
         We respect your privacy. Your information is secure.
       </p>
     </form>

@@ -1,0 +1,117 @@
+const result = await suggestNewProject({
+  prompt: `Build a premium investor pitch deck (slides) for Lykys — an agentic AI coaching platform for glucose health. This is for a $3–5 million seed round and should be detailed enough to email directly to investors. The deck should feel like a high-end product — clean, polished, with built-in infographics, data visualizations, and strong visual hierarchy. Think top-tier design agency quality.
+## About Lykys
+Lykys deploys a personal AI agent called "Kai" that connects to continuous glucose monitors (FreeStyle Libre and Dexcom), observes patterns, coaches users daily, and gets smarter the longer it's used. Founded by two surgeons (one with an Oxford MBA). The entire 35+ feature platform was built solo by one co-founder.
+Tagline: "Your glucose, finally explained" / "The AI coach that learns your body"
+## Slide Structure (18 slides)
+### Slide 1: Title
+- Lykys — Your Personal AI Agent for Glucose Health
+- Tagline: "The AI coach that learns your body"
+- Co-founders: Two surgeons (one Oxford MBA)
+- "Launched · Early traction · Raising $3–5M seed round"
+- Use a hero image with subtle glucose curve graphic
+### Slide 2: The Problem
+- Headline: "589 Million People with Diabetes. No Coaching That Actually Learns."
+- Current glucose apps are dashboards — show numbers but don't tell you what to do
+- Clinical appointments every 3–6 months — 99% of time between visits is unsupported
+- No existing app connects meals, glucose, sleep, exercise, and coaching into one intelligent system
+### Slide 3: The Catalyst — OTC CGMs Creating a New Market
+- Abbott launched Lingo (Sept 2024) — OTC, no prescription
+- Dexcom launched Stelo — first FDA-cleared OTC CGM
+- These devices generate data but software is generic — no personalisation, no coaching, no memory
+- New addressable audience: health-conscious consumers with glucose data but no intelligence layer
+### Slide 4: Market Opportunity (BIG STAT + INFOGRAPHIC)
+- 589M adults with diabetes globally (IDF 2025), projected 853M by 2050
+- 590M with pre-diabetes — 1.18B total addressable population
+- Global CGM market: $9–16B (2025), growing 13–15% CAGR
+- AI agent market projected to reach $50B+ by 2030
+- Include concentric circles infographic: TAM → SAM → SOM
+- Callout: "0.1% = 589,000 users = £59M ARR"
+### Slide 5: The Solution — Meet Kai
+- Kai is not a chatbot — it's an autonomous AI agent
+- Four pillars: Observes → Reasons → Acts → Learns
+- Connects to FreeStyle Libre + Dexcom
+- "Day 1: generic advice. Day 30: knows your body. Day 90: irreplaceable"
+- Include a diagram showing the Observe → Reason → Act → Learn cycle
+### Slide 6: Product — What We've Built
+- 35+ Features. Solo-Built. Production-Ready.
+- Dual CGM integration, 17-skill agentic AI coaching engine
+- Morning briefings + evening check-ins, Ask Your Data chat
+- Smart Meal Library, Meal photo analysis, Pre-meal prediction
+- 4-phase adaptive coaching, Clinical PDF reports
+- Metabolic Readiness Score, Menstrual cycle tracking
+- Stripe billing, email lifecycle, privacy-first analytics
+### Slide 7: How the AI Works (INFOGRAPHIC)
+- 5 AI Models. 3 Providers. Purpose-Built for Each Task.
+- Claude Sonnet 4.6 — coaching engine (warmth, empathy)
+- Claude Haiku 4.5 — topic planning, lightweight reflections
+- GPT-5.2 — deep analytical reasoning (chat, clinical summaries)
+- GPT-4o-mini — high-frequency tasks (spike analysis, meal parsing)
+- Gemini 2.0 Flash — independent validator (screens coaching for safety)
+- Rule-based safety triage — hard-coded clinical thresholds
+- Total AI cost: ~£1.00/user/month (8% of revenue)
+- Include a flow diagram showing tasks routing to the right model, color-coded by provider
+### Slide 8: The 17-Skill Agent System (INFOGRAPHIC)
+- "Not a Chatbot. An Agent With 17 Composable Skills."
+- Show as a skill graph/network diagram with connecting lines
+- Skills include: Spike detection, Meal prediction, Safety triage, Goal management, Phase transitions, Data aggregation, Historical context, Pattern investigation, etc.
+- Highlight example chain: spike detected → check meal history → investigate sleep → generate coaching → validate tone → deliver
+### Slide 9: Competitive Landscape (TABLE/INFOGRAPHIC)
+- "Competitors Sell Hardware. We Sell Intelligence."
+- Comparison table: Lykys vs Levels ($57-100M raised), Zoe ($118-133M), Nutrisense ($25-31M), Manna (free, no revenue)
+- Callout: Veri raised $13.4M, 50K users — acquired by Oura, product shut down. Supersapiens raised $25M+ — shut down due to hardware regulatory issues
+- Key insight: "Hardware is risk"
+### Slide 10: Defensibility — The Moat Deepens Every Day
+- 5 moats: Personal data compounds, Coaching memory, Clinical credibility, Agentic architecture (12+ months to replicate), Platform agnosticism, Community intelligence (network effect)
+- Include a "moat depth over time" chart showing switching cost growing steeper over months of use
+### Slide 11: Business Model & Unit Economics (INFOGRAPHIC)
+- ~88% Gross Margins. Software-Only. No Hardware COGS.
+- Pricing tiers: £12/mo (launch) → £18/mo → £24/mo
+- Variable cost per user: £1.39/month
+- No App Store tax (PWA), No hardware COGS, No human coaching staff
+- Break-even: 4 subscribers
+- Include pie chart showing revenue split: £10.61 margin vs £1.39 costs
+### Slide 12: Revenue Projections (DATA VISUALIZATION)
+- Clear Path from £14K to £14M ARR
+- Revenue table/bar chart: 100 users = £14.4K ARR → 1,000 = £144K → 10,000 = £1.44M → 100,000 = £14.4M
+- All at 88% profit margin
+### Slide 13: Growth Strategy (TIMELINE INFOGRAPHIC)
+- Phase 1 (Underway): Organic — Reddit communities (r/diabetes: 1.5M+ members), SEO
+- Phase 2 (With funding): Paid — Reddit ads, Google Ads. Target CAC <£20. 1,000–5,000 users
+- Phase 3 (Months 6–12): Multi-channel, HCP referral, international. 5,000–20,000 users
+- Phase 4 (Year 2+): Multi-language, clinical partnerships, B2B2C. 50,000–100,000+
+- Include horizontal timeline with phases
+### Slide 14: Key Metrics Dashboard
+- "Early Data Is Validating the Thesis"
+- Metric cards: Trial→Paid >5%, Monthly churn <5%, 90-day retention >60%, Meals logged/user/week >5, CAC payback <3 months, NPS >50
+### Slide 15: Founding Team
+- "Two Surgeons. One Platform. The Strongest Founder-Market Fit in Health AI."
+- CEO/CTO: Surgeon, longevity medicine. Built entire 35-feature platform solo
+- COO: Surgeon, Oxford MBA. Strategy, operations, fundraising
+- "35+ features that typically require 5–10 engineers and 12–18 months — built on zero budget"
+### Slide 16: The Ask (ALLOCATION PIE CHART)
+- Raising $3–5M seed round
+- Allocation: Growth & marketing 35%, Engineering (2-3 hires) 30%, Localisation 20%, Operations 15%
+- Runway: 24–36 months
+- Milestones: 10,000+ paying users, native iOS app, first international market, clinical validation study
+- Include allocation pie chart
+### Slide 17: Vision (ROADMAP TIMELINE)
+- Year 1: Scale to 10,000+ users, native iOS, first international market
+- Year 2: 50,000+ users, multi-language, B2B pilots (NHS, employer wellness)
+- Year 3: 200,000+ users, Series A at $100M+ valuation or strategic acquisition
+- Exit paths: CGM manufacturer acquisition (Abbott, Dexcom), Health tech platform (Apple, Google), Independent scale
+### Slide 18: Close
+- "The Intelligence Layer for 1.18 Billion People"
+- Key numbers displayed large: 1.18B addressable, 35+ features, 17 AI skills, 88% margins
+- Contact information
+## Design Direction
+- Premium, clean, data-forward aesthetic — think health tech meets financial services
+- Color palette: Use Lykys brand colors if available, otherwise a sophisticated health-tech palette (deep navy/dark teal primary, vibrant accent for data highlights, clean whites/off-whites)
+- Typography: Premium sans-serif (trust/authority feel) — e.g., Inter or similar geometric sans
+- Infographics should be built directly in code (SVG/CSS) — not placeholder images
+- Data visualizations: bar charts, pie charts, concentric circle diagrams, timeline graphics, network/skill graphs, comparison tables
+- Every data slide should have a visual element — no walls of text
+- Full-bleed hero images on roughly every 4th-5th slide for visual rhythm
+- This deck will be emailed to investors — it needs to tell the complete story without a presenter`
+});
+console.log(JSON.stringify(result));

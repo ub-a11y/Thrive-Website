@@ -39,6 +39,12 @@ The frontend follows a component-based architecture with pages in `client/src/pa
 - **Two conversion paths**: Free assessment and paid consultation (Calendly popup + inline widget)
 - **All interactive elements have `data-testid` attributes** for testing
 - **CalendlyButton** composes onClick handlers so additional callbacks (e.g. close mobile menu) work alongside the Calendly popup
+- **Smooth scroll**: `scroll-behavior: smooth` on html element for nav anchor links
+- **Contrast**: All text meets WCAG AA (4.5:1 normal, 3:1 large) — no text-gray-400 on cream, footer text bumped to /70, dark-on-green text at /85
+- **Button signifiers**: "Consultation — £50" and "View Pricing" use visible bordered button styles (not just underlined text)
+- **Section borders removed**: No border-y or border-t between sections — background color shifts provide separation
+- **Booking OR separator**: Visual "Or" divider between Calendly widget and consultation form
+- **Video testimonial YouTube IDs**: PH46jaLvsps, 8HMBMsGqv7U, ellTN5oEjjU (from thrivedoctor.health)
 
 ### Page Sections (home.tsx)
 1. Hero with oversized serif typography + two CTAs (Assessment + Book Consultation) + floating testimonial card
@@ -50,13 +56,13 @@ The frontend follows a component-based architecture with pages in `client/src/pa
 7. How It Works (3-step numbered process)
 8. What's Included (8 programme items in 2-column grid)
 9. Doctor Profile (Dr. Gaurav Gupta with photo + bio)
-10. Video Testimonials (2 placeholder cards with Play buttons)
+10. Video Testimonials (3 real YouTube embeds: "Tremendous Progress in 30 Days", "London 2012 Olympian", "A Patient's Longevity Journey")
 11. Corporate Wellness (dark green section with Tom Forrest quote)
 12. Text Testimonials (6 patient stories with Google reviews badge)
 13. Start Your Longevity Journey (dual path: free assessment + paid consultation)
 14. FAQ (10 questions, accordion)
 15. Newsletter signup (dark green "The Longevity Briefing" section)
-16. Booking section (side-by-side: info panel + Calendly inline widget + consultation form)
+16. Booking section (side-by-side: info panel + Calendly inline widget + "OR" separator + consultation form)
 
 ### Backend Architecture
 - **Runtime**: Node.js with Express 5

@@ -14,7 +14,6 @@ import {
   Check,
   Quote,
   Mail,
-  Play,
 } from "lucide-react";
 import {
   Accordion,
@@ -147,7 +146,7 @@ export default function Home() {
                     <div className="absolute inset-0 bg-[#163f28] transform scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-out"></div>
                   </a>
                   <CalendlyButton
-                    className="px-2 py-4 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] border-b border-[#1D5536] hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
+                    className="px-8 py-4 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] border border-[#1D5536] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] inline-flex items-center justify-center gap-3"
                     data-testid="button-hero-consultation"
                   >
                     Consultation — £50
@@ -195,15 +194,15 @@ export default function Home() {
       </section>
 
       {/* TRUSTED BY */}
-      <section className="py-10 bg-white border-y border-[#1D5536]/10" aria-label="Trusted by professionals from leading organisations" data-testid="section-trusted-by">
+      <section className="py-10 bg-white" aria-label="Trusted by professionals from leading organisations" data-testid="section-trusted-by">
         <div className="container mx-auto px-6 md:px-12">
           <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
-            <p className="font-heading text-[9px] uppercase tracking-[0.3em] text-gray-400 whitespace-nowrap">
+            <p className="font-heading text-[9px] uppercase tracking-[0.3em] text-gray-500 whitespace-nowrap">
               Trusted by professionals from
             </p>
             <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
               {["Goldman Sachs", "McKinsey & Co", "Google", "NHS", "BBC"].map((company, i) => (
-                <span key={i} className="font-serif text-xl md:text-2xl tracking-wide text-gray-400 hover:text-[#1D5536] transition-colors cursor-default" data-testid={`text-trusted-company-${i}`}>
+                <span key={i} className="font-serif text-xl md:text-2xl tracking-wide text-gray-500 hover:text-[#1D5536] transition-colors cursor-default" data-testid={`text-trusted-company-${i}`}>
                   {company}
                 </span>
               ))}
@@ -232,7 +231,7 @@ export default function Home() {
             </motion.p>
 
             <motion.div variants={fadeIn} className="bg-white p-8 md:p-12 max-w-xl mx-auto shadow-[0_20px_40px_rgba(0,0,0,0.06)] border border-gray-100">
-              <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-gray-400 mb-3">Initial Consultation</p>
+              <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-gray-500 mb-3">Initial Consultation</p>
               <p className="font-serif text-5xl text-[#1D5536] mb-2" data-testid="text-price">£50</p>
               <p className="text-gray-500 text-sm font-light mb-8">30-minute video consultation with a longevity doctor</p>
               <CalendlyButton
@@ -247,17 +246,17 @@ export default function Home() {
       </section>
 
       {/* AS FEATURED IN */}
-      <section className="py-10 bg-white border-y border-[#1D5536]/10" aria-label="Press mentions" data-testid="section-featured-in">
+      <section className="py-10 bg-white" aria-label="Press mentions" data-testid="section-featured-in">
         <div className="container mx-auto px-6 md:px-12">
           <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
-            <p className="font-heading text-[9px] uppercase tracking-[0.3em] text-gray-400 whitespace-nowrap">
+            <p className="font-heading text-[9px] uppercase tracking-[0.3em] text-gray-500 whitespace-nowrap">
               As Featured In
             </p>
             <div className="flex flex-wrap justify-center items-center gap-8 md:gap-14">
               {["The Lancet", "Tatler", "Evening Standard", "City A.M.", "Health & Fitness"].map((pub, i) => (
                 <span
                   key={i}
-                  className="font-serif text-lg md:text-xl tracking-wide text-gray-400 hover:text-[#1D5536] transition-colors cursor-default"
+                  className="font-serif text-lg md:text-xl tracking-wide text-gray-500 hover:text-[#1D5536] transition-colors cursor-default"
                   data-testid={`text-press-${pub.toLowerCase().replace(/\s+/g, '-')}`}
                 >
                   {pub}
@@ -283,7 +282,7 @@ export default function Home() {
                 <span className="italic text-[#C9A96E] font-light">elevated.</span>
               </motion.h2>
 
-              <div className="space-y-8 text-lg font-light text-[#F9F8F6]/80 max-w-lg">
+              <div className="space-y-8 text-lg font-light text-[#F9F8F6]/85 max-w-lg">
                 <motion.p variants={fadeIn}>
                   Success has a biological cost. The habits that drive high performance often accelerate ageing by undermining metabolic health and cardiovascular resilience.
                 </motion.p>
@@ -295,11 +294,11 @@ export default function Home() {
               <motion.div variants={fadeIn} className="mt-16 pt-16 border-t border-[#F9F8F6]/20 flex gap-16">
                 <div>
                   <div className="font-serif text-4xl mb-2 text-[#F9F8F6]">15<span className="text-[#C9A96E]">+</span></div>
-                  <div className="font-heading text-[9px] uppercase tracking-[0.2em] text-[#F9F8F6]/60">Years Experience</div>
+                  <div className="font-heading text-[9px] uppercase tracking-[0.2em] text-[#F9F8F6]/70">Years Experience</div>
                 </div>
                 <div>
                   <div className="font-serif text-4xl mb-2 text-[#F9F8F6]">1:1</div>
-                  <div className="font-heading text-[9px] uppercase tracking-[0.2em] text-[#F9F8F6]/60">Personal Care</div>
+                  <div className="font-heading text-[9px] uppercase tracking-[0.2em] text-[#F9F8F6]/70">Personal Care</div>
                 </div>
               </motion.div>
             </motion.div>
@@ -366,7 +365,7 @@ export default function Home() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="py-24 bg-[#F9F8F6] px-6 md:px-12 border-y border-[#1D5536]/10" aria-label="How it works" data-testid="section-how-it-works">
+      <section className="py-24 bg-[#F9F8F6] px-6 md:px-12" aria-label="How it works" data-testid="section-how-it-works">
         <div className="container mx-auto">
           <div className="text-center mb-20">
             <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">The Process</span>
@@ -404,7 +403,7 @@ export default function Home() {
                 A highly structured 3-month medical protocol designed to overhaul your health trajectory.
               </p>
               <CalendlyButton
-                className="flex items-center gap-3 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] border-b border-[#1D5536] pb-1 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
+                className="inline-flex items-center gap-3 px-6 py-3 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] border border-[#1D5536] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
                 data-testid="button-view-pricing"
               >
                 View Pricing <ArrowRight size={14} aria-hidden="true" />
@@ -426,7 +425,7 @@ export default function Home() {
       </section>
 
       {/* DOCTOR PROFILE */}
-      <section id="doctor" className="py-32 bg-[#F9F8F6] px-6 md:px-12 border-y border-[#1D5536]/10" aria-label="About the doctor" data-testid="section-doctor">
+      <section id="doctor" className="py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="About the doctor" data-testid="section-doctor">
         <div className="container mx-auto max-w-6xl">
           <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
             <motion.div
@@ -469,7 +468,7 @@ export default function Home() {
                   <p className="font-serif italic text-2xl text-[#1D5536] mb-4">
                     "Health is not merely the absence of disease — it is the presence of vitality."
                   </p>
-                  <p className="text-[10px] text-gray-400 uppercase tracking-widest font-heading">
+                  <p className="text-[10px] text-gray-500 uppercase tracking-widest font-heading">
                     MBBS, BMedSci Hons, MRCGP
                   </p>
                 </div>
@@ -488,40 +487,42 @@ export default function Home() {
             <p className="mt-4 text-gray-500 font-light max-w-xl mx-auto">Hear directly from our patients about their experience with Thrive Doctor.</p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {[
               {
                 title: "Tremendous Progress in 30 Days",
-                description: "A patient shares their transformation after just one month on the Thrive Doctor programme.",
-                gradient: "from-[#1D5536] to-[#2a7a4f]",
+                embedId: "PH46jaLvsps",
               },
               {
                 title: "London 2012 Olympian",
-                description: "An Olympic athlete explains how longevity medicine has enhanced their training and recovery.",
-                gradient: "from-[#1D5536] to-[#163f28]",
+                embedId: "8HMBMsGqv7U",
+              },
+              {
+                title: "A Patient's Longevity Journey",
+                embedId: "ellTN5oEjjU",
               },
             ].map((video, i) => (
-              <motion.a
+              <motion.div
                 key={i}
-                href="#testimonials"
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="group block focus:outline-none focus:ring-2 focus:ring-[#C9A96E] focus:ring-offset-2"
-                aria-label={`Watch video testimonial: ${video.title}`}
-                data-testid={`link-video-testimonial-${i}`}
+                transition={{ delay: i * 0.1 }}
+                className="group"
+                data-testid={`video-testimonial-${i}`}
               >
-                <div className={`aspect-video bg-gradient-to-br ${video.gradient} shadow-lg flex items-center justify-center relative overflow-hidden group-hover:shadow-xl transition-shadow duration-300`}>
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors"></div>
-                  <div className="relative z-10 w-16 h-16 bg-white/90 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                    <Play size={24} className="text-[#1D5536] ml-1" fill="currentColor" aria-hidden="true" />
-                  </div>
-                  <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/60 to-transparent">
-                    <p className="text-white font-serif text-lg">{video.title}</p>
-                  </div>
+                <div className="aspect-video shadow-lg overflow-hidden bg-black">
+                  <iframe
+                    src={`https://www.youtube.com/embed/${video.embedId}?rel=0&showinfo=0`}
+                    title={video.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    loading="lazy"
+                    className="w-full h-full"
+                  />
                 </div>
-                <p className="mt-4 text-sm text-gray-500 font-light">{video.description}</p>
-              </motion.a>
+                <p className="mt-4 font-serif text-lg text-[#1A1A1A]">{video.title}</p>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -534,7 +535,7 @@ export default function Home() {
             <div>
               <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-4">Enterprise</span>
               <h2 className="font-serif text-4xl md:text-5xl mb-6">Corporate Wellness</h2>
-              <p className="font-light text-[#F9F8F6]/80 mb-8 leading-relaxed">
+              <p className="font-light text-[#F9F8F6]/85 mb-8 leading-relaxed">
                 Elevate your executive team's performance with our bespoke corporate health strategies. We design programmes that reduce burnout and optimise cognitive function at the highest levels of leadership.
               </p>
               <a
@@ -589,7 +590,7 @@ export default function Home() {
                 </p>
                 <div className="pt-6 border-t border-gray-100">
                   <div className="font-heading text-xs font-medium uppercase tracking-widest text-[#1A1A1A] mb-1">{t.name}</div>
-                  <div className="font-heading text-[10px] uppercase tracking-widest text-gray-400">{t.role}</div>
+                  <div className="font-heading text-[10px] uppercase tracking-widest text-gray-500">{t.role}</div>
                 </div>
               </motion.div>
             ))}
@@ -607,7 +608,7 @@ export default function Home() {
       </section>
 
       {/* START YOUR LONGEVITY JOURNEY (Dual Path) */}
-      <section className="py-24 bg-white px-6 md:px-12 border-t border-[#1D5536]/10" aria-label="Start your longevity journey" data-testid="section-dual-path">
+      <section className="py-24 bg-white px-6 md:px-12" aria-label="Start your longevity journey" data-testid="section-dual-path">
         <div className="container mx-auto max-w-4xl">
           <div className="text-center mb-16">
             <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">Get Started</span>
@@ -631,7 +632,7 @@ export default function Home() {
 
             <div className="bg-[#1D5536] p-8 md:p-10 text-[#F9F8F6] text-center flex flex-col">
               <h3 className="font-serif text-2xl mb-4">Book a Consultation</h3>
-              <p className="font-light text-[#F9F8F6]/70 mb-4 flex-grow">
+              <p className="font-light text-[#F9F8F6]/80 mb-4 flex-grow">
                 30-minute video consultation with a longevity doctor. We'll discuss your goals and create a clear next step.
               </p>
               <p className="font-serif text-3xl text-[#C9A96E] mb-6">£50</p>
@@ -647,7 +648,7 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="py-32 bg-[#F9F8F6] px-6 md:px-12 border-t border-[#1D5536]/10" aria-label="Frequently asked questions" data-testid="section-faq">
+      <section className="py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="Frequently asked questions" data-testid="section-faq">
         <div className="container mx-auto max-w-3xl">
           <div className="mb-20 text-center">
             <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">Inquiries</span>
@@ -674,7 +675,7 @@ export default function Home() {
         <div className="container mx-auto max-w-xl text-center">
           <Mail className="w-8 h-8 text-[#C9A96E] mx-auto mb-6" strokeWidth={1.5} aria-hidden="true" />
           <h2 className="font-serif text-4xl mb-4">The Longevity Briefing</h2>
-          <p className="font-light text-[#F9F8F6]/70 mb-8">
+          <p className="font-light text-[#F9F8F6]/80 mb-8">
             Curated medical insights and performance strategies, delivered directly to your inbox.
           </p>
           <NewsletterForm />
@@ -693,34 +694,40 @@ export default function Home() {
                 </span>
 
                 <h3 className="font-serif text-3xl md:text-4xl mb-6 leading-tight">Book Your Consultation</h3>
-                <p className="text-[#F9F8F6]/70 mb-8 text-sm font-light leading-relaxed">
+                <p className="text-[#F9F8F6]/80 mb-8 text-sm font-light leading-relaxed">
                   30-minute video consultation with a longevity doctor. We'll discuss your goals, assess key risks, and create a clear next step.
                 </p>
 
                 <div className="space-y-6">
                   <div>
                     <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-2">Format</h4>
-                    <p className="text-[#F9F8F6]/80 text-sm font-light">Video Consultation<br />London-Based Doctors</p>
+                    <p className="text-[#F9F8F6]/85 text-sm font-light">Video Consultation<br />London-Based Doctors</p>
                   </div>
                   <div>
                     <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-2">Price</h4>
-                    <p className="text-[#F9F8F6]/80 text-sm font-light">From £50</p>
+                    <p className="text-[#F9F8F6]/85 text-sm font-light">From £50</p>
                   </div>
                   <div>
                     <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-2">Response Time</h4>
-                    <p className="text-[#F9F8F6]/80 text-sm font-light">Within 24 Hours</p>
+                    <p className="text-[#F9F8F6]/85 text-sm font-light">Within 24 Hours</p>
                   </div>
                 </div>
               </div>
             </div>
 
             <div className="md:w-7/12 bg-white">
-              <div className="p-6 md:p-8 border-b border-gray-100">
-                <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-gray-400 mb-4">Choose a Time</p>
+              <div className="p-6 md:p-8">
+                <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-gray-500 mb-4">Choose a Time</p>
                 <CalendlyEmbed url="https://calendly.com/thrivedoctor/longevitymasterplan" />
               </div>
+              <div className="relative px-6 md:px-8 py-4">
+                <div className="absolute inset-x-6 md:inset-x-8 top-1/2 h-[1px] bg-gray-200"></div>
+                <div className="relative flex justify-center">
+                  <span className="bg-white px-4 font-heading text-[10px] uppercase tracking-[0.3em] text-gray-400">Or</span>
+                </div>
+              </div>
               <div className="p-6 md:p-8 bg-[#163f28]">
-                <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#F9F8F6]/50 mb-6 text-center">Or send us a message</p>
+                <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#F9F8F6]/70 mb-6 text-center">Send us a message</p>
                 <ConsultationForm />
               </div>
             </div>
