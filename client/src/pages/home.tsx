@@ -325,7 +325,7 @@ export default function Home() {
       </section>
 
       {/* FIVE PILLARS */}
-      <section id="pillars" className="py-24 md:py-32 px-6 md:px-12 bg-white" aria-label="Our approach — Five Pillars of Longevity" data-testid="section-pillars">
+      <section id="pillars" className="py-24 md:py-32 px-6 md:px-12 bg-white overflow-hidden" aria-label="Our approach — Five Pillars of Longevity" data-testid="section-pillars">
         <div className="container mx-auto">
           <div className="text-center mb-20">
             <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">The Framework</span>
@@ -335,25 +335,44 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          <div className="flex flex-col lg:flex-row gap-0 max-w-6xl mx-auto">
             {pillars.map((pillar, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="p-8 bg-[#F9F8F6] border border-[#1D5536]/10 hover:shadow-lg hover:border-[#C9A96E]/30 transition-all duration-300 group"
+                transition={{ delay: i * 0.12, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                className="group relative flex-1 flex flex-col items-center text-center"
                 data-testid={`card-pillar-${i}`}
               >
-                <pillar.icon className="w-8 h-8 mb-6 text-[#C9A96E] group-hover:scale-110 transition-transform" strokeWidth={1.5} aria-hidden="true" />
-                <h3 className="font-serif text-2xl text-[#1A1A1A] mb-4">{pillar.title}</h3>
-                <p className="font-light text-gray-600 leading-relaxed text-sm">{pillar.desc}</p>
+                <div className="relative w-full flex flex-col items-center">
+                  <div className="w-16 h-16 bg-[#1D5536] flex items-center justify-center relative z-10 group-hover:bg-[#C9A96E] transition-colors duration-500">
+                    <pillar.icon className="w-7 h-7 text-[#F9F8F6]" strokeWidth={1.5} aria-hidden="true" />
+                  </div>
+
+                  <div className="w-[2px] h-20 bg-gradient-to-b from-[#1D5536] to-[#C9A96E]/40 group-hover:to-[#C9A96E] transition-colors duration-500"></div>
+
+                  <div className="w-full px-4 lg:px-6 pb-8">
+                    <div className="font-heading text-[9px] uppercase tracking-[0.3em] text-[#C9A96E] mb-3">
+                      {String(i + 1).padStart(2, '0')}
+                    </div>
+                    <h3 className="font-serif text-xl lg:text-2xl text-[#1A1A1A] mb-4">{pillar.title}</h3>
+                    <p className="font-light text-gray-600 leading-relaxed text-sm">{pillar.desc}</p>
+                  </div>
+                </div>
+
+                {i < pillars.length - 1 && (
+                  <div className="hidden lg:block absolute top-8 -right-px w-[1px] h-[calc(100%-2rem)] bg-[#1D5536]/10"></div>
+                )}
+                {i < pillars.length - 1 && (
+                  <div className="lg:hidden w-24 h-[1px] bg-[#1D5536]/10 mx-auto mb-8"></div>
+                )}
               </motion.div>
             ))}
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-16 text-center">
             <CalendlyButton
               className="inline-flex items-center gap-3 px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#163f28] focus:outline-none focus:ring-2 focus:ring-[#C9A96E] transition-all duration-300"
               data-testid="button-pillars-book"
