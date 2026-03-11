@@ -39,12 +39,14 @@ export function CalendlyButton({
   url = "https://calendly.com/thrivedoctor/longevitymasterplan",
   children,
   className = "",
+  onClick,
   ...rest
 }: { 
   url?: string; 
   children: React.ReactNode;
   className?: string;
-} & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
+} & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'>) {
   useEffect(() => {
     const link = document.createElement("link");
     link.href = "https://assets.calendly.com/assets/external/widget.css";
@@ -62,14 +64,15 @@ export function CalendlyButton({
     };
   }, []);
 
-  const openCalendly = () => {
+  const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
     if (window.Calendly) {
       window.Calendly.initPopupWidget({ url });
     }
+    onClick?.(e);
   };
 
   return (
-    <button onClick={openCalendly} className={className} aria-label="Book a consultation" {...rest}>
+    <button onClick={handleClick} className={className} aria-label="Book a consultation" {...rest}>
       {children}
     </button>
   );

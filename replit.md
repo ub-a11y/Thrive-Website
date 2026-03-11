@@ -2,7 +2,7 @@
 
 ## Overview
 
-Thrive Doctor is a longevity medicine platform for a UK-based doctor-led healthcare service. The application serves as a premium lead generation website with consultation booking, newsletter subscriptions, and Calendly integration. The site uses clear, approachable language aligned with UX best practices (Krug, Jakob's Law, Hick's Law, POUR accessibility).
+Thrive Doctor is a longevity medicine platform for a UK-based doctor-led healthcare service. The application serves as a premium lead generation website with consultation booking, newsletter subscriptions, and Calendly integration. The site uses an editorial magazine aesthetic (Editorial Tightened design) with clear, approachable language aligned with UX best practices (Krug, Jakob's Law, Hick's Law, POUR accessibility).
 
 ## User Preferences
 
@@ -18,37 +18,45 @@ Preferred communication style: Simple, everyday language.
 - **UI Components**: shadcn/ui component library (New York style variant)
 - **Animations**: Framer Motion for smooth page transitions
 - **Build Tool**: Vite with custom plugins for Replit integration
-- **Typography**: Cormorant Garamond (serif), Montserrat (heading), Inter (body), JetBrains Mono (mono)
+- **Typography**: Cormorant Garamond (serif headings), Montserrat (labels/nav), Inter (body), JetBrains Mono (mono)
 
 The frontend follows a component-based architecture with pages in `client/src/pages/`, reusable components in `client/src/components/`, and UI primitives in `client/src/components/ui/`.
 
+### Design Direction: Editorial Tightened
+- **Aesthetic**: Premium editorial magazine feel — oversized serif headings, generous whitespace, asymmetric layouts, gold accent dividers
+- **Background**: Cream #F9F8F6 (primary bg), White (card/section alternation)
+- **Brand colors**: Primary #1D5536 (Thrive Green), Secondary #C9A96E (Champagne Gold), Dark green #163f28 (footer/dark sections)
+- **Foreground text**: #1A1A1A (near-black for body), #F9F8F6 (light text on dark sections)
+- **Nav style**: Transparent → cream on scroll, underline hover effects, Montserrat uppercase labels
+- **Editorial images**: `editorial-hero.png`, `editorial-doctor.png`, `editorial-abstract.png` in `attached_assets/`
+
 ### Key Design Decisions
-- **No technical jargon**: CTAs use "Book a Consultation", "Start Longevity Assessment" etc.
-- **Visual hierarchy**: Sections use generous padding, rounded cards with shadows, alternating bg tones (#fafaf8/white)
-- **Accessibility**: WCAG 4.5:1 contrast ratios, keyboard navigable, aria labels, focus indicators, POUR compliance
-- **Brand colors**: Primary #1D5536 (Thrive Green), Secondary #C9A96E (Champagne Gold)
+- **No technical jargon**: CTAs use "Book a Consultation", "Start Assessment" etc.
+- **Visual hierarchy**: Sections alternate between cream (#F9F8F6), white, and dark green (#1D5536) backgrounds for editorial contrast
+- **Accessibility**: WCAG 4.5:1 contrast ratios, keyboard navigable, aria labels, focus indicators (gold ring), POUR compliance
 - **Calendly URL**: `calendly.com/thrivedoctor/longevitymasterplan` (matching live site)
-- **Pricing**: £50 initial consultation clearly displayed
+- **Pricing**: £50 initial consultation clearly displayed in pricing card and dual-path section
 - **Two conversion paths**: Free assessment and paid consultation (Calendly popup + inline widget)
 - **All interactive elements have `data-testid` attributes** for testing
+- **CalendlyButton** composes onClick handlers so additional callbacks (e.g. close mobile menu) work alongside the Calendly popup
 
 ### Page Sections (home.tsx)
-1. Hero with two CTAs (Assessment + Book Consultation)
+1. Hero with oversized serif typography + two CTAs (Assessment + Book Consultation) + floating testimonial card
 2. Trusted By social proof (Goldman Sachs, McKinsey, Google, NHS, BBC)
 3. "Longevity Medicine, done properly" with £50 pricing card
 4. As Featured In press mentions (The Lancet, Tatler, Evening Standard, City A.M., Health & Fitness)
-5. Why Choose Us (3 cards: Doctor-Led, Data-Driven, Fits Your Lifestyle)
-6. About the Doctor (Dr. Gaurav Gupta bio with photo)
-7. Five Pillars of Longevity (Metabolic, Heart, Brain, Sleep, Strength)
-8. What's Included (8 programme items)
-9. How It Works (3-step process)
-10. Video Testimonials (placeholder cards)
-11. Text Testimonials (6 patient stories with Google reviews badge)
-12. Start Your Longevity Journey (dual path: free assessment + paid consultation)
-13. FAQ (10 questions, accordion)
-14. Corporate Wellness (B2B section with Tom Forrest testimonial)
-15. Newsletter signup
-16. Booking section (Calendly inline widget + consultation form)
+5. "Medicine, elevated" approach section (dark green bg) with stats
+6. Five Pillars of Longevity (card grid: Metabolic, Heart, Brain, Sleep, Strength)
+7. How It Works (3-step numbered process)
+8. What's Included (8 programme items in 2-column grid)
+9. Doctor Profile (Dr. Gaurav Gupta with photo + bio)
+10. Video Testimonials (2 placeholder cards with Play buttons)
+11. Corporate Wellness (dark green section with Tom Forrest quote)
+12. Text Testimonials (6 patient stories with Google reviews badge)
+13. Start Your Longevity Journey (dual path: free assessment + paid consultation)
+14. FAQ (10 questions, accordion)
+15. Newsletter signup (dark green "The Longevity Briefing" section)
+16. Booking section (side-by-side: info panel + Calendly inline widget + consultation form)
 
 ### Backend Architecture
 - **Runtime**: Node.js with Express 5
@@ -68,7 +76,7 @@ The frontend follows a component-based architecture with pages in `client/src/pa
 ### Design Patterns
 - **Monorepo Structure**: Client, server, and shared code in single repository
 - **Shared Types**: Zod schemas with drizzle-zod for type-safe validation across stack
-- **Path Aliases**: `@/` for client code, `@shared/` for shared modules
+- **Path Aliases**: `@/` for client code, `@shared/` for shared modules, `@assets/` for attached_assets
 
 ### Post-Merge Setup
 - **Script**: `scripts/post-merge.sh` (runs `npm install` + `drizzle-kit push`)

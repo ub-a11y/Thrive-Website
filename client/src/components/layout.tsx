@@ -26,7 +26,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { label: "Approach", href: "#approach" },
     { label: "The Pillars", href: "#pillars" },
     { label: "Programme", href: "#programme" },
-    { label: "Journal", href: "#journal" },
+    { label: "Testimonials", href: "#testimonials" },
   ];
 
   return (
