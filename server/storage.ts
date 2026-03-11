@@ -24,46 +24,54 @@ export interface IStorage {
   createNewsletterSubscriber(email: InsertNewsletterSubscriber): Promise<NewsletterSubscriber>;
 }
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  connectionTimeoutMillis: 10000,
-  idleTimeoutMillis: 30000,
-  max: 10,
-});
+let pool: InstanceType<typeof Pool> | null = null;
+let db: ReturnType<typeof drizzle> | null = null;
 
-pool.on("error", (err) => {
-  console.error("Unexpected database pool error:", err);
-});
+function getDb() {
+  if (!db) {
+    pool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+      connectionTimeoutMillis: 10000,
+      idleTimeoutMillis: 30000,
+      max: 10,
+    });
 
-const db = drizzle(pool);
+    pool.on("error", (err) => {
+      console.error("Unexpected database pool error:", err);
+    });
+
+    db = drizzle(pool);
+  }
+  return db;
+}
 
 export class DatabaseStorage implements IStorage {
   async getUser(id: string): Promise<User | undefined> {
-    const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
+    const result = await getDb().select().from(users).where(eq(users.id, id)).limit(1);
     return result[0];
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    const result = await db.select().from(users).where(eq(users.username, username)).limit(1);
+    const result = await getDb().select().from(users).where(eq(users.username, username)).limit(1);
     return result[0];
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const result = await db.insert(users).values(insertUser).returning();
+    const result = await getDb().insert(users).values(insertUser).returning();
     return result[0];
   }
 
   async createConsultationRequest(request: InsertConsultationRequest): Promise<ConsultationRequest> {
-    const result = await db.insert(consultationRequests).values(request).returning();
+    const result = await getDb().insert(consultationRequests).values(request).returning();
     return result[0];
   }
 
   async getAllConsultationRequests(): Promise<ConsultationRequest[]> {
-    return await db.select().from(consultationRequests).orderBy(desc(consultationRequests.createdAt));
+    return await getDb().select().from(consultationRequests).orderBy(desc(consultationRequests.createdAt));
   }
 
   async createNewsletterSubscriber(subscriber: InsertNewsletterSubscriber): Promise<NewsletterSubscriber> {
-    const result = await db.insert(newsletterSubscribers).values(subscriber).returning();
+    const result = await getDb().insert(newsletterSubscribers).values(subscriber).returning();
     return result[0];
   }
 }
