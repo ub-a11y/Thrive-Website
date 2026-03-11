@@ -658,7 +658,7 @@ export default function Home() {
               { q: "How is this different from wellness coaching?", a: "This is medical, not cosmetic. All consultations are with doctors using diagnostics, biomarkers, metabolic data, sleep analysis and VO₂ max assessments. Everything is measurable, evidence-based and designed to produce real health improvements." },
             ].map((item, i) => (
               <AccordionItem key={i} value={`item-${i}`} className="border-b border-primary/5">
-                <AccordionTrigger className="font-serif text-lg text-primary hover:text-secondary text-left py-6 transition-colors focus:outline-none focus:ring-2 focus:ring-secondary rounded">
+                <AccordionTrigger className="font-serif text-lg text-primary hover:text-secondary text-left py-6 transition-colors focus:outline-none focus:ring-2 focus:ring-secondary rounded" data-testid={`button-faq-${i}`}>
                   {item.q}
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground leading-relaxed pb-6">

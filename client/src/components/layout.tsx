@@ -128,10 +128,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div>
             <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-secondary mb-6">Services</h4>
             <ul className="space-y-4 text-sm text-white/70">
-              <li><a href="#services" className="hover:text-white focus:text-white focus:outline-none transition-colors">Longevity Assessment</a></li>
-              <li><a href="#services" className="hover:text-white focus:text-white focus:outline-none transition-colors">Health Optimisation</a></li>
-              <li><a href="#services" className="hover:text-white focus:text-white focus:outline-none transition-colors">Preventative Medicine</a></li>
-              <li><a href="#corporate" className="hover:text-white focus:text-white focus:outline-none transition-colors">Corporate Wellness</a></li>
+              <li><a href="#services" className="hover:text-white focus:text-white focus:outline-none transition-colors" data-testid="link-footer-longevity-assessment">Longevity Assessment</a></li>
+              <li><a href="#services" className="hover:text-white focus:text-white focus:outline-none transition-colors" data-testid="link-footer-health-optimisation">Health Optimisation</a></li>
+              <li><a href="#services" className="hover:text-white focus:text-white focus:outline-none transition-colors" data-testid="link-footer-preventative-medicine">Preventative Medicine</a></li>
+              <li><a href="#corporate" className="hover:text-white focus:text-white focus:outline-none transition-colors" data-testid="link-footer-corporate-wellness">Corporate Wellness</a></li>
             </ul>
           </div>
 
@@ -140,15 +140,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <ul className="space-y-4 text-sm text-white/70">
               <li>London, UK</li>
               <li>Video Consultations Available</li>
-              <li><a href="mailto:concierge@thrivedoctor.health" className="hover:text-white focus:text-white focus:outline-none transition-colors">concierge@thrivedoctor.health</a></li>
+              <li><a href="mailto:concierge@thrivedoctor.health" className="hover:text-white focus:text-white focus:outline-none transition-colors" data-testid="link-footer-email">concierge@thrivedoctor.health</a></li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-secondary mb-6">Legal</h4>
             <ul className="space-y-4 text-sm text-white/70">
-              <li><a href="#" className="hover:text-white focus:text-white focus:outline-none transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-white focus:text-white focus:outline-none transition-colors">Terms of Service</a></li>
+              <li><a href="#" className="hover:text-white focus:text-white focus:outline-none transition-colors" data-testid="link-footer-privacy">Privacy Policy</a></li>
+              <li><a href="#" className="hover:text-white focus:text-white focus:outline-none transition-colors" data-testid="link-footer-terms">Terms of Service</a></li>
             </ul>
           </div>
         </div>

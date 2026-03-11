@@ -38,12 +38,13 @@ export function CalendlyEmbed({ url = "https://calendly.com/thrivedoctor/longevi
 export function CalendlyButton({ 
   url = "https://calendly.com/thrivedoctor/longevitymasterplan",
   children,
-  className = ""
+  className = "",
+  ...rest
 }: { 
   url?: string; 
   children: React.ReactNode;
   className?: string;
-}) {
+} & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   useEffect(() => {
     const link = document.createElement("link");
     link.href = "https://assets.calendly.com/assets/external/widget.css";
@@ -68,7 +69,7 @@ export function CalendlyButton({
   };
 
   return (
-    <button onClick={openCalendly} className={className} aria-label="Book a consultation">
+    <button onClick={openCalendly} className={className} aria-label="Book a consultation" {...rest}>
       {children}
     </button>
   );
