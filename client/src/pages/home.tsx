@@ -122,7 +122,9 @@ const videoTestimonials = [
 
 function VideoTestimonials() {
   const [featuredIndex, setFeaturedIndex] = useState(0);
+  const [userInitiated, setUserInitiated] = useState(false);
   const handleThumbnailClick = (index: number) => {
+    setUserInitiated(true);
     setFeaturedIndex(index);
   };
 
@@ -175,7 +177,7 @@ function VideoTestimonials() {
             >
               <div className="aspect-video overflow-hidden bg-black">
                 <iframe
-                  src={`https://www.youtube.com/embed/${featured.embedId}?rel=0&showinfo=0&autoplay=1&mute=1`}
+                  src={`https://www.youtube.com/embed/${featured.embedId}?rel=0&showinfo=0&autoplay=1${userInitiated ? "" : "&mute=1"}`}
                   title={featured.title}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
