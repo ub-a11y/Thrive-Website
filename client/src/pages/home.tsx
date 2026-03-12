@@ -122,6 +122,12 @@ const videoTestimonials = [
 
 function VideoTestimonials() {
   const [featuredIndex, setFeaturedIndex] = useState(0);
+  const [shouldAutoplay, setShouldAutoplay] = useState(false);
+
+  const handleThumbnailClick = (index: number) => {
+    setShouldAutoplay(true);
+    setFeaturedIndex(index);
+  };
 
   const featured = videoTestimonials[featuredIndex];
   const thumbnails = videoTestimonials
@@ -172,7 +178,7 @@ function VideoTestimonials() {
             >
               <div className="aspect-video overflow-hidden bg-black">
                 <iframe
-                  src={`https://www.youtube.com/embed/${featured.embedId}?rel=0&showinfo=0`}
+                  src={`https://www.youtube.com/embed/${featured.embedId}?rel=0&showinfo=0${shouldAutoplay ? "&autoplay=1" : ""}`}
                   title={featured.title}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
@@ -195,7 +201,7 @@ function VideoTestimonials() {
             {thumbnails.map((video) => (
               <button
                 key={video.originalIndex}
-                onClick={() => setFeaturedIndex(video.originalIndex)}
+                onClick={() => handleThumbnailClick(video.originalIndex)}
                 className="group text-left bg-black/20 p-2.5 md:p-3 rounded-sm shadow-lg hover:bg-black/30 hover:ring-1 hover:ring-[#C9A96E]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E] transition-all duration-300 cursor-pointer"
                 data-testid={`video-testimonial-${video.originalIndex}`}
                 aria-label={`Watch: ${video.title}`}
