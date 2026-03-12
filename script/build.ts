@@ -33,11 +33,16 @@ const allowlist = [
 const pgNativePlugin: Plugin = {
   name: "pg-native-shim",
   setup(build) {
+    build.onResolve({ filter: /\/native$/ }, (args) => {
+      if (args.resolveDir.includes("node_modules/pg")) {
+        return { path: args.path, namespace: "pg-native-shim" };
+      }
+    });
     build.onResolve({ filter: /pg-native/ }, () => {
       return { path: "pg-native", namespace: "pg-native-shim" };
     });
     build.onLoad({ filter: /.*/, namespace: "pg-native-shim" }, () => {
-      return { contents: "module.exports = null;", loader: "js" };
+      return { contents: "module.exports = {};", loader: "js" };
     });
   },
 };
