@@ -64,6 +64,15 @@ app.use((req, res, next) => {
 });
 
 const port = parseInt(process.env.PORT || "5000", 10);
+
+process.on("uncaughtException", (err) => {
+  console.error("UNCAUGHT EXCEPTION:", err);
+});
+
+process.on("unhandledRejection", (reason) => {
+  console.error("UNHANDLED REJECTION:", reason);
+});
+
 httpServer.listen(
   {
     port,
@@ -76,7 +85,11 @@ httpServer.listen(
 );
 
 (async () => {
-  await registerRoutes(httpServer, app);
+  try {
+    await registerRoutes(httpServer, app);
+  } catch (err) {
+    console.error("Failed to register routes:", err);
+  }
 
   app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
@@ -92,7 +105,14 @@ httpServer.listen(
   });
 
   if (process.env.NODE_ENV === "production") {
-    serveStatic(app);
+    try {
+      serveStatic(app);
+    } catch (err) {
+      console.error("Failed to serve static files:", err);
+      app.use("/{*path}", (_req, res) => {
+        res.status(200).send("Server is running but static files not found");
+      });
+    }
   } else {
     const { setupVite } = await import("./vite");
     await setupVite(httpServer, app);

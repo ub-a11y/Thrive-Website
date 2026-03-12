@@ -103,3 +103,7 @@ The frontend follows a component-based architecture with pages in `client/src/pa
 ### Development Tools
 - **Replit Plugins**: Cartographer, dev banner, and runtime error overlay
 - **Custom Vite Plugin**: Meta images plugin for OpenGraph tag management
+
+### Production Build Notes
+- **esbuild pg-native shim**: The build script (`script/build.ts`) includes a plugin that shims `pg-native` to `null`. Without this, esbuild mangles `pg`'s try/catch around `require("pg-native")` into `catch(t){throw t}`, causing a crash in deployment when `pg-native` isn't installed. This is a known esbuild bundling issue with the `pg` package.
+- **rollup**: Must stay in `devDependencies` — it's a build tool used by Vite, not needed at runtime
