@@ -46,6 +46,14 @@ The frontend follows a component-based architecture with pages in `client/src/pa
 - **Booking OR separator**: Visual "Or" divider between Calendly widget and consultation form
 - **Video testimonial YouTube IDs**: PH46jaLvsps, 8HMBMsGqv7U, ellTN5oEjjU (from thrivedoctor.health)
 
+### Assessment Flow (assessment.tsx)
+- **Route**: `/assessment` — full-page multi-step form replacing external Google Form
+- **7 sections**: Personal Details, Medical History, Lifestyle & Routine, Mental Fitness, Substance Use, Additional Questions, Consent & Preferences
+- **Plus review step** (step 8 of 8) with edit-back-to-section buttons
+- **Features**: Progress bar, animated step transitions (Framer Motion), card-style radio selectors, visual satisfaction scale (1-5), frequency scales, conditional follow-up fields with smooth reveal, client-side validation, GDPR consent enforcement
+- **API**: POST `/api/assessments` saves to `assessment_submissions` table
+- **All "Start Assessment" buttons** on home page link to `/assessment` via wouter `<Link>`
+
 ### Page Sections (home.tsx)
 1. Hero with oversized serif typography + two CTAs (Assessment + Book Consultation) + floating testimonial card
 2. Trusted By social proof (Goldman Sachs, McKinsey, Google, NHS, BBC)
@@ -78,6 +86,7 @@ The frontend follows a component-based architecture with pages in `client/src/pa
   - `users` - Basic user authentication
   - `consultation_requests` - Lead capture for healthcare consultations
   - `newsletter_subscribers` - Email list management (with duplicate detection)
+  - `assessment_submissions` - Multi-step health assessment form submissions (21 questions across 7 sections)
 
 ### Design Patterns
 - **Monorepo Structure**: Client, server, and shared code in single repository

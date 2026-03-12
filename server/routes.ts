@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertConsultationRequestSchema, insertNewsletterSchema } from "@shared/schema";
+import { insertConsultationRequestSchema, insertNewsletterSchema, insertAssessmentSchema } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 
 export async function registerRoutes(
@@ -84,6 +84,33 @@ export async function registerRoutes(
       res.status(500).json({
         success: false,
         message: "Failed to subscribe. Please try again.",
+      });
+    }
+  });
+
+  app.post("/api/assessments", async (req, res) => {
+    try {
+      const validatedData = insertAssessmentSchema.parse(req.body);
+      const submission = await storage.createAssessmentSubmission(validatedData);
+      
+      res.status(201).json({
+        success: true,
+        message: "Assessment submitted successfully.",
+        data: submission
+      });
+    } catch (error: any) {
+      if (error.name === "ZodError") {
+        const validationError = fromZodError(error);
+        return res.status(400).json({
+          success: false,
+          message: validationError.message,
+        });
+      }
+      
+      console.error("Error creating assessment submission:", error);
+      res.status(500).json({
+        success: false,
+        message: "Failed to submit assessment. Please try again.",
       });
     }
   });

@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { Layout } from "@/components/layout";
 import { ConsultationForm } from "@/components/consultation-form";
 import { NewsletterForm } from "@/components/newsletter-form";
@@ -266,8 +267,8 @@ export default function Home() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-8 items-center sm:items-start">
-                  <a
-                    href="#booking"
+                  <Link
+                    href="/assessment"
                     className="group w-full sm:w-auto relative px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] overflow-hidden inline-flex items-center justify-center gap-3 focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
                     data-testid="button-hero-assessment"
                   >
@@ -275,7 +276,7 @@ export default function Home() {
                       Start Assessment <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                     </span>
                     <div className="absolute inset-0 bg-[#163f28] transform scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-out"></div>
-                  </a>
+                  </Link>
                   <CalendlyButton
                     className="px-8 py-4 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] border border-[#1D5536] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] inline-flex items-center justify-center gap-3"
                     data-testid="button-hero-consultation"
@@ -650,13 +651,13 @@ export default function Home() {
               <p className="font-light text-[#F9F8F6]/85 mb-8 leading-relaxed">
                 Elevate your executive team's performance with our bespoke corporate health strategies. We design programmes that reduce burnout and optimise cognitive function at the highest levels of leadership.
               </p>
-              <a
-                href="#booking"
+              <Link
+                href="/assessment"
                 className="px-8 py-4 bg-transparent border border-[#F9F8F6] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#F9F8F6] hover:text-[#1D5536] transition-colors duration-500 inline-block focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
                 data-testid="button-corporate-enquire"
               >
                 Enquire Now
-              </a>
+              </Link>
             </div>
 
             <div className="bg-[#163f28] p-10 md:p-14 relative">
@@ -733,13 +734,13 @@ export default function Home() {
               <p className="font-light text-gray-600 mb-8 flex-grow">
                 Take our quick health questionnaire to understand where your health stands and what you could improve.
               </p>
-              <a
-                href="#booking"
+              <Link
+                href="/assessment"
                 className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-[#1D5536] text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
                 data-testid="button-free-assessment"
               >
                 Start Assessment <ArrowRight size={14} aria-hidden="true" />
-              </a>
+              </Link>
             </div>
 
             <div className="bg-[#1D5536] p-8 md:p-10 text-[#F9F8F6] text-center flex flex-col">

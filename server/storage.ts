@@ -10,7 +10,10 @@ import {
   consultationRequests,
   type NewsletterSubscriber,
   type InsertNewsletterSubscriber,
-  newsletterSubscribers
+  newsletterSubscribers,
+  type AssessmentSubmission,
+  type InsertAssessment,
+  assessmentSubmissions
 } from "@shared/schema";
 
 const { Pool } = pg;
@@ -22,6 +25,7 @@ export interface IStorage {
   createConsultationRequest(request: InsertConsultationRequest): Promise<ConsultationRequest>;
   getAllConsultationRequests(): Promise<ConsultationRequest[]>;
   createNewsletterSubscriber(email: InsertNewsletterSubscriber): Promise<NewsletterSubscriber>;
+  createAssessmentSubmission(assessment: InsertAssessment): Promise<AssessmentSubmission>;
 }
 
 let pool: InstanceType<typeof Pool> | null = null;
@@ -75,6 +79,11 @@ export class DatabaseStorage implements IStorage {
 
   async createNewsletterSubscriber(subscriber: InsertNewsletterSubscriber): Promise<NewsletterSubscriber> {
     const result = await getDb().insert(newsletterSubscribers).values(subscriber).returning();
+    return result[0];
+  }
+
+  async createAssessmentSubmission(assessment: InsertAssessment): Promise<AssessmentSubmission> {
+    const result = await getDb().insert(assessmentSubmissions).values(assessment).returning();
     return result[0];
   }
 }
