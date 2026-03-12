@@ -21,15 +21,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselPrevious,
-  CarouselNext,
-  type CarouselApi,
-} from "@/components/ui/carousel";
-import { useState, useEffect, useCallback } from "react";
+import { useState } from "react";
 import heroImg from "@assets/editorial-hero.webp";
 import doctorImg from "@assets/editorial-doctor.webp";
 import abstractImg from "@assets/editorial-abstract.webp";
@@ -127,35 +119,22 @@ const videoTestimonials = [
   },
 ];
 
-function VideoTestimonialsCarousel() {
-  const [api, setApi] = useState<CarouselApi>();
-  const [current, setCurrent] = useState(0);
-  const [count, setCount] = useState(0);
+function VideoTestimonials() {
+  const [featuredIndex, setFeaturedIndex] = useState(0);
 
-  const onSelect = useCallback(() => {
-    if (!api) return;
-    setCurrent(api.selectedScrollSnap());
-    setCount(api.scrollSnapList().length);
-  }, [api]);
-
-  useEffect(() => {
-    if (!api) return;
-    onSelect();
-    api.on("select", onSelect);
-    api.on("reInit", onSelect);
-    return () => {
-      api.off("select", onSelect);
-      api.off("reInit", onSelect);
-    };
-  }, [api, onSelect]);
+  const featured = videoTestimonials[featuredIndex];
+  const thumbnails = videoTestimonials
+    .map((v, i) => ({ ...v, originalIndex: i }))
+    .filter((_, i) => i !== featuredIndex);
 
   return (
     <section
+      id="testimonials"
       className="py-32 bg-[#0F2E1E] px-6 md:px-12"
       aria-label="Video testimonials from patients"
       data-testid="section-video-testimonials"
     >
-      <div className="container mx-auto max-w-6xl">
+      <div className="container mx-auto max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -180,76 +159,64 @@ function VideoTestimonialsCarousel() {
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <Carousel
-            setApi={setApi}
-            opts={{ loop: true, align: "center" }}
-            className="w-full"
-            aria-label="Patient testimonial videos"
+          <div
+            className="bg-black/30 p-3 md:p-5 rounded-sm shadow-2xl ring-1 ring-[#C9A96E]/20"
+            data-testid={`video-testimonial-${featuredIndex}`}
           >
-            <CarouselContent className="-ml-6">
-              {videoTestimonials.map((video, i) => {
-                const isActive = i === current;
-                return (
-                  <CarouselItem
-                    key={i}
-                    className="pl-6 basis-[85%] md:basis-1/2 lg:basis-1/3"
-                    data-testid={`video-testimonial-${i}`}
-                  >
-                    <div
-                      className={`p-3 md:p-4 rounded-sm shadow-2xl transition-all duration-500 ${
-                        isActive
-                          ? "bg-black/40 scale-100 ring-1 ring-[#C9A96E]/30"
-                          : "bg-black/20 scale-[0.92] opacity-70"
-                      }`}
-                    >
-                      <div className="aspect-video overflow-hidden bg-black">
-                        <iframe
-                          src={`https://www.youtube.com/embed/${video.embedId}?rel=0&showinfo=0`}
-                          title={video.title}
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                          loading="lazy"
-                          className="w-full h-full"
-                        />
-                      </div>
-                      <div className="pt-5 pb-2 px-1">
-                        <p className="font-serif text-xl md:text-2xl text-[#F9F8F6]">
-                          {video.title}
-                        </p>
-                        <p className="mt-1 text-sm text-[#C9A96E] font-light tracking-wide">
-                          {video.description}
-                        </p>
-                      </div>
-                    </div>
-                  </CarouselItem>
-                );
-              })}
-            </CarouselContent>
-
-            <CarouselPrevious
-              className="hidden md:inline-flex -left-4 lg:-left-14 top-[40%] h-12 w-12 rounded-full border-[#C9A96E]/40 bg-transparent text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0F2E1E] hover:border-[#C9A96E] transition-all duration-300"
-              data-testid="button-video-prev"
-            />
-            <CarouselNext
-              className="hidden md:inline-flex -right-4 lg:-right-14 top-[40%] h-12 w-12 rounded-full border-[#C9A96E]/40 bg-transparent text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0F2E1E] hover:border-[#C9A96E] transition-all duration-300"
-              data-testid="button-video-next"
-            />
-          </Carousel>
-
-          <div className="flex justify-center gap-3 mt-10" data-testid="video-dot-indicators">
-            {Array.from({ length: count }).map((_, i) => (
-              <button
-                key={i}
-                onClick={() => api?.scrollTo(i)}
-                className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E] ${
-                  i === current
-                    ? "w-8 bg-[#C9A96E]"
-                    : "w-2 bg-[#F9F8F6]/25 hover:bg-[#F9F8F6]/50"
-                }`}
-                aria-label={`Go to slide ${i + 1}`}
-                aria-current={i === current ? "true" : undefined}
-                data-testid={`video-dot-${i}`}
+            <div className="aspect-video overflow-hidden bg-black">
+              <iframe
+                key={featured.embedId}
+                src={`https://www.youtube.com/embed/${featured.embedId}?rel=0&showinfo=0`}
+                title={featured.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                loading="lazy"
+                className="w-full h-full"
               />
+            </div>
+            <div className="pt-5 pb-2 px-1">
+              <p className="font-serif text-2xl md:text-3xl text-[#F9F8F6]">
+                {featured.title}
+              </p>
+              <p className="mt-2 text-sm text-[#C9A96E] font-light tracking-wide">
+                {featured.description}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mt-6">
+            {thumbnails.map((video) => (
+              <button
+                key={video.originalIndex}
+                onClick={() => setFeaturedIndex(video.originalIndex)}
+                className="group text-left bg-black/20 p-2.5 md:p-3 rounded-sm shadow-lg hover:bg-black/30 hover:ring-1 hover:ring-[#C9A96E]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E] transition-all duration-300 cursor-pointer"
+                data-testid={`video-testimonial-${video.originalIndex}`}
+                aria-label={`Watch: ${video.title}`}
+              >
+                <div className="aspect-video overflow-hidden bg-black relative">
+                  <img
+                    src={`https://img.youtube.com/vi/${video.embedId}/hqdefault.jpg`}
+                    alt={video.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-full bg-[#C9A96E]/90 group-hover:bg-[#C9A96E] flex items-center justify-center transition-all duration-300 group-hover:scale-110">
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 text-[#0F2E1E] ml-0.5" aria-hidden="true">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <div className="pt-3 pb-1 px-1">
+                  <p className="font-serif text-lg text-[#F9F8F6] group-hover:text-[#C9A96E] transition-colors duration-300">
+                    {video.title}
+                  </p>
+                  <p className="mt-1 text-xs text-[#F9F8F6]/50 font-light tracking-wide">
+                    {video.description}
+                  </p>
+                </div>
+              </button>
             ))}
           </div>
         </motion.div>
@@ -665,7 +632,7 @@ export default function Home() {
       </section>
 
       {/* VIDEO TESTIMONIALS */}
-      <VideoTestimonialsCarousel />
+      <VideoTestimonials />
 
       {/* CORPORATE WELLNESS */}
       <section id="corporate" className="py-24 bg-[#1D5536] px-6 md:px-12 text-[#F9F8F6]" aria-label="Corporate wellness programme" data-testid="section-corporate">
@@ -702,7 +669,7 @@ export default function Home() {
       </section>
 
       {/* TEXT TESTIMONIALS */}
-      <section id="testimonials" className="py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="Patient testimonials" data-testid="section-testimonials">
+      <section className="py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="Patient testimonials" data-testid="section-testimonials">
         <div className="container mx-auto">
           <div className="text-center mb-20">
             <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-4">Patient Outcomes</span>
