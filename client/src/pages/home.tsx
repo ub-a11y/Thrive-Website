@@ -21,6 +21,15 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+  type CarouselApi,
+} from "@/components/ui/carousel";
+import { useState, useEffect, useCallback } from "react";
 import heroImg from "@assets/editorial-hero.webp";
 import doctorImg from "@assets/editorial-doctor.webp";
 import abstractImg from "@assets/editorial-abstract.webp";
@@ -99,6 +108,146 @@ const pillars = [
   { icon: Moon, title: "Sleep & Recovery", desc: "Restructure your rest to boost growth hormone release, improve recovery, and sharpen daytime performance." },
   { icon: Dumbbell, title: "Strength & Movement", desc: "Muscle is your longevity currency. Custom strength programmes to prevent age-related decline and maintain functional power." },
 ];
+
+const videoTestimonials = [
+  {
+    title: "Tremendous Progress in 30 Days",
+    description: "Real results from a patient's first month",
+    embedId: "PH46jaLvsps",
+  },
+  {
+    title: "London 2012 Olympian",
+    description: "Elite performance meets longevity medicine",
+    embedId: "8HMBMsGqv7U",
+  },
+  {
+    title: "A Patient's Longevity Journey",
+    description: "A personal story of transformation",
+    embedId: "ellTN5oEjjU",
+  },
+];
+
+function VideoTestimonialsCarousel() {
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+  const [count, setCount] = useState(0);
+
+  const onSelect = useCallback(() => {
+    if (!api) return;
+    setCurrent(api.selectedScrollSnap());
+    setCount(api.scrollSnapList().length);
+  }, [api]);
+
+  useEffect(() => {
+    if (!api) return;
+    onSelect();
+    api.on("select", onSelect);
+    api.on("reInit", onSelect);
+    return () => {
+      api.off("select", onSelect);
+      api.off("reInit", onSelect);
+    };
+  }, [api, onSelect]);
+
+  return (
+    <section
+      className="py-32 bg-[#0F2E1E] px-6 md:px-12"
+      aria-label="Video testimonials from patients"
+      data-testid="section-video-testimonials"
+    >
+      <div className="container mx-auto max-w-5xl">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-16"
+        >
+          <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">
+            Patient Stories
+          </span>
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#F9F8F6]">
+            See the Results for Yourself
+          </h2>
+          <p className="mt-6 text-[#F9F8F6]/60 font-light max-w-xl mx-auto">
+            Hear directly from our patients about their experience with Thrive Doctor.
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          <Carousel
+            setApi={setApi}
+            opts={{ loop: true, align: "center" }}
+            className="w-full"
+            aria-label="Patient testimonial videos"
+          >
+            <CarouselContent className="-ml-6">
+              {videoTestimonials.map((video, i) => (
+                <CarouselItem
+                  key={i}
+                  className="pl-6 basis-full md:basis-[85%] lg:basis-[75%]"
+                  data-testid={`video-testimonial-${i}`}
+                >
+                  <div className="bg-black/30 p-3 md:p-4 rounded-sm shadow-2xl">
+                    <div className="aspect-video overflow-hidden bg-black">
+                      <iframe
+                        src={`https://www.youtube.com/embed/${video.embedId}?rel=0&showinfo=0`}
+                        title={video.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        loading="lazy"
+                        className="w-full h-full"
+                      />
+                    </div>
+                    <div className="pt-5 pb-2 px-1">
+                      <p className="font-serif text-xl md:text-2xl text-[#F9F8F6]">
+                        {video.title}
+                      </p>
+                      <p className="mt-1 text-sm text-[#C9A96E] font-light tracking-wide">
+                        {video.description}
+                      </p>
+                    </div>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+
+            <CarouselPrevious
+              className="hidden md:inline-flex -left-4 lg:-left-12 top-[40%] h-12 w-12 rounded-full border-[#C9A96E]/40 bg-transparent text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0F2E1E] hover:border-[#C9A96E] transition-all duration-300"
+              data-testid="button-video-prev"
+            />
+            <CarouselNext
+              className="hidden md:inline-flex -right-4 lg:-right-12 top-[40%] h-12 w-12 rounded-full border-[#C9A96E]/40 bg-transparent text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0F2E1E] hover:border-[#C9A96E] transition-all duration-300"
+              data-testid="button-video-next"
+            />
+          </Carousel>
+
+          <div className="flex justify-center gap-3 mt-10" data-testid="video-dot-indicators">
+            {Array.from({ length: count }).map((_, i) => (
+              <button
+                key={i}
+                onClick={() => api?.scrollTo(i)}
+                className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E] ${
+                  i === current
+                    ? "w-8 bg-[#C9A96E]"
+                    : "w-2 bg-[#F9F8F6]/25 hover:bg-[#F9F8F6]/50"
+                }`}
+                aria-label={`Go to slide ${i + 1}`}
+                aria-current={i === current ? "true" : undefined}
+                data-testid={`video-dot-${i}`}
+              />
+            ))}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   return (
@@ -507,54 +656,7 @@ export default function Home() {
       </section>
 
       {/* VIDEO TESTIMONIALS */}
-      <section className="py-24 bg-white px-6 md:px-12" aria-label="Video testimonials from patients" data-testid="section-video-testimonials">
-        <div className="container mx-auto">
-          <div className="text-center mb-16">
-            <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">Patient Stories</span>
-            <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536]">See the Results for Yourself</h2>
-            <p className="mt-4 text-gray-500 font-light max-w-xl mx-auto">Hear directly from our patients about their experience with Thrive Doctor.</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {[
-              {
-                title: "Tremendous Progress in 30 Days",
-                embedId: "PH46jaLvsps",
-              },
-              {
-                title: "London 2012 Olympian",
-                embedId: "8HMBMsGqv7U",
-              },
-              {
-                title: "A Patient's Longevity Journey",
-                embedId: "ellTN5oEjjU",
-              },
-            ].map((video, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="group"
-                data-testid={`video-testimonial-${i}`}
-              >
-                <div className="aspect-video shadow-lg overflow-hidden bg-black">
-                  <iframe
-                    src={`https://www.youtube.com/embed/${video.embedId}?rel=0&showinfo=0`}
-                    title={video.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    loading="lazy"
-                    className="w-full h-full"
-                  />
-                </div>
-                <p className="mt-4 font-serif text-lg text-[#1A1A1A]">{video.title}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <VideoTestimonialsCarousel />
 
       {/* CORPORATE WELLNESS */}
       <section id="corporate" className="py-24 bg-[#1D5536] px-6 md:px-12 text-[#F9F8F6]" aria-label="Corporate wellness programme" data-testid="section-corporate">
