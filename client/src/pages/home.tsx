@@ -2,7 +2,7 @@ import { Layout } from "@/components/layout";
 import { ConsultationForm } from "@/components/consultation-form";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { CalendlyEmbed, CalendlyButton } from "@/components/calendly-embed";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   Star,
@@ -159,30 +159,36 @@ function VideoTestimonials() {
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <div
-            className="bg-black/30 p-3 md:p-5 rounded-sm shadow-2xl ring-1 ring-[#C9A96E]/20"
-            data-testid={`video-testimonial-${featuredIndex}`}
-          >
-            <div className="aspect-video overflow-hidden bg-black">
-              <iframe
-                key={featured.embedId}
-                src={`https://www.youtube.com/embed/${featured.embedId}?rel=0&showinfo=0`}
-                title={featured.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-                className="w-full h-full"
-              />
-            </div>
-            <div className="pt-5 pb-2 px-1">
-              <p className="font-serif text-2xl md:text-3xl text-[#F9F8F6]">
-                {featured.title}
-              </p>
-              <p className="mt-2 text-sm text-[#C9A96E] font-light tracking-wide">
-                {featured.description}
-              </p>
-            </div>
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={featuredIndex}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="bg-black/30 p-3 md:p-5 rounded-sm shadow-2xl ring-1 ring-[#C9A96E]/20"
+              data-testid={`video-testimonial-${featuredIndex}`}
+            >
+              <div className="aspect-video overflow-hidden bg-black">
+                <iframe
+                  src={`https://www.youtube.com/embed/${featured.embedId}?rel=0&showinfo=0`}
+                  title={featured.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  loading="lazy"
+                  className="w-full h-full"
+                />
+              </div>
+              <div className="pt-5 pb-2 px-1">
+                <p className="font-serif text-2xl md:text-3xl text-[#F9F8F6]">
+                  {featured.title}
+                </p>
+                <p className="mt-2 text-sm text-[#C9A96E] font-light tracking-wide">
+                  {featured.description}
+                </p>
+              </div>
+            </motion.div>
+          </AnimatePresence>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mt-6">
             {thumbnails.map((video) => (
