@@ -155,7 +155,7 @@ function VideoTestimonialsCarousel() {
       aria-label="Video testimonials from patients"
       data-testid="section-video-testimonials"
     >
-      <div className="container mx-auto max-w-5xl">
+      <div className="container mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -190,7 +190,7 @@ function VideoTestimonialsCarousel() {
               {videoTestimonials.map((video, i) => (
                 <CarouselItem
                   key={i}
-                  className="pl-6 basis-full md:basis-[85%] lg:basis-[75%]"
+                  className="pl-6 basis-[85%] md:basis-1/2 lg:basis-1/3"
                   data-testid={`video-testimonial-${i}`}
                 >
                   <div className="bg-black/30 p-3 md:p-4 rounded-sm shadow-2xl">
@@ -218,11 +218,11 @@ function VideoTestimonialsCarousel() {
             </CarouselContent>
 
             <CarouselPrevious
-              className="hidden md:inline-flex -left-4 lg:-left-12 top-[40%] h-12 w-12 rounded-full border-[#C9A96E]/40 bg-transparent text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0F2E1E] hover:border-[#C9A96E] transition-all duration-300"
+              className="hidden md:inline-flex lg:hidden -left-4 top-[40%] h-12 w-12 rounded-full border-[#C9A96E]/40 bg-transparent text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0F2E1E] hover:border-[#C9A96E] transition-all duration-300"
               data-testid="button-video-prev"
             />
             <CarouselNext
-              className="hidden md:inline-flex -right-4 lg:-right-12 top-[40%] h-12 w-12 rounded-full border-[#C9A96E]/40 bg-transparent text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0F2E1E] hover:border-[#C9A96E] transition-all duration-300"
+              className="hidden md:inline-flex lg:hidden -right-4 top-[40%] h-12 w-12 rounded-full border-[#C9A96E]/40 bg-transparent text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0F2E1E] hover:border-[#C9A96E] transition-all duration-300"
               data-testid="button-video-next"
             />
           </Carousel>
