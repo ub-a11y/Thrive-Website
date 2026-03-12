@@ -104,6 +104,11 @@ const pillars = [
 
 const videoTestimonials = [
   {
+    title: "A Patient's Longevity Journey",
+    description: "A personal story of transformation",
+    embedId: "ellTN5oEjjU",
+  },
+  {
     title: "Tremendous Progress in 30 Days",
     description: "Real results from a patient's first month",
     embedId: "PH46jaLvsps",
@@ -112,11 +117,6 @@ const videoTestimonials = [
     title: "London 2012 Olympian",
     description: "Elite performance meets longevity medicine",
     embedId: "8HMBMsGqv7U",
-  },
-  {
-    title: "A Patient's Longevity Journey",
-    description: "A personal story of transformation",
-    embedId: "ellTN5oEjjU",
   },
 ];
 
