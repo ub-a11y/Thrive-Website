@@ -187,42 +187,51 @@ function VideoTestimonialsCarousel() {
             aria-label="Patient testimonial videos"
           >
             <CarouselContent className="-ml-6">
-              {videoTestimonials.map((video, i) => (
-                <CarouselItem
-                  key={i}
-                  className="pl-6 basis-[85%] md:basis-1/2 lg:basis-1/3"
-                  data-testid={`video-testimonial-${i}`}
-                >
-                  <div className="bg-black/30 p-3 md:p-4 rounded-sm shadow-2xl">
-                    <div className="aspect-video overflow-hidden bg-black">
-                      <iframe
-                        src={`https://www.youtube.com/embed/${video.embedId}?rel=0&showinfo=0`}
-                        title={video.title}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        loading="lazy"
-                        className="w-full h-full"
-                      />
+              {videoTestimonials.map((video, i) => {
+                const isActive = i === current;
+                return (
+                  <CarouselItem
+                    key={i}
+                    className="pl-6 basis-[85%] md:basis-1/2 lg:basis-1/3"
+                    data-testid={`video-testimonial-${i}`}
+                  >
+                    <div
+                      className={`p-3 md:p-4 rounded-sm shadow-2xl transition-all duration-500 ${
+                        isActive
+                          ? "bg-black/40 scale-100 ring-1 ring-[#C9A96E]/30"
+                          : "bg-black/20 scale-[0.92] opacity-70"
+                      }`}
+                    >
+                      <div className="aspect-video overflow-hidden bg-black">
+                        <iframe
+                          src={`https://www.youtube.com/embed/${video.embedId}?rel=0&showinfo=0`}
+                          title={video.title}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          loading="lazy"
+                          className="w-full h-full"
+                        />
+                      </div>
+                      <div className="pt-5 pb-2 px-1">
+                        <p className="font-serif text-xl md:text-2xl text-[#F9F8F6]">
+                          {video.title}
+                        </p>
+                        <p className="mt-1 text-sm text-[#C9A96E] font-light tracking-wide">
+                          {video.description}
+                        </p>
+                      </div>
                     </div>
-                    <div className="pt-5 pb-2 px-1">
-                      <p className="font-serif text-xl md:text-2xl text-[#F9F8F6]">
-                        {video.title}
-                      </p>
-                      <p className="mt-1 text-sm text-[#C9A96E] font-light tracking-wide">
-                        {video.description}
-                      </p>
-                    </div>
-                  </div>
-                </CarouselItem>
-              ))}
+                  </CarouselItem>
+                );
+              })}
             </CarouselContent>
 
             <CarouselPrevious
-              className="hidden md:inline-flex lg:hidden -left-4 top-[40%] h-12 w-12 rounded-full border-[#C9A96E]/40 bg-transparent text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0F2E1E] hover:border-[#C9A96E] transition-all duration-300"
+              className="hidden md:inline-flex -left-4 lg:-left-14 top-[40%] h-12 w-12 rounded-full border-[#C9A96E]/40 bg-transparent text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0F2E1E] hover:border-[#C9A96E] transition-all duration-300"
               data-testid="button-video-prev"
             />
             <CarouselNext
-              className="hidden md:inline-flex lg:hidden -right-4 top-[40%] h-12 w-12 rounded-full border-[#C9A96E]/40 bg-transparent text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0F2E1E] hover:border-[#C9A96E] transition-all duration-300"
+              className="hidden md:inline-flex -right-4 lg:-right-14 top-[40%] h-12 w-12 rounded-full border-[#C9A96E]/40 bg-transparent text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0F2E1E] hover:border-[#C9A96E] transition-all duration-300"
               data-testid="button-video-next"
             />
           </Carousel>
