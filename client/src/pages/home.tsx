@@ -21,9 +21,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import heroImg from "@assets/editorial-hero.png";
-import doctorImg from "@assets/editorial-doctor.png";
-import abstractImg from "@assets/editorial-abstract.png";
+import heroImg from "@assets/editorial-hero.webp";
+import doctorImg from "@assets/editorial-doctor.webp";
+import abstractImg from "@assets/editorial-abstract.webp";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 40 },
@@ -166,6 +166,9 @@ export default function Home() {
                   src={heroImg}
                   alt="Luxury Medical Consultation Space"
                   className="w-full h-full object-cover scale-105 hover:scale-100 transition-transform duration-1000"
+                  width={1408}
+                  height={768}
+                  fetchPriority="high"
                   data-testid="img-hero"
                 />
                 <div className="absolute inset-0 bg-[#1D5536]/10 mix-blend-multiply"></div>
@@ -315,6 +318,9 @@ export default function Home() {
                   src={abstractImg}
                   alt="Abstract Longevity Concept"
                   className="w-full h-full object-cover grayscale opacity-90 mix-blend-luminosity hover:grayscale-0 hover:opacity-100 transition-all duration-1000"
+                  width={1280}
+                  height={896}
+                  loading="lazy"
                   data-testid="img-approach"
                 />
                 <div className="absolute inset-0 border border-[#F9F8F6]/10 m-6"></div>
@@ -459,6 +465,9 @@ export default function Home() {
                   src={doctorImg}
                   alt="Dr. Gaurav Gupta"
                   className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                  width={896}
+                  height={1280}
+                  loading="lazy"
                   data-testid="img-doctor"
                 />
               </div>
