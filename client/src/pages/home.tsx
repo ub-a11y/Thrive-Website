@@ -834,12 +834,11 @@ export default function Home() {
             </div>
 
             <div className="md:w-7/12 bg-white">
-              <div className="p-6 md:p-8">
-                <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-gray-500 mb-4">Choose a Time</p>
-                <CalendlyEmbed url="https://calendly.com/thrivedoctor/longevitymasterplan" />
+              <div className="px-2 pt-4 pb-0 md:px-4 md:pt-6">
+                <CalendlyEmbed />
               </div>
-              <div className="relative px-6 md:px-8 py-4">
-                <div className="absolute inset-x-6 md:inset-x-8 top-1/2 h-[1px] bg-gray-200"></div>
+              <div className="relative px-6 md:px-8 py-3">
+                <div className="absolute inset-x-6 md:inset-x-8 top-1/2 h-[1px] bg-gray-200/80"></div>
                 <div className="relative flex justify-center">
                   <span className="bg-white px-4 font-heading text-[10px] uppercase tracking-[0.3em] text-gray-400">Or</span>
                 </div>

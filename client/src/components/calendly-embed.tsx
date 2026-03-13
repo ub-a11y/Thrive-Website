@@ -9,11 +9,27 @@ declare global {
   }
 }
 
+const CALENDLY_BASE_URL = "https://calendly.com/thrivedoctor/longevitymasterplan";
+
+function buildCalendlyUrl(url: string) {
+  try {
+    const parsed = new URL(url);
+    parsed.searchParams.set("hide_event_type_details", "1");
+    parsed.searchParams.set("hide_gdpr_banner", "1");
+    parsed.searchParams.set("primary_color", "1D5536");
+    return parsed.toString();
+  } catch {
+    return `${url}${url.includes("?") ? "&" : "?"}hide_event_type_details=1&hide_gdpr_banner=1&primary_color=1D5536`;
+  }
+}
+
 interface CalendlyEmbedProps {
   url?: string;
 }
 
-export function CalendlyEmbed({ url = "https://calendly.com/thrivedoctor/longevitymasterplan" }: CalendlyEmbedProps) {
+export function CalendlyEmbed({ url = CALENDLY_BASE_URL }: CalendlyEmbedProps) {
+  const embedUrl = buildCalendlyUrl(url);
+
   useEffect(() => {
     const script = document.createElement("script");
     script.src = "https://assets.calendly.com/assets/external/widget.js";
@@ -28,15 +44,15 @@ export function CalendlyEmbed({ url = "https://calendly.com/thrivedoctor/longevi
   return (
     <div 
       className="calendly-inline-widget" 
-      data-url={url}
-      style={{ minWidth: "320px", height: "700px" }}
+      data-url={embedUrl}
+      style={{ minWidth: "320px", height: "580px", border: "none" }}
       aria-label="Book a consultation calendar"
     />
   );
 }
 
 export function CalendlyButton({ 
-  url = "https://calendly.com/thrivedoctor/longevitymasterplan",
+  url = CALENDLY_BASE_URL,
   children,
   className = "",
   onClick,
@@ -47,6 +63,8 @@ export function CalendlyButton({
   className?: string;
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
 } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'>) {
+  const popupUrl = buildCalendlyUrl(url);
+
   useEffect(() => {
     const link = document.createElement("link");
     link.href = "https://assets.calendly.com/assets/external/widget.css";
@@ -66,7 +84,7 @@ export function CalendlyButton({
 
   const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
     if (window.Calendly) {
-      window.Calendly.initPopupWidget({ url });
+      window.Calendly.initPopupWidget({ url: popupUrl });
     }
     onClick?.(e);
   };

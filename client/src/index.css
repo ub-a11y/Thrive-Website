@@ -136,3 +136,12 @@ h1, h2, h3, h4, h5, h6 {
   background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
                     linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
 }
+
+.calendly-inline-widget {
+  border: none !important;
+  overflow: hidden;
+}
+
+.calendly-inline-widget iframe {
+  border: none !important;
+}
