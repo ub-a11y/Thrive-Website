@@ -86,7 +86,7 @@ const videoTestimonials = [
 ];
 
 const partnerLogos = [
-  { name: "Vivobarefoot", src: vivoLogo },
+  { name: "Vivobarefoot", src: vivoLogo, imgClass: "scale-[1.35]" },
   { name: "Sunlighten", src: sunlightenLogo },
   { name: "Eley Fitness", src: eleyLogo },
   { name: "Exclusive Fitness", src: exclusiveLogo },
@@ -606,7 +606,7 @@ export default function Home() {
                   <img
                     src={partner.src}
                     alt={partner.name}
-                    className="h-full w-auto object-contain"
+                    className={`h-full w-auto object-contain ${partner.imgClass || ""}`}
                     loading="lazy"
                   />
                 </div>
