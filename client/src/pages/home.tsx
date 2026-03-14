@@ -117,11 +117,11 @@ const googleReviews = [
 ];
 
 const pillars = [
-  { icon: Activity, title: "Metabolic Health", desc: "Stable glucose, better body composition, and reduced disease risk through continuous monitoring and personalised nutrition." },
-  { icon: Heart, title: "Heart Health", desc: "Lower your biological heart age with VO₂ max testing, advanced lipid analysis, and targeted cardiovascular protocols." },
-  { icon: Dumbbell, title: "Strength & Muscle", desc: "Muscle is your longevity currency. Custom strength programmes to prevent age-related decline and maintain functional power." },
-  { icon: Moon, title: "Sleep & Recovery", desc: "Restructure your rest to boost growth hormone release, improve recovery, and sharpen daytime performance." },
-  { icon: Brain, title: "Brain & Mood", desc: "Optimise focus, stress resilience, and cognitive performance using neuroscience-based approaches." },
+  { icon: Activity, title: "Metabolic Health", desc: "Improve blood sugar control and metabolic flexibility through continuous glucose monitoring, personalised nutrition, and expert medical oversight." },
+  { icon: Heart, title: "Heart Health", desc: "Improve aerobic fitness and reduce cardiovascular risk through VO₂ max assessments and targeted medical guidance." },
+  { icon: Dumbbell, title: "Strength & Muscle", desc: "Build and maintain strength, muscle and physical resilience to support long-term health, mobility and independence." },
+  { icon: Moon, title: "Sleep & Recovery", desc: "Improve sleep quality, recovery and daytime energy by optimising rest and circadian rhythm." },
+  { icon: Brain, title: "Brain & Mood", desc: "Improve focus, mood and cognitive performance by addressing stress physiology and neurological health." },
 ];
 
 const homepageFaqs = [
