@@ -181,12 +181,6 @@ export default function EditorialDeepened() {
                   </button>
                 </div>
 
-                <div className="mt-12 flex items-center gap-4">
-                  <div className="flex text-[#C9A96E]">
-                    {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
-                  </div>
-                  <span className="font-['Montserrat'] text-[9px] uppercase tracking-widest text-[#F9F8F6]/60">5.0 from 9 Google reviews</span>
-                </div>
               </motion.div>
             </motion.div>
 

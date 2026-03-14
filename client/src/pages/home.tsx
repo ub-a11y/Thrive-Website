@@ -95,24 +95,24 @@ const partnerLogos = [
 
 const googleReviews = [
   {
-    name: "Aseem, 68",
-    quote: "I stopped one medication I thought I'd be on for life... and I'm sharper than I've been in years.",
+    name: "C2 Consultancy",
+    quote: "The most valuable part was the time he gave us to carefully run through the data and explain the insights from the monitor.",
   },
   {
-    name: "Matthew, 58",
-    quote: "I stopped 6 out of 9 of my tablets and reversed my diabetes in 3 months. I feel 20 years younger.",
+    name: "James Stott",
+    quote: "The data revealed significant glucose and insulin spikes driven by a combination of diet, stress, and snacking.",
   },
   {
-    name: "Sandeep, 42",
-    quote: "It was interesting being able to see my data in real time… it was very cool learning how to hack my metabolism.",
+    name: "Jack Oliver",
+    quote: "He explained the easy changes I can make for positive impacts while not feeling like I have to restrict myself in any major way.",
   },
   {
-    name: "Natasha, 23",
-    quote: "I was burning out… but now I'm stronger, feel calmer, and just feel like myself again.",
+    name: "Danielle Peters",
+    quote: "It was good to see where my numbers sat in relation to 'at risk categories' and simple changes I can make.",
   },
   {
-    name: "Vinay, 34",
-    quote: "With my busy life I thought my declining health was inevitable. I'm now empowered with a trusted routine.",
+    name: "Ed Eley",
+    quote: "Friendly, informative and approachable… an all round great experience and really beneficial.",
   },
 ];
 
@@ -331,97 +331,124 @@ function MobileVideoCarousel() {
 }
 
 function GoogleReviewsCarousel() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [desktopIndex, setDesktopIndex] = useState(0);
+  const [mobileIndex, setMobileIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [direction, setDirection] = useState(1);
   const desktopVisible = 3;
+  const maxDesktopIndex = googleReviews.length - desktopVisible;
+  const maxMobileIndex = googleReviews.length - 1;
+  const desktopDots = Array.from({ length: maxDesktopIndex + 1 });
 
   useEffect(() => {
     if (!isAutoPlaying) return;
     const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % googleReviews.length);
+      setDirection(1);
+      setDesktopIndex((prev) => (prev >= maxDesktopIndex ? 0 : prev + 1));
+      setMobileIndex((prev) => (prev >= maxMobileIndex ? 0 : prev + 1));
     }, 5000);
     return () => clearInterval(interval);
-  }, [isAutoPlaying]);
+  }, [isAutoPlaying, maxDesktopIndex, maxMobileIndex]);
 
-  const goTo = (index: number) => {
+  const goToDesktop = (index: number) => {
     setIsAutoPlaying(false);
-    setCurrentIndex(index);
+    setDesktopIndex(index);
   };
 
-  const next = () => {
+  const goToMobile = (index: number) => {
     setIsAutoPlaying(false);
-    setCurrentIndex((prev) => (prev + 1) % googleReviews.length);
+    setDirection(index > mobileIndex ? 1 : -1);
+    setMobileIndex(index);
   };
 
-  const prev = () => {
+  const nextDesktop = () => {
     setIsAutoPlaying(false);
-    setCurrentIndex((prev) => (prev - 1 + googleReviews.length) % googleReviews.length);
+    setDesktopIndex((prev) => Math.min(prev + 1, maxDesktopIndex));
   };
 
-  const getVisibleReviews = () => {
-    const reviews = [];
-    for (let i = 0; i < desktopVisible; i++) {
-      reviews.push(googleReviews[(currentIndex + i) % googleReviews.length]);
-    }
-    return reviews;
+  const prevDesktop = () => {
+    setIsAutoPlaying(false);
+    setDesktopIndex((prev) => Math.max(prev - 1, 0));
+  };
+
+  const nextMobile = () => {
+    setIsAutoPlaying(false);
+    setDirection(1);
+    setMobileIndex((prev) => Math.min(prev + 1, maxMobileIndex));
+  };
+
+  const prevMobile = () => {
+    setIsAutoPlaying(false);
+    setDirection(-1);
+    setMobileIndex((prev) => Math.max(prev - 1, 0));
   };
 
   return (
     <div className="mt-16 pt-12 border-t border-[#F9F8F6]/10">
       <div className="hidden md:block">
-        <div className="grid grid-cols-3 gap-6">
-          {getVisibleReviews().map((review, i) => (
-            <motion.div
-              key={`${currentIndex}-${i}`}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1, duration: 0.4 }}
-              className="bg-black/20 p-6 rounded-sm"
-              data-testid={`card-review-${i}`}
-            >
-              <div className="flex gap-1 mb-4">
-                {[...Array(5)].map((_, j) => (
-                  <Star key={j} size={18} fill="#C8A96A" className="text-[#C8A96A]" />
-                ))}
-              </div>
-              <p className="text-[16px] font-light text-[#F9F8F6]/85 leading-relaxed mb-4">
-                "{review.quote}"
-              </p>
-              <p className="text-[13px] font-heading uppercase tracking-widest text-[#C9A96E]">
-                {review.name}
-              </p>
-            </motion.div>
-          ))}
+        <div className="overflow-hidden">
+          <motion.div
+            className="flex gap-6"
+            animate={{ x: `calc(-${desktopIndex} * (33.333% + 8px))` }}
+            transition={{ type: "spring", stiffness: 200, damping: 30 }}
+          >
+            {googleReviews.map((review, i) => (
+              <motion.div
+                key={i}
+                className="bg-black/20 p-6 rounded-sm flex-shrink-0"
+                style={{ width: "calc(33.333% - 16px)" }}
+                data-testid={`card-review-${i}`}
+              >
+                <div className="flex gap-1 mb-4">
+                  {[...Array(5)].map((_, j) => (
+                    <Star key={j} size={18} fill="#C8A96A" className="text-[#C8A96A]" />
+                  ))}
+                </div>
+                <p className="text-[16px] font-light text-[#F9F8F6]/85 leading-relaxed mb-4">
+                  "{review.quote}"
+                </p>
+                <p className="text-[13px] font-heading uppercase tracking-widest text-[#C9A96E]">
+                  {review.name}
+                </p>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
         <div className="flex justify-center items-center gap-4 mt-8">
           <button
-            onClick={prev}
-            className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
+            onClick={prevDesktop}
+            className={`w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors ${
+              desktopIndex === 0 ? "text-[#F9F8F6]/20 cursor-default" : "text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
+            }`}
             aria-label="Previous reviews"
             data-testid="button-review-prev"
+            disabled={desktopIndex === 0}
           >
             <ChevronLeft size={18} />
           </button>
           <div className="flex gap-1">
-            {googleReviews.map((_, i) => (
+            {desktopDots.map((_, i) => (
               <button
                 key={i}
-                onClick={() => goTo(i)}
+                onClick={() => goToDesktop(i)}
                 className="p-2 flex items-center justify-center"
                 aria-label={`Go to review set ${i + 1}`}
                 data-testid={`button-review-dot-${i}`}
               >
                 <span className={`block w-2 h-2 rounded-full transition-all duration-300 ${
-                  i === currentIndex ? "bg-[#C9A96E] w-6" : "bg-[#F9F8F6]/30"
+                  i === desktopIndex ? "bg-[#C9A96E] w-6" : "bg-[#F9F8F6]/30"
                 }`} />
               </button>
             ))}
           </div>
           <button
-            onClick={next}
-            className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
+            onClick={nextDesktop}
+            className={`w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors ${
+              desktopIndex >= maxDesktopIndex ? "text-[#F9F8F6]/20 cursor-default" : "text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
+            }`}
             aria-label="Next reviews"
             data-testid="button-review-next"
+            disabled={desktopIndex >= maxDesktopIndex}
           >
             <ChevronRight size={18} />
           </button>
@@ -429,15 +456,16 @@ function GoogleReviewsCarousel() {
       </div>
 
       <div className="md:hidden">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" custom={direction}>
           <motion.div
-            key={currentIndex}
-            initial={{ opacity: 0, x: 30 }}
+            key={mobileIndex}
+            custom={direction}
+            initial={{ opacity: 0, x: direction * 40 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -30 }}
-            transition={{ duration: 0.3 }}
+            exit={{ opacity: 0, x: direction * -40 }}
+            transition={{ duration: 0.35, ease: "easeInOut" }}
             className="bg-black/20 p-6 rounded-sm"
-            data-testid={`card-review-mobile-${currentIndex}`}
+            data-testid={`card-review-mobile-${mobileIndex}`}
           >
             <div className="flex gap-1 mb-4">
               {[...Array(5)].map((_, j) => (
@@ -445,19 +473,22 @@ function GoogleReviewsCarousel() {
               ))}
             </div>
             <p className="text-[16px] font-light text-[#F9F8F6]/85 leading-relaxed mb-4">
-              "{googleReviews[currentIndex].quote}"
+              "{googleReviews[mobileIndex].quote}"
             </p>
             <p className="text-[13px] font-heading uppercase tracking-widest text-[#C9A96E]">
-              {googleReviews[currentIndex].name}
+              {googleReviews[mobileIndex].name}
             </p>
           </motion.div>
         </AnimatePresence>
         <div className="flex justify-center items-center gap-4 mt-6">
           <button
-            onClick={prev}
-            className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
+            onClick={prevMobile}
+            className={`w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors ${
+              mobileIndex === 0 ? "text-[#F9F8F6]/20 cursor-default" : "text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
+            }`}
             aria-label="Previous review"
             data-testid="button-review-prev-mobile"
+            disabled={mobileIndex === 0}
           >
             <ChevronLeft size={18} />
           </button>
@@ -465,22 +496,25 @@ function GoogleReviewsCarousel() {
             {googleReviews.map((_, i) => (
               <button
                 key={i}
-                onClick={() => goTo(i)}
+                onClick={() => goToMobile(i)}
                 className="p-2 flex items-center justify-center"
                 aria-label={`Go to review ${i + 1}`}
                 data-testid={`button-review-dot-mobile-${i}`}
               >
                 <span className={`block w-2 h-2 rounded-full transition-all duration-300 ${
-                  i === currentIndex ? "bg-[#C9A96E] w-6" : "bg-[#F9F8F6]/30"
+                  i === mobileIndex ? "bg-[#C9A96E] w-6" : "bg-[#F9F8F6]/30"
                 }`} />
               </button>
             ))}
           </div>
           <button
-            onClick={next}
-            className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
+            onClick={nextMobile}
+            className={`w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors ${
+              mobileIndex >= maxMobileIndex ? "text-[#F9F8F6]/20 cursor-default" : "text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
+            }`}
             aria-label="Next review"
             data-testid="button-review-next-mobile"
+            disabled={mobileIndex >= maxMobileIndex}
           >
             <ChevronRight size={18} />
           </button>

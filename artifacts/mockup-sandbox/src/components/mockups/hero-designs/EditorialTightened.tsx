@@ -567,14 +567,6 @@ export default function EditorialTightened() {
             ))}
           </div>
 
-          <div className="mt-16 flex justify-center items-center gap-4">
-             <div className="flex text-[#C9A96E] gap-1">
-                {[...Array(5)].map((_, i) => <Star key={i} size={16} fill="currentColor" />)}
-             </div>
-             <span className="font-['Inter'] text-sm text-gray-500 font-light">
-               <strong className="text-[#1A1A1A]">5.0</strong> from 9 Google reviews
-             </span>
-          </div>
         </div>
       </section>
 
