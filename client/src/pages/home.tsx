@@ -775,17 +775,17 @@ export default function Home() {
               {
                 num: "01",
                 title: "Initial Consultation",
-                desc: "A 30-minute video call with your dedicated doctor. We'll review your health history, discuss your goals, and determine whether the programme is the right fit.",
+                desc: "Begin with a 30-minute consultation to discuss your goals, review your health background, and decide on the right starting point.",
               },
               {
                 num: "02",
                 title: "2-Week Metabolic Assessment",
-                desc: "You'll receive a diagnostic kit including a continuous glucose monitor and blood panel. Over two weeks, we gather a detailed picture of your metabolic health, sleep, and cardiovascular fitness.",
+                desc: "Complete an assessment using continuous glucose monitoring, VO₂ max testing, and doctor review to identify key risks and opportunities.",
               },
               {
                 num: "03",
                 title: "Doctor-Led Programme",
-                desc: "Based on your results, we build a personalised protocol across the Five Pillars. You'll have regular consultations, direct doctor access, and ongoing adjustments as your health improves.",
+                desc: "Enter a personalised programme with a dedicated doctor, regular consultations, tracking, and ongoing adjustments to improve your long-term health and performance.",
               },
             ].map((step, i) => (
               <div key={i} className="relative text-center group" data-testid={`card-step-${i + 1}`}>
