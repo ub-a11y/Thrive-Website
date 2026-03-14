@@ -88,9 +88,9 @@ const videoTestimonials = [
 const partnerLogos = [
   { name: "Vivobarefoot", src: vivoLogo, imgClass: "scale-[1.35]" },
   { name: "Sunlighten", src: sunlightenLogo },
-  { name: "Eley Fitness", src: eleyLogo },
-  { name: "Exclusive Fitness", src: exclusiveLogo },
   { name: "Club Kingswood", src: clubKingswoodLogo },
+  { name: "Exclusive Fitness", src: exclusiveLogo },
+  { name: "Eley Fitness", src: eleyLogo },
 ];
 
 const googleReviews = [
@@ -599,11 +599,11 @@ export default function Home() {
             <p className="font-heading text-[11px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] text-gray-500 text-center">
               Trusted by leading fitness and wellness partners
             </p>
-            <div className="flex flex-wrap justify-center items-center gap-10 md:gap-16">
+            <div className="flex flex-nowrap justify-center items-center gap-4 sm:gap-8 md:gap-14 w-full">
               {partnerLogos.map((partner, i) => (
                 <div
                   key={i}
-                  className="h-10 md:h-14 px-4 flex items-center justify-center grayscale opacity-55 hover:opacity-75 transition-all cursor-default"
+                  className="h-8 sm:h-10 md:h-14 flex-shrink-0 flex items-center justify-center grayscale opacity-55 hover:opacity-75 transition-all cursor-default"
                   data-testid={`img-partner-logo-${i}`}
                 >
                   <img
