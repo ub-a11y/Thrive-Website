@@ -603,7 +603,7 @@ export default function Home() {
               {partnerLogos.map((partner, i) => (
                 <div
                   key={i}
-                  className="h-6 sm:h-9 md:h-14 min-w-0 flex items-center justify-center grayscale opacity-55 hover:opacity-75 transition-all cursor-default"
+                  className="h-6 sm:h-9 md:h-14 min-w-[40px] sm:min-w-0 flex items-center justify-center grayscale opacity-55 hover:opacity-75 transition-all cursor-default"
                   data-testid={`img-partner-logo-${i}`}
                 >
                   <img
