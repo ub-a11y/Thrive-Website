@@ -131,7 +131,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     className="px-4 py-2.5 bg-[#1D5536] text-[#F9F8F6] font-heading text-[9px] uppercase tracking-[0.15em] hover:bg-[#C9A96E] hover:text-[#1D5536] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] whitespace-nowrap"
                     data-testid="link-nav-consultation-sticky-mobile"
                   >
-                    Initial Consultation
+                    Consultation
                   </CalendlyButton>
                 </motion.div>
               )}
