@@ -799,14 +799,14 @@ export default function Home() {
 
               <div className="text-lg font-light text-gray-600 space-y-6 max-w-xl">
                 <p>
-                  Dr. Gupta studied medicine at the University of Nottingham and has spent over 15 years working across A&E, intensive care, general practice, and private medicine. He saw the same pattern everywhere: high-performing people burning out, developing preventable conditions, and getting no real guidance until something went wrong.
+                  He studied medicine at the University of Nottingham and has worked across A&E, intensive care, general practice, and private medicine.
                 </p>
                 <p>
-                  He created Thrive Doctor to address what he calls The High Achiever's Trap — the idea that the habits driving your success are quietly undermining your health. Thrive Doctor provides the structured, doctor-led oversight needed to reverse that trajectory.
+                  Over time, he noticed the same pattern: high-performing professionals appeared well on the surface, while early signs of decline were quietly building underneath. Thrive Doctor was created to address this - the High Achiever's Trap.
                 </p>
                 <div className="pt-10 border-t border-gray-200 mt-10">
                   <p className="font-serif italic text-2xl text-[#1D5536] mb-4">
-                    "Your body keeps a tab — even when you feel fine. We help you read the bill before it comes due."
+                    "The best health strategies do not rely on willpower. They are precise, personalised, and sustainable."
                   </p>
                   <p className="text-[10px] text-gray-500 uppercase tracking-widest font-heading">
                     MBBS, BMedSci Hons, MRCGP
