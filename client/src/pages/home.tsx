@@ -889,31 +889,31 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col gap-6">
-            <div className="bg-[#1D5536] p-10 md:p-14 text-[#F9F8F6] text-center flex flex-col" data-testid="card-cta-assessment">
-              <h3 className="font-serif text-3xl md:text-4xl mb-4">Longevity Assessment</h3>
+            <div className="bg-[#1D5536] p-10 md:p-14 text-[#F9F8F6] text-center flex flex-col" data-testid="card-cta-consultation">
+              <h3 className="font-serif text-3xl md:text-4xl mb-4">Initial Consultation</h3>
               <p className="font-light text-[#F9F8F6]/80 mb-8 max-w-md mx-auto">
-                Take our quick health questionnaire to understand where your health stands and what you could improve.
+                A 30-minute video consultation with a longevity doctor to discuss your goals, review your health background, and recommend the most appropriate next step.
+              </p>
+              <CalendlyButton
+                className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-[#C9A96E] text-[#1D5536] font-heading text-[12px] uppercase tracking-[0.2em] hover:bg-[#F9F8F6] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-white"
+                data-testid="button-cta-book-consultation"
+              >
+                BOOK INITIAL CONSULTATION <ArrowRight size={14} aria-hidden="true" />
+              </CalendlyButton>
+            </div>
+
+            <div className="bg-gray-100 p-8 md:p-10 text-center flex flex-col border border-gray-200" data-testid="card-cta-assessment">
+              <h3 className="font-serif text-2xl text-[#1A1A1A] mb-3">Longevity Assessment</h3>
+              <p className="font-light text-gray-600 mb-6 max-w-md mx-auto text-sm">
+                Complete a short health questionnaire in around 10 minutes. A longevity doctor will review your assessment, provide personalised feedback, and advise whether an initial consultation is the right next step.
               </p>
               <Link
                 href="/assessment"
-                className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-[#C9A96E] text-[#1D5536] font-heading text-[12px] uppercase tracking-[0.2em] hover:bg-[#F9F8F6] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-white"
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-[#1D5536] text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] mx-auto"
                 data-testid="button-cta-assessment"
               >
-                Begin Assessment <ArrowRight size={14} aria-hidden="true" />
+                BEGIN ASSESSMENT <ArrowRight size={14} aria-hidden="true" />
               </Link>
-            </div>
-
-            <div className="bg-gray-100 p-8 md:p-10 text-center flex flex-col border border-gray-200" data-testid="card-cta-consultation">
-              <h3 className="font-serif text-2xl text-[#1A1A1A] mb-3">Initial Consultation</h3>
-              <p className="font-light text-gray-600 mb-6 max-w-md mx-auto text-sm">
-                A 30-minute video consultation with your dedicated longevity doctor. We'll discuss your goals, review your health history, and create a clear next step.
-              </p>
-              <CalendlyButton
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-[#1D5536] text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] mx-auto"
-                data-testid="button-cta-book-consultation"
-              >
-                Book Initial Consultation <ArrowRight size={14} aria-hidden="true" />
-              </CalendlyButton>
             </div>
           </div>
 
