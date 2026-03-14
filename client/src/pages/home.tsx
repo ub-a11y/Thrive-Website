@@ -66,22 +66,22 @@ const whoWeWorkWith = [
 
 const videoTestimonials = [
   {
-    title: "Russell's Longevity Journey",
-    description: "A personal story of transformation through doctor-led longevity medicine.",
+    title: "Russell C, 58",
+    description: "Reduced his blood sugar by 25% and was able to stop two medications within 30 days.",
     video: russellVideo,
     poster: russellThumb,
   },
   {
-    title: "Jackie's Tremendous Progress",
-    description: "Real results from a patient's first month on the programme.",
-    video: jackieVideo,
-    poster: jackieThumb,
-  },
-  {
-    title: "London 2012 Olympian",
-    description: "Elite performance meets longevity medicine — an Olympian's experience.",
+    title: "Jack O, Olympic Athlete",
+    description: "Identified several simple changes that improved performance and recovery.",
     video: olympianVideo,
     poster: olympianThumb,
+  },
+  {
+    title: "Jackie C, 78",
+    description: "Now walking 9 miles regularly, including hills.",
+    video: jackieVideo,
+    poster: jackieThumb,
   },
 ];
 
@@ -143,22 +143,62 @@ const homepageFaqs = [
   },
 ];
 
-function VideoTestimonialsSection() {
-  const [featuredIndex, setFeaturedIndex] = useState(0);
+function VideoCard({ video, index }: { video: typeof videoTestimonials[number]; index: number }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
 
-  const featured = videoTestimonials[featuredIndex];
-  const thumbnails = videoTestimonials
-    .map((v, i) => ({ ...v, originalIndex: i }))
-    .filter((_, i) => i !== featuredIndex);
-
-  useEffect(() => {
+  const handlePlay = () => {
     if (videoRef.current) {
-      videoRef.current.load();
-      videoRef.current.play().catch(() => {});
+      if (isPlaying) {
+        videoRef.current.pause();
+        setIsPlaying(false);
+      } else {
+        videoRef.current.play().catch(() => {});
+        setIsPlaying(true);
+      }
     }
-  }, [featuredIndex]);
+  };
 
+  return (
+    <div
+      className="group cursor-pointer"
+      onClick={handlePlay}
+      data-testid={`video-testimonial-${index}`}
+    >
+      <div className="aspect-[9/16] overflow-hidden bg-black relative">
+        <video
+          ref={videoRef}
+          playsInline
+          poster={video.poster}
+          className="w-full h-full object-cover"
+          data-testid={`video-player-${index}`}
+          onEnded={() => setIsPlaying(false)}
+        >
+          <source src={video.video} type="video/mp4" />
+        </video>
+        {!isPlaying && (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="w-16 h-16 rounded-full bg-[#C9A96E] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7 text-[#0F2E1E] ml-1" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+          </div>
+        )}
+      </div>
+      <div className="pt-4 pb-2 text-center">
+        <p className="font-serif text-xl text-[#F9F8F6]">
+          {video.title}
+        </p>
+        <p className="mt-2 text-sm text-[#C9A96E]/80 font-light tracking-wide leading-relaxed">
+          {video.description}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function VideoTestimonialsSection() {
   return (
     <>
       <motion.div
@@ -182,77 +222,10 @@ function VideoTestimonialsSection() {
         viewport={{ once: true }}
         transition={{ duration: 0.8, delay: 0.2 }}
       >
-        <div className="hidden md:block">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={featuredIndex}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="bg-black/30 p-3 md:p-5 rounded-sm shadow-2xl ring-1 ring-[#C9A96E]/20"
-              data-testid={`video-testimonial-${featuredIndex}`}
-            >
-              <div className="aspect-[9/16] max-w-[300px] mx-auto overflow-hidden bg-black rounded-sm">
-                <video
-                  ref={videoRef}
-                  controls
-                  autoPlay
-                  muted
-                  playsInline
-                  poster={featured.poster}
-                  className="w-full h-full object-cover"
-                  data-testid={`video-player-${featuredIndex}`}
-                >
-                  <source src={featured.video} type="video/mp4" />
-                </video>
-              </div>
-              <div className="pt-5 pb-2 px-1 text-center">
-                <p className="font-serif text-2xl md:text-3xl text-[#F9F8F6]">
-                  {featured.title}
-                </p>
-                <p className="mt-2 text-sm text-[#C9A96E] font-light tracking-wide">
-                  {featured.description}
-                </p>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          <div className="grid grid-cols-2 gap-4 md:gap-6 mt-6">
-            {thumbnails.map((video) => (
-              <button
-                key={video.originalIndex}
-                onClick={() => setFeaturedIndex(video.originalIndex)}
-                className="group text-left bg-black/20 p-2.5 md:p-3 rounded-sm shadow-lg hover:bg-black/30 hover:ring-1 hover:ring-[#C9A96E]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E] transition-all duration-300 cursor-pointer"
-                data-testid={`video-testimonial-${video.originalIndex}`}
-                aria-label={`Watch: ${video.title}`}
-              >
-                <div className="aspect-[9/16] max-w-[200px] mx-auto overflow-hidden bg-black rounded-sm relative">
-                  <img
-                    src={video.poster}
-                    alt={video.title}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/20 transition-colors duration-300">
-                    <div className="w-14 h-14 rounded-full bg-[#C9A96E]/90 group-hover:bg-[#C9A96E] flex items-center justify-center transition-all duration-300 group-hover:scale-110">
-                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 text-[#0F2E1E] ml-0.5" aria-hidden="true">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                <div className="pt-3 pb-1 px-1 text-center">
-                  <p className="font-serif text-lg text-[#F9F8F6] group-hover:text-[#C9A96E] transition-colors duration-300">
-                    {video.title}
-                  </p>
-                  <p className="mt-1 text-xs text-[#F9F8F6]/50 font-light tracking-wide">
-                    {video.description}
-                  </p>
-                </div>
-              </button>
-            ))}
-          </div>
+        <div className="hidden md:grid grid-cols-3 gap-8">
+          {videoTestimonials.map((video, i) => (
+            <VideoCard key={i} video={video} index={i} />
+          ))}
         </div>
 
         <div className="md:hidden">
@@ -264,12 +237,31 @@ function VideoTestimonialsSection() {
 }
 
 function MobileVideoCarousel() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(1);
   const containerRef = useRef<HTMLDivElement>(null);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const [playingIndex, setPlayingIndex] = useState<number | null>(null);
 
   const goTo = (index: number) => {
     const clamped = Math.max(0, Math.min(index, videoTestimonials.length - 1));
     setCurrentIndex(clamped);
+  };
+
+  const handleCardTap = (index: number) => {
+    if (index !== currentIndex) {
+      goTo(index);
+      return;
+    }
+    const vid = videoRefs.current[index];
+    if (vid) {
+      if (playingIndex === index) {
+        vid.pause();
+        setPlayingIndex(null);
+      } else {
+        vid.play().catch(() => {});
+        setPlayingIndex(index);
+      }
+    }
   };
 
   return (
@@ -278,32 +270,41 @@ function MobileVideoCarousel() {
         <div
           className="flex transition-transform duration-500 ease-out"
           style={{
-            transform: `translateX(calc(-${currentIndex * 70}% + 15%))`,
+            transform: `translateX(calc(-${currentIndex * 60}% + 20%))`,
           }}
         >
           {videoTestimonials.map((video, i) => (
             <div
               key={i}
-              className={`flex-shrink-0 w-[70%] px-2 transition-all duration-500 ${
+              className={`flex-shrink-0 w-[60%] px-2 transition-all duration-500 ${
                 i === currentIndex ? "opacity-100 scale-100" : "opacity-40 scale-95"
               }`}
+              onClick={() => handleCardTap(i)}
             >
-              <div className="bg-black/30 p-3 rounded-sm ring-1 ring-[#C9A96E]/20">
-                <div className="aspect-[9/16] overflow-hidden bg-black rounded-sm">
-                  <video
-                    controls
-                    playsInline
-                    poster={video.poster}
-                    className="w-full h-full object-cover"
-                    data-testid={`video-player-mobile-${i}`}
-                  >
-                    <source src={video.video} type="video/mp4" />
-                  </video>
-                </div>
-                <div className="pt-3 pb-1 text-center">
-                  <p className="font-serif text-lg text-[#F9F8F6]">{video.title}</p>
-                  <p className="mt-1 text-xs text-[#C9A96E] font-light">{video.description}</p>
-                </div>
+              <div className="aspect-[9/16] overflow-hidden bg-black relative">
+                <video
+                  ref={(el) => { videoRefs.current[i] = el; }}
+                  playsInline
+                  poster={video.poster}
+                  className="w-full h-full object-cover"
+                  data-testid={`video-player-mobile-${i}`}
+                  onEnded={() => setPlayingIndex(null)}
+                >
+                  <source src={video.video} type="video/mp4" />
+                </video>
+                {playingIndex !== i && (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-full bg-[#C9A96E] flex items-center justify-center shadow-lg">
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 text-[#0F2E1E] ml-0.5" aria-hidden="true">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
+                  </div>
+                )}
+              </div>
+              <div className="pt-3 pb-1 text-center">
+                <p className="font-serif text-lg text-[#F9F8F6]">{video.title}</p>
+                <p className="mt-1 text-xs text-[#C9A96E] font-light">{video.description}</p>
               </div>
             </div>
           ))}
