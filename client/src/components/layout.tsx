@@ -239,8 +239,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="pt-8 border-t border-[#F9F8F6]/10 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-xs text-[#F9F8F6]/60 font-heading">&copy; 2026 Thrive Doctor. All Rights Reserved.</p>
             <div className="flex flex-wrap justify-center gap-8 font-heading text-[9px] uppercase tracking-[0.2em] text-[#F9F8F6]/70">
-              <a href="#" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-privacy">Privacy</a>
-              <a href="#" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-terms">Terms</a>
+              <Link href="/privacy" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-privacy">Privacy</Link>
+              <Link href="/terms" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-terms">Terms</Link>
+              <Link href="/complaints" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-complaints">Complaints</Link>
             </div>
           </div>
         </div>
