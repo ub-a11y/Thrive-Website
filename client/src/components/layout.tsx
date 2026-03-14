@@ -99,27 +99,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
               )
             ))}
 
-            {!pastHero ? (
-              <CalendlyButton
-                className="px-6 py-3 bg-[#1D5536] text-[#F9F8F6] hover:bg-[#163f28] transition-colors duration-500 tracking-widest border border-[#1D5536] font-heading text-[10px] uppercase tracking-[0.2em] font-medium focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
-                data-testid="link-nav-consultation"
-              >
-                Initial Consultation
-              </CalendlyButton>
-            ) : (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-              >
-                <CalendlyButton
-                  className="px-6 py-3 bg-[#C9A96E] text-[#1D5536] hover:bg-[#b8944d] transition-colors duration-500 tracking-widest font-heading text-[10px] uppercase tracking-[0.2em] font-medium focus:outline-none focus:ring-2 focus:ring-[#C9A96E] whitespace-nowrap"
-                  data-testid="link-nav-consultation-sticky"
+            <AnimatePresence>
+              {pastHero && (
+                <motion.div
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
                 >
-                  Initial Consultation
-                </CalendlyButton>
-              </motion.div>
-            )}
+                  <CalendlyButton
+                    className="px-6 py-3 bg-[#1D5536] text-[#F9F8F6] hover:bg-[#C9A96E] hover:text-[#1D5536] transition-colors duration-500 font-heading text-[10px] uppercase tracking-[0.2em] font-medium focus:outline-none focus:ring-2 focus:ring-[#C9A96E] whitespace-nowrap"
+                    data-testid="link-nav-consultation-sticky"
+                  >
+                    Initial Consultation
+                  </CalendlyButton>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           <div className="md:hidden flex items-center gap-3">
@@ -132,10 +128,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   transition={{ duration: 0.3, ease: "easeOut" }}
                 >
                   <CalendlyButton
-                    className="px-4 py-2.5 bg-[#1D5536] text-[#F9F8F6] font-heading text-[9px] uppercase tracking-[0.15em] hover:bg-[#163f28] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] whitespace-nowrap"
+                    className="px-4 py-2.5 bg-[#1D5536] text-[#F9F8F6] font-heading text-[9px] uppercase tracking-[0.15em] hover:bg-[#C9A96E] hover:text-[#1D5536] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] whitespace-nowrap"
                     data-testid="link-nav-consultation-sticky-mobile"
                   >
-                    Book Now
+                    Initial Consultation
                   </CalendlyButton>
                 </motion.div>
               )}
