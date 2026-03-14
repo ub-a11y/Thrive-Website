@@ -7,12 +7,14 @@ import { CalendlyButton } from "@/components/calendly-embed";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [location] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
+      setPastHero(window.scrollY > 500);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -23,11 +25,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
   }, [location]);
 
   const navItems = [
-    { label: "Approach", href: "#approach" },
     { label: "The Pillars", href: "#pillars" },
-    { label: "Programme", href: "#programme" },
+    { label: "Programme", href: "#doctor" },
     { label: "Testimonials", href: "#testimonials" },
+    { label: "FAQ", href: "/faq" },
   ];
+
+  const handleNavClick = (e: React.MouseEvent, href: string) => {
+    if (href.startsWith("#") && location !== "/") {
+      e.preventDefault();
+      window.location.href = "/" + href;
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F9F8F6] text-[#1A1A1A] selection:bg-[#1D5536] selection:text-[#F9F8F6]">
@@ -48,7 +57,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             aria-label="Thrive Doctor - Home"
             data-testid="link-nav-home"
           >
-            <span className="text-[#C9A96E] text-xl">✦</span>
+            <span className="text-[#C9A96E] text-xl">&#10022;</span>
             <span className={cn(
               "font-serif text-2xl tracking-widest uppercase transition-colors duration-700",
               scrolled ? "text-[#1D5536]" : "text-[#1A1A1A]"
@@ -59,21 +68,49 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           <div className="hidden md:flex items-center gap-10 font-heading text-[10px] uppercase tracking-[0.2em] font-medium">
             {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="hover:text-[#C9A96E] transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[1px] after:bg-[#C9A96E] hover:after:w-full after:transition-all after:duration-300 focus:outline-none focus:text-[#C9A96E]"
-                data-testid={`link-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-              >
-                {item.label}
-              </a>
+              item.href.startsWith("/") ? (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="hover:text-[#C9A96E] transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[1px] after:bg-[#C9A96E] hover:after:w-full after:transition-all after:duration-300 focus:outline-none focus:text-[#C9A96E]"
+                  data-testid={`link-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className="hover:text-[#C9A96E] transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[1px] after:bg-[#C9A96E] hover:after:w-full after:transition-all after:duration-300 focus:outline-none focus:text-[#C9A96E]"
+                  data-testid={`link-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  {item.label}
+                </a>
+              )
             ))}
-            <CalendlyButton
-              className="px-6 py-3 bg-[#1D5536] text-[#F9F8F6] hover:bg-[#163f28] transition-colors duration-500 tracking-widest border border-[#1D5536] font-heading text-[10px] uppercase tracking-[0.2em] font-medium focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
-              data-testid="link-nav-consultation"
-            >
-              Consultation
-            </CalendlyButton>
+
+            {!pastHero ? (
+              <CalendlyButton
+                className="px-6 py-3 bg-[#1D5536] text-[#F9F8F6] hover:bg-[#163f28] transition-colors duration-500 tracking-widest border border-[#1D5536] font-heading text-[10px] uppercase tracking-[0.2em] font-medium focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
+                data-testid="link-nav-consultation"
+              >
+                Initial Consultation
+              </CalendlyButton>
+            ) : (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+              >
+                <CalendlyButton
+                  className="px-6 py-3 bg-[#C9A96E] text-[#1D5536] hover:bg-[#b8944d] transition-colors duration-500 tracking-widest font-heading text-[10px] uppercase tracking-[0.2em] font-medium focus:outline-none focus:ring-2 focus:ring-[#C9A96E] whitespace-nowrap"
+                  data-testid="link-nav-consultation-sticky"
+                >
+                  Initial Consultation
+                </CalendlyButton>
+              </motion.div>
+            )}
           </div>
 
           <button
@@ -99,22 +136,37 @@ export function Layout({ children }: { children: React.ReactNode }) {
             aria-label="Mobile navigation menu"
           >
             {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="hover:text-[#C9A96E] transition-colors focus:outline-none focus:text-[#C9A96E]"
-                onClick={() => setMobileMenuOpen(false)}
-                data-testid={`link-mobile-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-              >
-                {item.label}
-              </a>
+              item.href.startsWith("/") ? (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="hover:text-[#C9A96E] transition-colors focus:outline-none focus:text-[#C9A96E]"
+                  onClick={() => setMobileMenuOpen(false)}
+                  data-testid={`link-mobile-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="hover:text-[#C9A96E] transition-colors focus:outline-none focus:text-[#C9A96E]"
+                  onClick={(e) => {
+                    setMobileMenuOpen(false);
+                    handleNavClick(e, item.href);
+                  }}
+                  data-testid={`link-mobile-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  {item.label}
+                </a>
+              )
             ))}
             <CalendlyButton
               className="mt-8 px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-xs uppercase tracking-widest w-full focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
               onClick={() => setMobileMenuOpen(false)}
               data-testid="link-mobile-consultation"
             >
-              Book Consultation
+              Initial Consultation
             </CalendlyButton>
           </motion.div>
         )}
@@ -127,42 +179,55 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2">
-                <span className="text-[#C9A96E]">✦</span>
+                <span className="text-[#C9A96E]">&#10022;</span>
                 <span className="font-serif text-2xl uppercase tracking-widest text-[#F9F8F6]">
                   Thrive Doctor
                 </span>
               </div>
               <p className="font-sans font-light text-sm text-[#F9F8F6]/70">
-                Doctor-led longevity medicine. Harley Street, London.
+                Doctor-led longevity medicine, based in London.
               </p>
             </div>
 
             <div className="flex flex-col md:flex-row gap-12">
               <div>
-                <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-4">Services</h4>
-                <ul className="space-y-3 text-sm text-[#F9F8F6]/70 font-light">
-                  <li><a href="#programme" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-longevity-assessment">Longevity Assessment</a></li>
-                  <li><a href="#programme" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-health-optimisation">Health Optimisation</a></li>
-                  <li><a href="#corporate" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-corporate-wellness">Corporate Wellness</a></li>
-                </ul>
-              </div>
-              <div>
                 <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-4">Contact</h4>
                 <ul className="space-y-3 text-sm text-[#F9F8F6]/70 font-light">
-                  <li>London, UK</li>
-                  <li>Video Consultations Available</li>
-                  <li><a href="mailto:concierge@thrivedoctor.health" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-email">concierge@thrivedoctor.health</a></li>
+                  <li>
+                    <a
+                      href="#message-form"
+                      onClick={(e) => {
+                        if (location !== "/") {
+                          e.preventDefault();
+                          window.location.href = "/#message-form";
+                        }
+                      }}
+                      className="hover:text-[#C9A96E] transition-colors cursor-pointer"
+                      data-testid="link-footer-london"
+                    >
+                      London, UK
+                    </a>
+                  </li>
+                  <li>Video consultations available</li>
+                  <li>
+                    <a
+                      href="mailto:team@thrivedoctor.health"
+                      className="hover:text-[#C9A96E] transition-colors"
+                      data-testid="link-footer-email"
+                    >
+                      team@thrivedoctor.health
+                    </a>
+                  </li>
                 </ul>
               </div>
             </div>
           </div>
 
           <div className="pt-8 border-t border-[#F9F8F6]/10 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-xs text-[#F9F8F6]/60 font-heading">&copy; {new Date().getFullYear()} Thrive Doctor. All Rights Reserved.</p>
+            <p className="text-xs text-[#F9F8F6]/60 font-heading">&copy; 2026 Thrive Doctor. All Rights Reserved.</p>
             <div className="flex flex-wrap justify-center gap-8 font-heading text-[9px] uppercase tracking-[0.2em] text-[#F9F8F6]/70">
               <a href="#" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-privacy">Privacy</a>
               <a href="#" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-terms">Terms</a>
-              <a href="mailto:concierge@thrivedoctor.health" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-contact">Contact</a>
             </div>
           </div>
         </div>

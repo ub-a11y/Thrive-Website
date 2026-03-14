@@ -1,8 +1,7 @@
 import { Link } from "wouter";
 import { Layout } from "@/components/layout";
 import { ConsultationForm } from "@/components/consultation-form";
-import { NewsletterForm } from "@/components/newsletter-form";
-import { CalendlyEmbed, CalendlyButton } from "@/components/calendly-embed";
+import { CalendlyButton } from "@/components/calendly-embed";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -12,9 +11,8 @@ import {
   Brain,
   Moon,
   Dumbbell,
-  Check,
-  Quote,
-  Mail,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import {
   Accordion,
@@ -22,14 +20,13 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import heroImg from "@assets/editorial-hero.webp";
 import doctorImg from "@assets/editorial-doctor.webp";
-import abstractImg from "@assets/editorial-abstract.webp";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } },
+  visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } },
 };
 
 const stagger = {
@@ -37,96 +34,92 @@ const stagger = {
   visible: { opacity: 1, transition: { staggerChildren: 0.15 } },
 };
 
-const testimonials = [
+const whoWeWorkWith = [
   {
-    name: "Aseem, 68",
-    role: "Retired Professional",
-    quote: "I stopped one medication I thought I'd be on for life... and I'm sharper than I've been in years.",
+    title: "High Achievers & Executives",
+    description: "You're successful — but your health hasn't kept pace. You want a proactive, structured plan to protect what you've built.",
   },
   {
-    name: "Sandeep, 42",
-    role: "Product Lead, Tech",
-    quote: "It was interesting being able to see my data in real time\u2026 it was very cool learning how to hack my metabolism.",
+    title: "Health-Conscious Optimisers",
+    description: "You already train and eat well, but want clinical-grade insight to go further — smarter, not just harder.",
   },
   {
-    name: "Natasha, 23",
-    role: "Resident Doctor",
-    quote: "I was burning out\u2026 but now I'm stronger, feel calmer, and just feel like myself again.",
+    title: "Those With Early Warning Signs",
+    description: "Pre-diabetes, poor sleep, weight creep, fatigue — you've noticed changes and want to reverse them before they become serious.",
   },
   {
-    name: "James, 35",
-    role: "Gym Owner",
-    quote: "I train daily so was shocked to find out I was pre-diabetic. I learnt exactly how to reverse it.",
+    title: "People Ready to Invest in Themselves",
+    description: "You understand that health is your most valuable asset and are ready to work with a doctor who treats it that way.",
   },
-  {
-    name: "Vinay, 34",
-    role: "Finance Professional",
-    quote: "With my busy life I thought my declining health was inevitable. I'm now empowered with a trusted routine.",
-  },
-  {
-    name: "Matthew, 58",
-    role: "Entrepreneur",
-    quote: "I stopped 6 out of 9 of my tablets and reversed my diabetes in 3 months. I feel 20 years younger.",
-  },
-];
-
-const faqs = [
-  { q: "Who is this programme designed for?", a: "High-performing individuals, executives, and professionals who are proactive about their health span, want to reverse early signs of metabolic decline, or are looking to optimise their physical and cognitive performance." },
-  { q: "What does a longevity doctor do?", a: "We focus on preventative and highly-personalised medicine. Rather than just treating symptoms, we use advanced diagnostics to identify the root causes of ageing and disease, providing actionable protocols to optimise your baseline." },
-  { q: "What does a programme include?", a: "A typical three-month programme includes weekly or fortnightly video consultations, direct doctor support between sessions, a comprehensive longevity assessment, a personalised plan covering all Five Pillars, a diagnostic kit with live glucose monitors, VO\u2082 max assessments, sleep and recovery analysis, and optional biomarkers and genetic testing." },
-  { q: "What results can I expect?", a: "While individual results vary, clients typically see improved energy levels, better sleep quality, metabolic reversal (such as pre-diabetes), improved cardiovascular markers, and enhanced cognitive focus within the first three months." },
-  { q: "Is this safe if I have existing health conditions?", a: "Yes. As a medically-led practice, all protocols are designed around your specific health history, current medications, and unique physiology. We ensure all interventions are medically sound." },
-  { q: "Can you work with my GP or other doctors?", a: "Absolutely. We view ourselves as a complementary layer to your existing healthcare team, and we can liaise directly with your GP or specialists when required." },
-  { q: "What is the time commitment?", a: "The protocols are designed to integrate seamlessly into busy lives. The initial assessment requires a few hours over a couple of weeks, followed by bi-weekly check-ins and the implementation of daily habits." },
-  { q: "Why is the programme three months?", a: "Three months is the minimum time required to establish new physiological baselines, see measurable changes in biomarkers like HbA1c, and embed lasting behavioral changes." },
-  { q: "What happens after the three-month programme?", a: "Most clients graduate to a maintenance phase, involving quarterly reviews and continued direct access to ensure long-term adherence and to adjust protocols as their health improves." },
-  { q: "How is this different from wellness coaching?", a: "We are a clinical medical practice. Every recommendation is rooted in peer-reviewed science, driven by clinical diagnostics, and overseen by a registered medical doctor." },
-];
-
-const includedItems = [
-  "Weekly or fortnightly video consultations",
-  "Direct doctor support between sessions",
-  "Comprehensive longevity assessment",
-  "Personalised Five Pillars plan",
-  "Diagnostic kit with glucose monitors",
-  "VO\u2082 max assessments",
-  "Sleep and recovery analysis",
-  "Optional biomarkers and genetic testing",
-];
-
-const pillars = [
-  { icon: Activity, title: "Metabolic Health", desc: "Stable glucose, better body composition, and reduced disease risk through continuous monitoring and personalised nutrition." },
-  { icon: Heart, title: "Heart Health", desc: "Lower your biological heart age with VO\u2082 max testing, advanced lipid analysis, and targeted cardiovascular protocols." },
-  { icon: Brain, title: "Brain & Mood", desc: "Optimise focus, stress resilience, and cognitive performance using neuroscience-based approaches." },
-  { icon: Moon, title: "Sleep & Recovery", desc: "Restructure your rest to boost growth hormone release, improve recovery, and sharpen daytime performance." },
-  { icon: Dumbbell, title: "Strength & Movement", desc: "Muscle is your longevity currency. Custom strength programmes to prevent age-related decline and maintain functional power." },
 ];
 
 const videoTestimonials = [
   {
     title: "A Patient's Longevity Journey",
-    description: "A personal story of transformation",
-    embedId: "ellTN5oEjjU",
+    description: "A personal story of transformation through doctor-led longevity medicine.",
   },
   {
     title: "Tremendous Progress in 30 Days",
-    description: "Real results from a patient's first month",
-    embedId: "PH46jaLvsps",
+    description: "Real results from a patient's first month on the programme.",
   },
   {
     title: "London 2012 Olympian",
-    description: "Elite performance meets longevity medicine",
-    embedId: "8HMBMsGqv7U",
+    description: "Elite performance meets longevity medicine — an Olympian's experience.",
   },
 ];
 
-function VideoTestimonials() {
+const googleReviews = [
+  {
+    name: "Aseem, 68",
+    quote: "I stopped one medication I thought I'd be on for life... and I'm sharper than I've been in years.",
+  },
+  {
+    name: "Matthew, 58",
+    quote: "I stopped 6 out of 9 of my tablets and reversed my diabetes in 3 months. I feel 20 years younger.",
+  },
+  {
+    name: "Sandeep, 42",
+    quote: "It was interesting being able to see my data in real time… it was very cool learning how to hack my metabolism.",
+  },
+  {
+    name: "Natasha, 23",
+    quote: "I was burning out… but now I'm stronger, feel calmer, and just feel like myself again.",
+  },
+  {
+    name: "Vinay, 34",
+    quote: "With my busy life I thought my declining health was inevitable. I'm now empowered with a trusted routine.",
+  },
+];
+
+const pillars = [
+  { icon: Activity, title: "Metabolic Health", desc: "Stable glucose, better body composition, and reduced disease risk through continuous monitoring and personalised nutrition." },
+  { icon: Heart, title: "Heart Health", desc: "Lower your biological heart age with VO₂ max testing, advanced lipid analysis, and targeted cardiovascular protocols." },
+  { icon: Dumbbell, title: "Strength & Muscle", desc: "Muscle is your longevity currency. Custom strength programmes to prevent age-related decline and maintain functional power." },
+  { icon: Moon, title: "Sleep & Recovery", desc: "Restructure your rest to boost growth hormone release, improve recovery, and sharpen daytime performance." },
+  { icon: Brain, title: "Brain & Mood", desc: "Optimise focus, stress resilience, and cognitive performance using neuroscience-based approaches." },
+];
+
+const homepageFaqs = [
+  {
+    q: "Do I need to live in London?",
+    a: "No. While our clinic is based in London, the majority of our programme is delivered via video consultations. We work with patients across the UK and internationally. Diagnostic kits are posted directly to you, and all consultations, reviews, and ongoing support happen remotely. If you're local, in-person sessions are available but not required.",
+  },
+  {
+    q: "Who is this programme designed for?",
+    a: "High-performing individuals, executives, and professionals who are proactive about their health span, want to reverse early signs of metabolic decline, or are looking to optimise their physical and cognitive performance.",
+  },
+  {
+    q: "What does a programme include?",
+    a: "A typical three-month programme includes weekly or fortnightly video consultations, direct doctor support between sessions, a comprehensive longevity assessment, a personalised plan covering all Five Pillars, a diagnostic kit with live glucose monitors, VO₂ max assessments, sleep and recovery analysis, and optional biomarkers and genetic testing.",
+  },
+  {
+    q: "How is this different from wellness coaching?",
+    a: "We are a clinical medical practice. Every recommendation is rooted in peer-reviewed science, driven by clinical diagnostics, and overseen by a registered medical doctor.",
+  },
+];
+
+function VideoTestimonialsSection() {
   const [featuredIndex, setFeaturedIndex] = useState(0);
-  const [userInitiated, setUserInitiated] = useState(false);
-  const handleThumbnailClick = (index: number) => {
-    setUserInitiated(true);
-    setFeaturedIndex(index);
-  };
 
   const featured = videoTestimonials[featuredIndex];
   const thumbnails = videoTestimonials
@@ -134,37 +127,32 @@ function VideoTestimonials() {
     .filter((_, i) => i !== featuredIndex);
 
   return (
-    <section
-      id="testimonials"
-      className="py-32 bg-[#0F2E1E] px-6 md:px-12"
-      aria-label="Video testimonials from patients"
-      data-testid="section-video-testimonials"
-    >
-      <div className="container mx-auto max-w-5xl">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">
-            Patient Stories
-          </span>
-          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#F9F8F6]">
-            See the Results for Yourself
-          </h2>
-          <p className="mt-6 text-[#F9F8F6]/60 font-light max-w-xl mx-auto">
-            Hear directly from our patients about their experience with Thrive Doctor.
-          </p>
-        </motion.div>
+    <>
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="text-center mb-16"
+      >
+        <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">
+          Patient Stories
+        </span>
+        <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#F9F8F6]">
+          Hear from Our Patients
+        </h2>
+        <p className="mt-6 text-[#F9F8F6]/60 font-light max-w-xl mx-auto">
+          Hear directly from our patients about their experience with Thrive Doctor.
+        </p>
+      </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+      >
+        <div className="hidden md:block">
           <AnimatePresence mode="wait">
             <motion.div
               key={featuredIndex}
@@ -175,17 +163,17 @@ function VideoTestimonials() {
               className="bg-black/30 p-3 md:p-5 rounded-sm shadow-2xl ring-1 ring-[#C9A96E]/20"
               data-testid={`video-testimonial-${featuredIndex}`}
             >
-              <div className="aspect-video overflow-hidden bg-black">
-                <iframe
-                  src={`https://www.youtube.com/embed/${featured.embedId}?rel=0&showinfo=0&autoplay=1${userInitiated ? "" : "&mute=1"}`}
-                  title={featured.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  loading="lazy"
-                  className="w-full h-full"
-                />
+              <div className="aspect-[9/16] max-w-[300px] mx-auto overflow-hidden bg-black/50 rounded-sm flex items-center justify-center">
+                <div className="text-center p-8">
+                  <div className="w-20 h-20 rounded-full bg-[#C9A96E]/20 flex items-center justify-center mx-auto mb-4">
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8 text-[#C9A96E] ml-1" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                  <p className="text-[#F9F8F6]/50 text-sm font-light">Video coming soon</p>
+                </div>
               </div>
-              <div className="pt-5 pb-2 px-1">
+              <div className="pt-5 pb-2 px-1 text-center">
                 <p className="font-serif text-2xl md:text-3xl text-[#F9F8F6]">
                   {featured.title}
                 </p>
@@ -196,31 +184,23 @@ function VideoTestimonials() {
             </motion.div>
           </AnimatePresence>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mt-6">
+          <div className="grid grid-cols-2 gap-4 md:gap-6 mt-6">
             {thumbnails.map((video) => (
               <button
                 key={video.originalIndex}
-                onClick={() => handleThumbnailClick(video.originalIndex)}
+                onClick={() => setFeaturedIndex(video.originalIndex)}
                 className="group text-left bg-black/20 p-2.5 md:p-3 rounded-sm shadow-lg hover:bg-black/30 hover:ring-1 hover:ring-[#C9A96E]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E] transition-all duration-300 cursor-pointer"
                 data-testid={`video-testimonial-${video.originalIndex}`}
                 aria-label={`Watch: ${video.title}`}
               >
-                <div className="aspect-video overflow-hidden bg-black relative">
-                  <img
-                    src={`https://img.youtube.com/vi/${video.embedId}/hqdefault.jpg`}
-                    alt={video.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
-                    <div className="w-14 h-14 rounded-full bg-[#C9A96E]/90 group-hover:bg-[#C9A96E] flex items-center justify-center transition-all duration-300 group-hover:scale-110">
-                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 text-[#0F2E1E] ml-0.5" aria-hidden="true">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </div>
+                <div className="aspect-[9/16] max-w-[200px] mx-auto overflow-hidden bg-black/50 rounded-sm relative flex items-center justify-center">
+                  <div className="w-14 h-14 rounded-full bg-[#C9A96E]/90 group-hover:bg-[#C9A96E] flex items-center justify-center transition-all duration-300 group-hover:scale-110">
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 text-[#0F2E1E] ml-0.5" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
                   </div>
                 </div>
-                <div className="pt-3 pb-1 px-1">
+                <div className="pt-3 pb-1 px-1 text-center">
                   <p className="font-serif text-lg text-[#F9F8F6] group-hover:text-[#C9A96E] transition-colors duration-300">
                     {video.title}
                   </p>
@@ -231,9 +211,232 @@ function VideoTestimonials() {
               </button>
             ))}
           </div>
-        </motion.div>
+        </div>
+
+        <div className="md:hidden">
+          <MobileVideoCarousel />
+        </div>
+      </motion.div>
+    </>
+  );
+}
+
+function MobileVideoCarousel() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const goTo = (index: number) => {
+    const clamped = Math.max(0, Math.min(index, videoTestimonials.length - 1));
+    setCurrentIndex(clamped);
+  };
+
+  return (
+    <div className="relative">
+      <div className="overflow-hidden" ref={containerRef}>
+        <div
+          className="flex transition-transform duration-500 ease-out"
+          style={{
+            transform: `translateX(calc(-${currentIndex * 70}% + 15%))`,
+          }}
+        >
+          {videoTestimonials.map((video, i) => (
+            <div
+              key={i}
+              className={`flex-shrink-0 w-[70%] px-2 transition-all duration-500 ${
+                i === currentIndex ? "opacity-100 scale-100" : "opacity-40 scale-95"
+              }`}
+            >
+              <div className="bg-black/30 p-3 rounded-sm ring-1 ring-[#C9A96E]/20">
+                <div className="aspect-[9/16] overflow-hidden bg-black/50 rounded-sm flex items-center justify-center">
+                  <div className="text-center p-6">
+                    <div className="w-16 h-16 rounded-full bg-[#C9A96E]/20 flex items-center justify-center mx-auto mb-3">
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 text-[#C9A96E] ml-0.5" aria-hidden="true">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
+                    <p className="text-[#F9F8F6]/50 text-xs font-light">Video coming soon</p>
+                  </div>
+                </div>
+                <div className="pt-3 pb-1 text-center">
+                  <p className="font-serif text-lg text-[#F9F8F6]">{video.title}</p>
+                  <p className="mt-1 text-xs text-[#C9A96E] font-light">{video.description}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
-    </section>
+
+      <div className="flex justify-center gap-3 mt-6">
+        {videoTestimonials.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => goTo(i)}
+            className={`w-2 h-2 rounded-full transition-all duration-300 ${
+              i === currentIndex ? "bg-[#C9A96E] w-6" : "bg-[#F9F8F6]/30"
+            }`}
+            aria-label={`Go to video ${i + 1}`}
+            data-testid={`button-video-dot-${i}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function GoogleReviewsCarousel() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const desktopVisible = 3;
+
+  useEffect(() => {
+    if (!isAutoPlaying) return;
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % googleReviews.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [isAutoPlaying]);
+
+  const goTo = (index: number) => {
+    setIsAutoPlaying(false);
+    setCurrentIndex(index);
+  };
+
+  const next = () => {
+    setIsAutoPlaying(false);
+    setCurrentIndex((prev) => (prev + 1) % googleReviews.length);
+  };
+
+  const prev = () => {
+    setIsAutoPlaying(false);
+    setCurrentIndex((prev) => (prev - 1 + googleReviews.length) % googleReviews.length);
+  };
+
+  const getVisibleReviews = () => {
+    const reviews = [];
+    for (let i = 0; i < desktopVisible; i++) {
+      reviews.push(googleReviews[(currentIndex + i) % googleReviews.length]);
+    }
+    return reviews;
+  };
+
+  return (
+    <div className="mt-16 pt-12 border-t border-[#F9F8F6]/10">
+      <div className="hidden md:block">
+        <div className="grid grid-cols-3 gap-6">
+          {getVisibleReviews().map((review, i) => (
+            <motion.div
+              key={`${currentIndex}-${i}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.1, duration: 0.4 }}
+              className="bg-black/20 p-6 rounded-sm"
+              data-testid={`card-review-${i}`}
+            >
+              <div className="flex gap-1 mb-4">
+                {[...Array(5)].map((_, j) => (
+                  <Star key={j} size={18} fill="#C8A96A" className="text-[#C8A96A]" />
+                ))}
+              </div>
+              <p className="text-[16px] font-light text-[#F9F8F6]/85 leading-relaxed mb-4">
+                "{review.quote}"
+              </p>
+              <p className="text-[13px] font-heading uppercase tracking-widest text-[#C9A96E]">
+                {review.name}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+        <div className="flex justify-center items-center gap-4 mt-8">
+          <button
+            onClick={prev}
+            className="w-10 h-10 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
+            aria-label="Previous reviews"
+            data-testid="button-review-prev"
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <div className="flex gap-2">
+            {googleReviews.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => goTo(i)}
+                className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                  i === currentIndex ? "bg-[#C9A96E] w-6" : "bg-[#F9F8F6]/30"
+                }`}
+                aria-label={`Go to review set ${i + 1}`}
+                data-testid={`button-review-dot-${i}`}
+              />
+            ))}
+          </div>
+          <button
+            onClick={next}
+            className="w-10 h-10 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
+            aria-label="Next reviews"
+            data-testid="button-review-next"
+          >
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      </div>
+
+      <div className="md:hidden">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentIndex}
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -30 }}
+            transition={{ duration: 0.3 }}
+            className="bg-black/20 p-6 rounded-sm"
+            data-testid={`card-review-mobile-${currentIndex}`}
+          >
+            <div className="flex gap-1 mb-4">
+              {[...Array(5)].map((_, j) => (
+                <Star key={j} size={18} fill="#C8A96A" className="text-[#C8A96A]" />
+              ))}
+            </div>
+            <p className="text-[16px] font-light text-[#F9F8F6]/85 leading-relaxed mb-4">
+              "{googleReviews[currentIndex].quote}"
+            </p>
+            <p className="text-[13px] font-heading uppercase tracking-widest text-[#C9A96E]">
+              {googleReviews[currentIndex].name}
+            </p>
+          </motion.div>
+        </AnimatePresence>
+        <div className="flex justify-center items-center gap-4 mt-6">
+          <button
+            onClick={prev}
+            className="w-10 h-10 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
+            aria-label="Previous review"
+            data-testid="button-review-prev-mobile"
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <div className="flex gap-2">
+            {googleReviews.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => goTo(i)}
+                className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                  i === currentIndex ? "bg-[#C9A96E] w-6" : "bg-[#F9F8F6]/30"
+                }`}
+                aria-label={`Go to review ${i + 1}`}
+                data-testid={`button-review-dot-mobile-${i}`}
+              />
+            ))}
+          </div>
+          <button
+            onClick={next}
+            className="w-10 h-10 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
+            aria-label="Next review"
+            data-testid="button-review-next-mobile"
+          >
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -253,7 +456,7 @@ export default function Home() {
               <motion.div variants={fadeIn} className="flex items-center gap-4 mb-10">
                 <div className="w-12 h-[1px] bg-[#C9A96E]"></div>
                 <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#1D5536]">
-                  Harley Street, London
+                  UK-trained doctors based in London
                 </span>
               </motion.div>
 
@@ -267,28 +470,29 @@ export default function Home() {
               </motion.h1>
 
               <motion.div variants={fadeIn} className="ml-12 md:ml-24 max-w-lg">
-                <p className="text-lg text-gray-600 font-light leading-relaxed mb-12" data-testid="text-hero-subtitle">
-                  Doctor-led clinical protocols designed to master your energy, elevate performance, and secure long-term health.
+                <p className="text-lg text-gray-600 font-light leading-relaxed mb-8" data-testid="text-hero-subtitle">
+                  A personalised, doctor-led plan for your health and performance.
                 </p>
 
-                <div className="flex flex-col sm:flex-row gap-8 items-center sm:items-start">
-                  <Link
-                    href="/assessment"
-                    className="group w-full sm:w-auto relative px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] overflow-hidden inline-flex items-center justify-center gap-3 focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
-                    data-testid="button-hero-assessment"
-                  >
-                    <span className="relative z-10 flex items-center justify-center gap-3">
-                      Start Assessment <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                    </span>
-                    <div className="absolute inset-0 bg-[#163f28] transform scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-out"></div>
-                  </Link>
+                <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start mb-8">
                   <CalendlyButton
-                    className="px-8 py-4 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] border border-[#1D5536] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] inline-flex items-center justify-center gap-3"
+                    className="group w-full sm:w-auto relative px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] overflow-hidden inline-flex items-center justify-center gap-3 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] hover:bg-[#163f28] transition-colors duration-300"
                     data-testid="button-hero-consultation"
                   >
-                    Consultation — £50
+                    Initial Consultation <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                   </CalendlyButton>
+                  <Link
+                    href="/assessment"
+                    className="px-8 py-4 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] border border-[#1D5536] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] inline-flex items-center justify-center gap-3"
+                    data-testid="button-hero-assessment"
+                  >
+                    Begin Assessment
+                  </Link>
                 </div>
+
+                <p className="font-serif text-lg italic text-[#1D5536]/80" data-testid="text-hero-tagline">
+                  One dedicated doctor. Total clarity.
+                </p>
               </motion.div>
             </motion.div>
 
@@ -342,132 +546,79 @@ export default function Home() {
             </p>
             <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
               {["Goldman Sachs", "McKinsey & Co", "Google", "NHS", "BBC"].map((company, i) => (
-                <span key={i} className="font-serif text-xl md:text-2xl tracking-wide text-gray-500 hover:text-[#1D5536] transition-colors cursor-default" data-testid={`text-trusted-company-${i}`}>
-                  {company}
-                </span>
+                <div
+                  key={i}
+                  className="h-8 md:h-10 px-4 flex items-center justify-center grayscale opacity-40 hover:opacity-70 transition-all cursor-default"
+                  data-testid={`text-trusted-company-${i}`}
+                >
+                  <img
+                    src={`https://placehold.co/120x40/F9F8F6/999999?text=${encodeURIComponent(company)}`}
+                    alt={company}
+                    className="h-full w-auto object-contain"
+                    loading="lazy"
+                  />
+                </div>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* LONGEVITY MEDICINE, DONE PROPERLY + £50 PRICING */}
-      <section id="about" className="py-24 md:py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="About our approach" data-testid="section-about">
-        <div className="container mx-auto max-w-4xl text-center">
+      {/* WHO WE WORK BEST WITH */}
+      <section className="py-24 md:py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="Who we work best with" data-testid="section-who-we-work-with">
+        <div className="container mx-auto max-w-5xl">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={stagger}
+            className="text-center mb-16"
           >
-            <motion.h2 variants={fadeIn} className="font-serif text-4xl md:text-5xl text-[#1D5536] mb-8 leading-tight">
-              Longevity Medicine, <span className="italic text-[#C9A96E]">done properly.</span>
+            <motion.span variants={fadeIn} className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">
+              Our Patients
+            </motion.span>
+            <motion.h2 variants={fadeIn} className="font-serif text-4xl md:text-5xl text-[#1D5536] mb-4">
+              Who We Work Best With
             </motion.h2>
-            <motion.p variants={fadeIn} className="text-lg text-gray-600 font-light leading-relaxed mb-6 max-w-2xl mx-auto">
-              Most people know they should be healthier — but don't know where to start. We provide clear, doctor-led guidance to help you take control of your energy, performance, and long-term health.
+            <motion.p variants={fadeIn} className="text-gray-500 font-light max-w-lg mx-auto">
+              We're not for everyone — and that's by design. Our programmes are built for people who are serious about their health.
             </motion.p>
-            <motion.p variants={fadeIn} className="text-lg text-gray-600 font-light leading-relaxed mb-12 max-w-2xl mx-auto">
-              Every plan is built around your unique biology, lifestyle and goals. No guesswork, no generic advice — just a clear path forward backed by evidence.
-            </motion.p>
-
-            <motion.div variants={fadeIn} className="bg-white p-8 md:p-12 max-w-xl mx-auto shadow-[0_20px_40px_rgba(0,0,0,0.06)] border border-gray-100">
-              <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-gray-500 mb-3">Initial Consultation</p>
-              <p className="font-serif text-5xl text-[#1D5536] mb-2" data-testid="text-price">£50</p>
-              <p className="text-gray-500 text-sm font-light mb-8">30-minute video consultation with a longevity doctor</p>
-              <CalendlyButton
-                className="inline-flex items-center gap-3 px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#163f28] focus:outline-none focus:ring-2 focus:ring-[#C9A96E] transition-all duration-300"
-                data-testid="button-consultation-cta"
-              >
-                Book a Consultation <ArrowRight size={14} aria-hidden="true" />
-              </CalendlyButton>
-            </motion.div>
           </motion.div>
-        </div>
-      </section>
 
-      {/* AS FEATURED IN */}
-      <section className="py-10 bg-white" aria-label="Press mentions" data-testid="section-featured-in">
-        <div className="container mx-auto px-6 md:px-12">
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
-            <p className="font-heading text-[9px] uppercase tracking-[0.3em] text-gray-500 whitespace-nowrap">
-              As Featured In
-            </p>
-            <div className="flex flex-wrap justify-center items-center gap-8 md:gap-14">
-              {["The Lancet", "Tatler", "Evening Standard", "City A.M.", "Health & Fitness"].map((pub, i) => (
-                <span
-                  key={i}
-                  className="font-serif text-lg md:text-xl tracking-wide text-gray-500 hover:text-[#1D5536] transition-colors cursor-default"
-                  data-testid={`text-press-${pub.toLowerCase().replace(/\s+/g, '-')}`}
-                >
-                  {pub}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* APPROACH */}
-      <section id="approach" className="py-32 md:py-40 px-6 md:px-12 bg-[#1D5536] text-[#F9F8F6]" aria-label="Our medical approach" data-testid="section-approach">
-        <div className="container mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={stagger}
-            >
-              <motion.h2 variants={fadeIn} className="font-serif text-5xl md:text-7xl mb-12 leading-[1.05]">
-                Medicine, <br />
-                <span className="italic text-[#C9A96E] font-light">elevated.</span>
-              </motion.h2>
-
-              <div className="space-y-8 text-lg font-light text-[#F9F8F6]/85 max-w-lg">
-                <motion.p variants={fadeIn}>
-                  Success has a biological cost. The habits that drive high performance often accelerate ageing by undermining metabolic health and cardiovascular resilience.
-                </motion.p>
-                <motion.p variants={fadeIn}>
-                  We do not guess. We measure, analyze, and optimize. Your plan runs quietly in the background, enhancing your life without adding friction.
-                </motion.p>
-              </div>
-
-              <motion.div variants={fadeIn} className="mt-16 pt-16 border-t border-[#F9F8F6]/20 flex gap-16">
-                <div>
-                  <div className="font-serif text-4xl mb-2 text-[#F9F8F6]">15<span className="text-[#C9A96E]">+</span></div>
-                  <div className="font-heading text-[9px] uppercase tracking-[0.2em] text-[#F9F8F6]/70">Years Experience</div>
-                </div>
-                <div>
-                  <div className="font-serif text-4xl mb-2 text-[#F9F8F6]">1:1</div>
-                  <div className="font-heading text-[9px] uppercase tracking-[0.2em] text-[#F9F8F6]/70">Personal Care</div>
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 md:gap-8 max-w-4xl mx-auto">
+            {whoWeWorkWith.map((card, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.7 }}
+                className="bg-white border border-gray-100 rounded-sm p-8 md:p-10 shadow-sm hover:shadow-md transition-shadow duration-300"
+                data-testid={`card-who-${i}`}
+              >
+                <span className="text-[#C9A96E] text-xl mb-6 block" aria-hidden="true">&#10022;</span>
+                <h3 className="font-serif text-xl text-[#1A1A1A] mb-3">{card.title}</h3>
+                <p className="font-light text-gray-600 leading-relaxed text-sm">{card.description}</p>
               </motion.div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1 }}
-              className="relative"
-            >
-              <div className="aspect-[3/4] max-w-md mx-auto relative overflow-hidden">
-                <img
-                  src={abstractImg}
-                  alt="Abstract Longevity Concept"
-                  className="w-full h-full object-cover grayscale opacity-90 mix-blend-luminosity hover:grayscale-0 hover:opacity-100 transition-all duration-1000"
-                  width={1280}
-                  height={896}
-                  loading="lazy"
-                  data-testid="img-approach"
-                />
-                <div className="absolute inset-0 border border-[#F9F8F6]/10 m-6"></div>
-              </div>
-            </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* FIVE PILLARS */}
+      {/* VIDEO TESTIMONIALS + GOOGLE REVIEWS (One Proof Block) */}
+      <section
+        id="testimonials"
+        className="py-32 bg-[#0F2E1E] px-6 md:px-12"
+        aria-label="Patient stories and reviews"
+        data-testid="section-video-testimonials"
+      >
+        <div className="container mx-auto max-w-5xl">
+          <VideoTestimonialsSection />
+          <GoogleReviewsCarousel />
+        </div>
+      </section>
+
+      {/* FIVE PILLARS (Longevity Framework) */}
       <section id="pillars" className="py-24 md:py-32 px-6 md:px-12 bg-white overflow-hidden" aria-label="Our approach — Five Pillars of Longevity" data-testid="section-pillars">
         <div className="container mx-auto">
           <div className="text-center mb-20">
@@ -514,33 +665,36 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
-
-          <div className="mt-16 text-center">
-            <CalendlyButton
-              className="inline-flex items-center gap-3 px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#163f28] focus:outline-none focus:ring-2 focus:ring-[#C9A96E] transition-all duration-300"
-              data-testid="button-pillars-book"
-            >
-              Book a Consultation <ArrowRight size={14} aria-hidden="true" />
-            </CalendlyButton>
-          </div>
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
-      <section className="py-24 bg-[#F9F8F6] px-6 md:px-12" aria-label="How it works" data-testid="section-how-it-works">
+      {/* WHAT WORKING TOGETHER LOOKS LIKE */}
+      <section className="py-24 bg-[#F9F8F6] px-6 md:px-12" aria-label="What working together looks like" data-testid="section-how-it-works">
         <div className="container mx-auto">
           <div className="text-center mb-20">
             <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">The Process</span>
-            <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536]">How It Works</h2>
+            <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536]">What Working Together Looks Like</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto relative">
             <div className="hidden md:block absolute top-8 left-[15%] right-[15%] h-[1px] bg-[#1D5536]/20"></div>
 
             {[
-              { num: "01", title: "Book & Assess", desc: "Initial consultation and comprehensive diagnostic assessment including continuous glucose monitoring and blood panels." },
-              { num: "02", title: "Get Your Plan", desc: "A highly personalised Five Pillars longevity protocol tailored to your unique biochemistry and lifestyle." },
-              { num: "03", title: "See Results", desc: "Ongoing doctor-led support, regular biomarker tracking, and protocol adjustments to ensure continuous optimisation." },
+              {
+                num: "01",
+                title: "Initial Consultation",
+                desc: "A 30-minute video call with your dedicated doctor. We'll review your health history, discuss your goals, and determine whether the programme is the right fit.",
+              },
+              {
+                num: "02",
+                title: "2-Week Metabolic Assessment",
+                desc: "You'll receive a diagnostic kit including a continuous glucose monitor and blood panel. Over two weeks, we gather a detailed picture of your metabolic health, sleep, and cardiovascular fitness.",
+              },
+              {
+                num: "03",
+                title: "Doctor-Led Programme",
+                desc: "Based on your results, we build a personalised protocol across the Five Pillars. You'll have regular consultations, direct doctor access, and ongoing adjustments as your health improves.",
+              },
             ].map((step, i) => (
               <div key={i} className="relative text-center group" data-testid={`card-step-${i + 1}`}>
                 <div className="w-16 h-16 bg-[#F9F8F6] border border-[#1D5536] text-[#1D5536] rounded-full flex items-center justify-center mx-auto mb-8 font-serif text-2xl relative z-10 group-hover:bg-[#1D5536] group-hover:text-[#F9F8F6] transition-colors duration-500">
@@ -554,40 +708,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHAT'S INCLUDED */}
-      <section id="programme" className="py-24 md:py-32 bg-white px-6 md:px-12" aria-label="What is included in the programme" data-testid="section-programme">
-        <div className="container mx-auto max-w-5xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-            <div className="lg:col-span-4">
-              <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">Programme Details</span>
-              <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536] mb-8">What's Included</h2>
-              <p className="font-light text-gray-600 leading-relaxed mb-8">
-                A highly structured 3-month medical protocol designed to overhaul your health trajectory.
-              </p>
-              <CalendlyButton
-                className="inline-flex items-center gap-3 px-6 py-3 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] border border-[#1D5536] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
-                data-testid="button-view-pricing"
-              >
-                View Pricing <ArrowRight size={14} aria-hidden="true" />
-              </CalendlyButton>
-            </div>
-
-            <div className="lg:col-span-8">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-6">
-                {includedItems.map((item, i) => (
-                  <div key={i} className="flex items-start gap-4 p-4 bg-[#F9F8F6] border border-gray-100" data-testid={`card-included-${i}`}>
-                    <Check className="text-[#C9A96E] w-5 h-5 shrink-0 mt-0.5" strokeWidth={2} aria-hidden="true" />
-                    <span className="font-light text-gray-700">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* DOCTOR PROFILE */}
-      <section id="doctor" className="py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="About the doctor" data-testid="section-doctor">
+      {/* THE MEDICAL DIRECTOR */}
+      <section id="doctor" className="py-32 bg-white px-6 md:px-12" aria-label="About the Medical Director" data-testid="section-doctor">
         <div className="container mx-auto max-w-6xl">
           <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
             <motion.div
@@ -614,7 +736,7 @@ export default function Home() {
               <div className="flex items-center gap-4 mb-8">
                 <div className="w-8 h-[1px] bg-[#C9A96E]"></div>
                 <span className="font-heading text-[10px] uppercase tracking-[0.2em] text-[#1D5536]">
-                  The Practitioner
+                  The Medical Director
                 </span>
               </div>
 
@@ -624,14 +746,14 @@ export default function Home() {
 
               <div className="text-lg font-light text-gray-600 space-y-6 max-w-xl">
                 <p>
-                  With over 15 years of clinical experience spanning A&E, intensive care, and corporate medicine, Dr. Gupta identified a critical flaw in traditional healthcare: it waits for illness to strike.
+                  Dr. Gupta studied medicine at the University of Nottingham and has spent over 15 years working across A&E, intensive care, general practice, and private medicine. He saw the same pattern everywhere: high-performing people burning out, developing preventable conditions, and getting no real guidance until something went wrong.
                 </p>
                 <p>
-                  Thrive Doctor was established as an antidote to reactionary medicine. We provide high-net-worth individuals with the strategic medical oversight required to extend their healthspan alongside their lifespan.
+                  He created Thrive Doctor to address what he calls The High Achiever's Trap — the idea that the habits driving your success are quietly undermining your health. Thrive Doctor provides the structured, doctor-led oversight needed to reverse that trajectory.
                 </p>
                 <div className="pt-10 border-t border-gray-200 mt-10">
                   <p className="font-serif italic text-2xl text-[#1D5536] mb-4">
-                    "Health is not merely the absence of disease — it is the presence of vitality."
+                    "Your body keeps a tab — even when you feel fine. We help you read the bill before it comes due."
                   </p>
                   <p className="text-[10px] text-gray-500 uppercase tracking-widest font-heading">
                     MBBS, BMedSci Hons, MRCGP
@@ -643,129 +765,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* VIDEO TESTIMONIALS */}
-      <VideoTestimonials />
-
-      {/* CORPORATE WELLNESS */}
-      <section id="corporate" className="py-24 bg-[#1D5536] px-6 md:px-12 text-[#F9F8F6]" aria-label="Corporate wellness programme" data-testid="section-corporate">
-        <div className="container mx-auto max-w-5xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-            <div>
-              <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-4">Enterprise</span>
-              <h2 className="font-serif text-4xl md:text-5xl mb-6">Corporate Wellness</h2>
-              <p className="font-light text-[#F9F8F6]/85 mb-8 leading-relaxed">
-                Elevate your executive team's performance with our bespoke corporate health strategies. We design programmes that reduce burnout and optimise cognitive function at the highest levels of leadership.
-              </p>
-              <Link
-                href="/assessment"
-                className="px-8 py-4 bg-transparent border border-[#F9F8F6] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#F9F8F6] hover:text-[#1D5536] transition-colors duration-500 inline-block focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
-                data-testid="button-corporate-enquire"
-              >
-                Enquire Now
-              </Link>
-            </div>
-
-            <div className="bg-[#163f28] p-10 md:p-14 relative">
-              <Quote className="absolute top-8 left-8 w-12 h-12 text-[#1D5536] opacity-50" aria-hidden="true" />
-              <div className="relative z-10">
-                <p className="font-serif text-2xl md:text-3xl italic leading-relaxed mb-8 text-[#F9F8F6]" data-testid="text-corporate-testimonial">
-                  "Dr. Gupta's approach transformed our leadership team's energy and resilience during a critical merger."
-                </p>
-                <div className="font-heading text-xs tracking-widest uppercase text-[#C9A96E]">
-                  Tom Forrest, CEO
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* TEXT TESTIMONIALS */}
-      <section className="py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="Patient testimonials" data-testid="section-testimonials">
-        <div className="container mx-auto">
-          <div className="text-center mb-20">
-            <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-4">Patient Outcomes</span>
-            <h2 className="font-serif text-4xl md:text-5xl text-[#1A1A1A]">What Our Patients Say</h2>
-            <p className="mt-4 text-gray-500 font-light max-w-xl mx-auto">Real stories from people who took control of their health.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {testimonials.map((t, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="bg-white p-8 border border-[#1D5536]/10 shadow-sm flex flex-col"
-                data-testid={`card-testimonial-${i}`}
-              >
-                <div className="flex text-[#C9A96E] mb-6 gap-1">
-                  {[...Array(5)].map((_, j) => <Star key={j} size={14} fill="currentColor" />)}
-                </div>
-                <p className="font-light text-gray-600 mb-8 flex-grow leading-relaxed">
-                  "{t.quote}"
-                </p>
-                <div className="pt-6 border-t border-gray-100">
-                  <div className="font-heading text-xs font-medium uppercase tracking-widest text-[#1A1A1A] mb-1">{t.name}</div>
-                  <div className="font-heading text-[10px] uppercase tracking-widest text-gray-500">{t.role}</div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="mt-16 flex justify-center items-center gap-4" data-testid="text-google-reviews">
-            <div className="flex text-[#C9A96E] gap-1">
-              {[...Array(5)].map((_, i) => <Star key={i} size={16} fill="currentColor" />)}
-            </div>
-            <span className="text-sm text-gray-500 font-light">
-              <strong className="text-[#1A1A1A]">5.0</strong> from 9 Google reviews
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* START YOUR LONGEVITY JOURNEY (Dual Path) */}
-      <section className="py-24 bg-white px-6 md:px-12" aria-label="Start your longevity journey" data-testid="section-dual-path">
-        <div className="container mx-auto max-w-4xl">
-          <div className="text-center mb-16">
-            <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">Get Started</span>
-            <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536]">Start Your Longevity Journey</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-[#F9F8F6] p-8 md:p-10 border border-gray-100 text-center flex flex-col">
-              <h3 className="font-serif text-2xl text-[#1A1A1A] mb-4">Free Assessment</h3>
-              <p className="font-light text-gray-600 mb-8 flex-grow">
-                Take our quick health questionnaire to understand where your health stands and what you could improve.
-              </p>
-              <Link
-                href="/assessment"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-[#1D5536] text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
-                data-testid="button-free-assessment"
-              >
-                Start Assessment <ArrowRight size={14} aria-hidden="true" />
-              </Link>
-            </div>
-
-            <div className="bg-[#1D5536] p-8 md:p-10 text-[#F9F8F6] text-center flex flex-col">
-              <h3 className="font-serif text-2xl mb-4">Book a Consultation</h3>
-              <p className="font-light text-[#F9F8F6]/80 mb-4 flex-grow">
-                30-minute video consultation with a longevity doctor. We'll discuss your goals and create a clear next step.
-              </p>
-              <p className="font-serif text-3xl text-[#C9A96E] mb-6">£50</p>
-              <CalendlyButton
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#C9A96E] text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#F9F8F6] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-white"
-                data-testid="button-dual-path-book"
-              >
-                Book Now <ArrowRight size={14} aria-hidden="true" />
-              </CalendlyButton>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
+      {/* FAQ (3-5 questions) */}
       <section className="py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="Frequently asked questions" data-testid="section-faq">
         <div className="container mx-auto max-w-3xl">
           <div className="mb-20 text-center">
@@ -774,7 +774,7 @@ export default function Home() {
           </div>
 
           <Accordion type="single" collapsible className="w-full">
-            {faqs.map((faq, i) => (
+            {homepageFaqs.map((faq, i) => (
               <AccordionItem key={i} value={`item-${i}`} className="border-b border-gray-200 py-2" data-testid={`faq-item-${i}`}>
                 <AccordionTrigger className="hover:no-underline font-serif text-xl md:text-2xl text-[#1A1A1A] text-left [&[data-state=open]]:text-[#1D5536]">
                   {faq.q}
@@ -785,72 +785,76 @@ export default function Home() {
               </AccordionItem>
             ))}
           </Accordion>
-        </div>
-      </section>
 
-      {/* NEWSLETTER */}
-      <section className="py-20 bg-[#1D5536] px-6 md:px-12 text-[#F9F8F6]" aria-label="Newsletter signup" data-testid="section-newsletter">
-        <div className="container mx-auto max-w-xl text-center">
-          <Mail className="w-8 h-8 text-[#C9A96E] mx-auto mb-6" strokeWidth={1.5} aria-hidden="true" />
-          <h2 className="font-serif text-4xl mb-4">The Longevity Briefing</h2>
-          <p className="font-light text-[#F9F8F6]/80 mb-8">
-            Curated medical insights and performance strategies, delivered directly to your inbox.
-          </p>
-          <NewsletterForm />
-        </div>
-      </section>
-
-      {/* BOOKING / CALENDLY + FORM */}
-      <section id="booking" className="py-24 bg-[#F9F8F6] px-6 md:px-12" aria-label="Book a consultation" data-testid="section-booking">
-        <div className="container mx-auto">
-          <div className="max-w-5xl mx-auto bg-white shadow-[0_20px_60px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col md:flex-row border border-gray-100">
-            <div className="md:w-5/12 bg-[#1D5536] text-[#F9F8F6] p-10 md:p-12 flex flex-col justify-between">
-              <div>
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 text-sm text-[#F9F8F6]/90 mb-6 font-heading text-[10px] uppercase tracking-[0.2em]">
-                  <span className="w-2 h-2 rounded-full bg-[#C9A96E] animate-pulse" aria-hidden="true" />
-                  Now Booking
-                </span>
-
-                <h3 className="font-serif text-3xl md:text-4xl mb-6 leading-tight">Book Your Consultation</h3>
-                <p className="text-[#F9F8F6]/80 mb-8 text-sm font-light leading-relaxed">
-                  30-minute video consultation with a longevity doctor. We'll discuss your goals, assess key risks, and create a clear next step.
-                </p>
-
-                <div className="space-y-6">
-                  <div>
-                    <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-2">Format</h4>
-                    <p className="text-[#F9F8F6]/85 text-sm font-light">Video Consultation<br />London-Based Doctors</p>
-                  </div>
-                  <div>
-                    <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-2">Price</h4>
-                    <p className="text-[#F9F8F6]/85 text-sm font-light">From £50</p>
-                  </div>
-                  <div>
-                    <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-2">Response Time</h4>
-                    <p className="text-[#F9F8F6]/85 text-sm font-light">Within 24 Hours</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="md:w-7/12 bg-white">
-              <div className="px-2 pt-4 pb-0 md:px-4 md:pt-6">
-                <CalendlyEmbed />
-              </div>
-              <div className="relative px-6 md:px-8 py-3">
-                <div className="absolute inset-x-6 md:inset-x-8 top-1/2 h-[1px] bg-gray-200/80"></div>
-                <div className="relative flex justify-center">
-                  <span className="bg-white px-4 font-heading text-[10px] uppercase tracking-[0.3em] text-gray-400">Or</span>
-                </div>
-              </div>
-              <div className="p-6 md:p-8 bg-[#163f28]">
-                <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#F9F8F6]/70 mb-6 text-center">Send us a message</p>
-                <ConsultationForm />
-              </div>
-            </div>
+          <div className="mt-12 text-center">
+            <Link
+              href="/faq"
+              className="inline-flex items-center gap-2 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] hover:text-[#C9A96E] transition-colors border-b border-[#1D5536] hover:border-[#C9A96E] pb-1"
+              data-testid="link-full-faq"
+            >
+              For further questions, explore the full FAQ <ArrowRight size={14} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
+
+      {/* FINAL CTA - Vertically Stacked */}
+      <section id="contact" className="py-24 bg-white px-6 md:px-12" aria-label="Start your longevity journey" data-testid="section-final-cta">
+        <div className="container mx-auto max-w-2xl">
+          <div className="text-center mb-16">
+            <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">Get Started</span>
+            <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536]">Start Your Longevity Journey</h2>
+          </div>
+
+          <div className="flex flex-col gap-6">
+            <div className="bg-[#1D5536] p-10 md:p-14 text-[#F9F8F6] text-center flex flex-col" data-testid="card-cta-consultation">
+              <h3 className="font-serif text-3xl md:text-4xl mb-4">Initial Consultation</h3>
+              <p className="font-light text-[#F9F8F6]/80 mb-8 max-w-md mx-auto">
+                A 30-minute video consultation with your dedicated longevity doctor. We'll discuss your goals, review your health history, and create a clear next step.
+              </p>
+              <CalendlyButton
+                className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-[#C9A96E] text-[#1D5536] font-heading text-[12px] uppercase tracking-[0.2em] hover:bg-[#F9F8F6] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-white"
+                data-testid="button-cta-book-consultation"
+              >
+                Book Initial Consultation <ArrowRight size={14} aria-hidden="true" />
+              </CalendlyButton>
+            </div>
+
+            <div className="bg-gray-100 p-8 md:p-10 text-center flex flex-col border border-gray-200" data-testid="card-cta-assessment">
+              <h3 className="font-serif text-2xl text-[#1A1A1A] mb-3">Longevity Assessment</h3>
+              <p className="font-light text-gray-600 mb-6 max-w-md mx-auto text-sm">
+                Take our quick health questionnaire to understand where your health stands and what you could improve.
+              </p>
+              <Link
+                href="/assessment"
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-[#1D5536] text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] mx-auto"
+                data-testid="button-cta-assessment"
+              >
+                Begin Assessment <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          <div id="message-form" className="mt-16 max-w-xl mx-auto bg-[#163f28] p-8 md:p-10 rounded-sm">
+            <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#F9F8F6]/70 mb-6 text-center">Or send us a message</p>
+            <ConsultationForm />
+          </div>
+        </div>
+      </section>
+
+      {/* WhatsApp Floating Button */}
+      <a
+        href="https://wa.me/447000000000"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2"
+        aria-label="Chat on WhatsApp"
+        data-testid="button-whatsapp"
+      >
+        <svg viewBox="0 0 24 24" fill="white" className="w-7 h-7" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </a>
     </Layout>
   );
 }

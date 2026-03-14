@@ -35,8 +35,8 @@ The frontend follows a component-based architecture with pages in `client/src/pa
 - **Visual hierarchy**: Sections alternate between cream (#F9F8F6), white, and dark green (#1D5536) backgrounds for editorial contrast
 - **Accessibility**: WCAG 4.5:1 contrast ratios, keyboard navigable, aria labels, focus indicators (gold ring), POUR compliance
 - **Calendly URL**: `calendly.com/thrivedoctor/longevitymasterplan` (matching live site)
-- **Pricing**: £50 initial consultation clearly displayed in pricing card and dual-path section
-- **Two conversion paths**: Free assessment and paid consultation (Calendly popup + inline widget)
+- **Two conversion paths**: Free assessment and Initial Consultation (Calendly popup + inline widget)
+- **Final CTA**: Vertically stacked — Initial Consultation (dominant, green) above Longevity Assessment (grey)
 - **All interactive elements have `data-testid` attributes** for testing
 - **CalendlyButton** composes onClick handlers so additional callbacks (e.g. close mobile menu) work alongside the Calendly popup
 - **Smooth scroll**: `scroll-behavior: smooth` on html element for nav anchor links
@@ -55,22 +55,25 @@ The frontend follows a component-based architecture with pages in `client/src/pa
 - **All "Start Assessment" buttons** on home page link to `/assessment` via wouter `<Link>`
 
 ### Page Sections (home.tsx)
-1. Hero with oversized serif typography + two CTAs (Assessment + Book Consultation) + floating testimonial card
-2. Trusted By social proof (Goldman Sachs, McKinsey, Google, NHS, BBC)
-3. "Longevity Medicine, done properly" with £50 pricing card
-4. As Featured In press mentions (The Lancet, Tatler, Evening Standard, City A.M., Health & Fitness)
-5. "Medicine, elevated" approach section (dark green bg) with stats
-6. Five Pillars of Longevity (card grid: Metabolic, Heart, Brain, Sleep, Strength)
-7. How It Works (3-step numbered process)
-8. What's Included (8 programme items in 2-column grid)
-9. Doctor Profile (Dr. Gaurav Gupta with photo + bio)
-10. Video Testimonials (3 real YouTube embeds: "Tremendous Progress in 30 Days", "London 2012 Olympian", "A Patient's Longevity Journey")
-11. Corporate Wellness (dark green section with Tom Forrest quote)
-12. Text Testimonials (6 patient stories with Google reviews badge)
-13. Start Your Longevity Journey (dual path: free assessment + paid consultation)
-14. FAQ (10 questions, accordion)
-15. Newsletter signup (dark green "The Longevity Briefing" section)
-16. Booking section (side-by-side: info panel + Calendly inline widget + "OR" separator + consultation form)
+1. Hero with oversized serif typography + two CTAs (Initial Consultation primary + Begin Assessment secondary) + floating testimonial card + "One dedicated doctor. Total clarity." tagline
+2. Trusted By social proof (Goldman Sachs, McKinsey, Google, NHS, BBC) — greyscale/desaturated style
+3. "Who We Work Best With" — 4 cards (2×2 desktop, stacked mobile) with icons describing ideal patient profiles
+4. Video Testimonials + Google Reviews (one proof block, dark green bg) — portrait video placeholders with mobile peek carousel + 5-review Google reviews carousel (gold stars #C8A96A, 3 visible desktop, 1 visible mobile)
+5. Five Pillars of Longevity (reordered: Metabolic Health, Heart Health, Strength & Muscle, Sleep & Recovery, Brain & Mood)
+6. "What Working Together Looks Like" — 3 steps: Initial Consultation, 2-Week Metabolic Assessment, Doctor-Led Programme
+7. The Medical Director (Dr. Gaurav Gupta with updated bio about University of Nottingham, The High Achiever's Trap)
+8. FAQ (trimmed to 4 questions including "Do I need to live in London?") + link to full /faq page
+9. Final CTA — vertically stacked: Initial Consultation (green, dominant) on top, Longevity Assessment (grey) below. No £50
+10. WhatsApp floating button (bottom-right, green, placeholder URL)
+11. Sticky "Initial Consultation" button appears in navbar when scrolled past hero
+
+### FAQ Page (/faq)
+- Dedicated page with all 11 FAQ questions (including homepage ones)
+- Registered in router at `/faq`
+- Back to Home link, consultation CTA at bottom
+
+### Removed Sections (kept as unused code for potential future use)
+- Corporate Wellness, "As Featured In", Newsletter, "What's Included", About/Pricing block, Approach section, Booking/Calendly+Form section (consultation triggers via Calendly popup buttons instead)
 
 ### Backend Architecture
 - **Runtime**: Node.js with Express 5
