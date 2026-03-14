@@ -59,16 +59,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
         role="navigation"
         aria-label="Main navigation"
       >
-        <div className="container mx-auto px-4 sm:px-6 md:px-12 flex justify-between items-center">
+        <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
           <Link
             href="/"
-            className="flex items-center gap-1.5 sm:gap-2 cursor-pointer min-w-0"
+            className="flex items-center gap-2 cursor-pointer"
             aria-label="Thrive Doctor - Home"
             data-testid="link-nav-home"
           >
-            <img src={logoImg} alt="" className="h-9 sm:h-11 w-9 sm:w-11 object-contain mix-blend-multiply flex-shrink-0" aria-hidden="true" />
+            <img src={logoImg} alt="" className="h-11 w-11 object-contain mix-blend-multiply" aria-hidden="true" />
             <span className={cn(
-              "font-serif text-xl sm:text-2xl tracking-wider sm:tracking-widest uppercase transition-colors duration-700 truncate",
+              "font-serif text-2xl tracking-widest uppercase transition-colors duration-700 hidden sm:inline",
               scrolled ? "text-[#1D5536]" : "text-[#1A1A1A]"
             )}>
               Thrive Doctor
@@ -118,7 +118,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </AnimatePresence>
           </div>
 
-          <div className="md:hidden flex items-center gap-2 flex-shrink-0">
+          <div className="md:hidden flex items-center gap-3">
             <AnimatePresence>
               {pastHero && !mobileMenuOpen && (
                 <motion.div
@@ -128,7 +128,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   transition={{ duration: 0.3, ease: "easeOut" }}
                 >
                   <CalendlyButton
-                    className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#1D5536] text-[#F9F8F6] font-heading text-[8px] sm:text-[9px] uppercase tracking-[0.12em] sm:tracking-[0.15em] hover:bg-[#C9A96E] hover:text-[#1D5536] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] whitespace-nowrap"
+                    className="px-4 py-2.5 bg-[#1D5536] text-[#F9F8F6] font-heading text-[9px] uppercase tracking-[0.15em] hover:bg-[#C9A96E] hover:text-[#1D5536] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] whitespace-nowrap"
                     data-testid="link-nav-consultation-sticky-mobile"
                   >
                     Consultation
@@ -138,12 +138,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </AnimatePresence>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="text-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#C9A96E] rounded p-1.5 sm:p-2 min-w-[40px] sm:min-w-[44px] min-h-[40px] sm:min-h-[44px] flex items-center justify-center"
+              className="text-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#C9A96E] rounded p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
               data-testid="button-mobile-menu"
             >
-              {mobileMenuOpen ? <X size={22} strokeWidth={1} /> : <Menu size={22} strokeWidth={1} />}
+              {mobileMenuOpen ? <X size={24} strokeWidth={1} /> : <Menu size={24} strokeWidth={1} />}
             </button>
           </div>
         </div>
