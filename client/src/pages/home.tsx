@@ -22,7 +22,18 @@ import {
 } from "@/components/ui/accordion";
 import { useState, useRef, useEffect } from "react";
 import heroImg from "@assets/editorial-hero.webp";
-import doctorImg from "@assets/editorial-doctor.webp";
+import doctorImg from "@assets/Medical_Director_Picture_1773496064943.png";
+import russellVideo from "@assets/RUSSELL_TETSIMONIAL_1773496064933.mp4";
+import jackieVideo from "@assets/JACKIE_TESTIMONIAL_1773496064939.mp4";
+import olympianVideo from "@assets/OLYMPIAN_TESTIMONIAL__1773496064940.mp4";
+import russellThumb from "@assets/Russell_thumbnail_1773496064940.jpg";
+import jackieThumb from "@assets/JACKIE_THUMBNAIL_1773496064943.jpg";
+import olympianThumb from "@assets/OLYMPIAN_THUMBNAIL_1773496064943.jpg";
+import vivoLogo from "@assets/vivobarefoot_logo_1773496064944.png";
+import sunlightenLogo from "@assets/Sunlighten_1773496064944.png";
+import eleyLogo from "@assets/Eley_Fitness_1773496064944.png";
+import exclusiveLogo from "@assets/exclusive_fitness_1773496064944.png";
+import clubKingswoodLogo from "@assets/club_kingswood_logo_1773496064944.png";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 40 },
@@ -55,17 +66,31 @@ const whoWeWorkWith = [
 
 const videoTestimonials = [
   {
-    title: "A Patient's Longevity Journey",
+    title: "Russell's Longevity Journey",
     description: "A personal story of transformation through doctor-led longevity medicine.",
+    video: russellVideo,
+    poster: russellThumb,
   },
   {
-    title: "Tremendous Progress in 30 Days",
+    title: "Jackie's Tremendous Progress",
     description: "Real results from a patient's first month on the programme.",
+    video: jackieVideo,
+    poster: jackieThumb,
   },
   {
     title: "London 2012 Olympian",
     description: "Elite performance meets longevity medicine — an Olympian's experience.",
+    video: olympianVideo,
+    poster: olympianThumb,
   },
+];
+
+const partnerLogos = [
+  { name: "Vivobarefoot", src: vivoLogo },
+  { name: "Sunlighten", src: sunlightenLogo },
+  { name: "Eley Fitness", src: eleyLogo },
+  { name: "Exclusive Fitness", src: exclusiveLogo },
+  { name: "Club Kingswood", src: clubKingswoodLogo },
 ];
 
 const googleReviews = [
@@ -120,11 +145,19 @@ const homepageFaqs = [
 
 function VideoTestimonialsSection() {
   const [featuredIndex, setFeaturedIndex] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const featured = videoTestimonials[featuredIndex];
   const thumbnails = videoTestimonials
     .map((v, i) => ({ ...v, originalIndex: i }))
     .filter((_, i) => i !== featuredIndex);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.load();
+      videoRef.current.play().catch(() => {});
+    }
+  }, [featuredIndex]);
 
   return (
     <>
@@ -163,15 +196,19 @@ function VideoTestimonialsSection() {
               className="bg-black/30 p-3 md:p-5 rounded-sm shadow-2xl ring-1 ring-[#C9A96E]/20"
               data-testid={`video-testimonial-${featuredIndex}`}
             >
-              <div className="aspect-[9/16] max-w-[300px] mx-auto overflow-hidden bg-black/50 rounded-sm flex items-center justify-center">
-                <div className="text-center p-8">
-                  <div className="w-20 h-20 rounded-full bg-[#C9A96E]/20 flex items-center justify-center mx-auto mb-4">
-                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8 text-[#C9A96E] ml-1" aria-hidden="true">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </div>
-                  <p className="text-[#F9F8F6]/50 text-sm font-light">Video coming soon</p>
-                </div>
+              <div className="aspect-[9/16] max-w-[300px] mx-auto overflow-hidden bg-black rounded-sm">
+                <video
+                  ref={videoRef}
+                  controls
+                  autoPlay
+                  muted
+                  playsInline
+                  poster={featured.poster}
+                  className="w-full h-full object-cover"
+                  data-testid={`video-player-${featuredIndex}`}
+                >
+                  <source src={featured.video} type="video/mp4" />
+                </video>
               </div>
               <div className="pt-5 pb-2 px-1 text-center">
                 <p className="font-serif text-2xl md:text-3xl text-[#F9F8F6]">
@@ -193,11 +230,19 @@ function VideoTestimonialsSection() {
                 data-testid={`video-testimonial-${video.originalIndex}`}
                 aria-label={`Watch: ${video.title}`}
               >
-                <div className="aspect-[9/16] max-w-[200px] mx-auto overflow-hidden bg-black/50 rounded-sm relative flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-full bg-[#C9A96E]/90 group-hover:bg-[#C9A96E] flex items-center justify-center transition-all duration-300 group-hover:scale-110">
-                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 text-[#0F2E1E] ml-0.5" aria-hidden="true">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
+                <div className="aspect-[9/16] max-w-[200px] mx-auto overflow-hidden bg-black rounded-sm relative">
+                  <img
+                    src={video.poster}
+                    alt={video.title}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/20 transition-colors duration-300">
+                    <div className="w-14 h-14 rounded-full bg-[#C9A96E]/90 group-hover:bg-[#C9A96E] flex items-center justify-center transition-all duration-300 group-hover:scale-110">
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 text-[#0F2E1E] ml-0.5" aria-hidden="true">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
                   </div>
                 </div>
                 <div className="pt-3 pb-1 px-1 text-center">
@@ -247,15 +292,16 @@ function MobileVideoCarousel() {
               }`}
             >
               <div className="bg-black/30 p-3 rounded-sm ring-1 ring-[#C9A96E]/20">
-                <div className="aspect-[9/16] overflow-hidden bg-black/50 rounded-sm flex items-center justify-center">
-                  <div className="text-center p-6">
-                    <div className="w-16 h-16 rounded-full bg-[#C9A96E]/20 flex items-center justify-center mx-auto mb-3">
-                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 text-[#C9A96E] ml-0.5" aria-hidden="true">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </div>
-                    <p className="text-[#F9F8F6]/50 text-xs font-light">Video coming soon</p>
-                  </div>
+                <div className="aspect-[9/16] overflow-hidden bg-black rounded-sm">
+                  <video
+                    controls
+                    playsInline
+                    poster={video.poster}
+                    className="w-full h-full object-cover"
+                    data-testid={`video-player-mobile-${i}`}
+                  >
+                    <source src={video.video} type="video/mp4" />
+                  </video>
                 </div>
                 <div className="pt-3 pb-1 text-center">
                   <p className="font-serif text-lg text-[#F9F8F6]">{video.title}</p>
@@ -267,17 +313,19 @@ function MobileVideoCarousel() {
         </div>
       </div>
 
-      <div className="flex justify-center gap-3 mt-6">
+      <div className="flex justify-center gap-1 mt-6">
         {videoTestimonials.map((_, i) => (
           <button
             key={i}
             onClick={() => goTo(i)}
-            className={`w-2 h-2 rounded-full transition-all duration-300 ${
-              i === currentIndex ? "bg-[#C9A96E] w-6" : "bg-[#F9F8F6]/30"
-            }`}
+            className="p-2 flex items-center justify-center"
             aria-label={`Go to video ${i + 1}`}
             data-testid={`button-video-dot-${i}`}
-          />
+          >
+            <span className={`block w-2 h-2 rounded-full transition-all duration-300 ${
+              i === currentIndex ? "bg-[#C9A96E] w-6" : "bg-[#F9F8F6]/30"
+            }`} />
+          </button>
         ))}
       </div>
     </div>
@@ -350,28 +398,30 @@ function GoogleReviewsCarousel() {
         <div className="flex justify-center items-center gap-4 mt-8">
           <button
             onClick={prev}
-            className="w-10 h-10 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
+            className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
             aria-label="Previous reviews"
             data-testid="button-review-prev"
           >
             <ChevronLeft size={18} />
           </button>
-          <div className="flex gap-2">
+          <div className="flex gap-1">
             {googleReviews.map((_, i) => (
               <button
                 key={i}
                 onClick={() => goTo(i)}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  i === currentIndex ? "bg-[#C9A96E] w-6" : "bg-[#F9F8F6]/30"
-                }`}
+                className="p-2 flex items-center justify-center"
                 aria-label={`Go to review set ${i + 1}`}
                 data-testid={`button-review-dot-${i}`}
-              />
+              >
+                <span className={`block w-2 h-2 rounded-full transition-all duration-300 ${
+                  i === currentIndex ? "bg-[#C9A96E] w-6" : "bg-[#F9F8F6]/30"
+                }`} />
+              </button>
             ))}
           </div>
           <button
             onClick={next}
-            className="w-10 h-10 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
+            className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
             aria-label="Next reviews"
             data-testid="button-review-next"
           >
@@ -407,28 +457,30 @@ function GoogleReviewsCarousel() {
         <div className="flex justify-center items-center gap-4 mt-6">
           <button
             onClick={prev}
-            className="w-10 h-10 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
+            className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
             aria-label="Previous review"
             data-testid="button-review-prev-mobile"
           >
             <ChevronLeft size={18} />
           </button>
-          <div className="flex gap-2">
+          <div className="flex gap-1">
             {googleReviews.map((_, i) => (
               <button
                 key={i}
                 onClick={() => goTo(i)}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  i === currentIndex ? "bg-[#C9A96E] w-6" : "bg-[#F9F8F6]/30"
-                }`}
+                className="p-2 flex items-center justify-center"
                 aria-label={`Go to review ${i + 1}`}
                 data-testid={`button-review-dot-mobile-${i}`}
-              />
+              >
+                <span className={`block w-2 h-2 rounded-full transition-all duration-300 ${
+                  i === currentIndex ? "bg-[#C9A96E] w-6" : "bg-[#F9F8F6]/30"
+                }`} />
+              </button>
             ))}
           </div>
           <button
             onClick={next}
-            className="w-10 h-10 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
+            className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
             aria-label="Next review"
             data-testid="button-review-next-mobile"
           >
@@ -455,7 +507,7 @@ export default function Home() {
             >
               <motion.div variants={fadeIn} className="flex items-center gap-4 mb-10">
                 <div className="w-12 h-[1px] bg-[#C9A96E]"></div>
-                <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#1D5536]">
+                <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#1D5536]/90">
                   UK-trained doctors based in London
                 </span>
               </motion.div>
@@ -538,23 +590,23 @@ export default function Home() {
       </section>
 
       {/* TRUSTED BY */}
-      <section className="py-10 bg-white" aria-label="Trusted by professionals from leading organisations" data-testid="section-trusted-by">
+      <section className="py-10 bg-white" aria-label="Trusted by leading fitness and wellness partners" data-testid="section-trusted-by">
         <div className="container mx-auto px-6 md:px-12">
           <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
             <p className="font-heading text-[9px] uppercase tracking-[0.3em] text-gray-500 whitespace-nowrap">
-              Trusted by professionals from
+              Trusted by leading fitness and wellness partners
             </p>
             <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
-              {["Goldman Sachs", "McKinsey & Co", "Google", "NHS", "BBC"].map((company, i) => (
+              {partnerLogos.map((partner, i) => (
                 <div
                   key={i}
                   className="h-8 md:h-10 px-4 flex items-center justify-center grayscale opacity-40 hover:opacity-70 transition-all cursor-default"
-                  data-testid={`text-trusted-company-${i}`}
+                  data-testid={`img-partner-logo-${i}`}
                 >
                   <img
-                    src={`https://placehold.co/120x40/F9F8F6/999999?text=${encodeURIComponent(company)}`}
-                    alt={company}
-                    className="h-full w-auto object-contain"
+                    src={partner.src}
+                    alt={partner.name}
+                    className="h-full w-auto object-contain max-w-[120px]"
                     loading="lazy"
                   />
                 </div>
@@ -723,9 +775,7 @@ export default function Home() {
                 <img
                   src={doctorImg}
                   alt="Dr. Gaurav Gupta"
-                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
-                  width={896}
-                  height={1280}
+                  className="w-full h-full object-cover object-top hover:scale-[1.02] transition-all duration-700"
                   loading="lazy"
                   data-testid="img-doctor"
                 />
@@ -835,9 +885,15 @@ export default function Home() {
             </div>
           </div>
 
-          <div id="message-form" className="mt-16 max-w-xl mx-auto bg-[#163f28] p-8 md:p-10 rounded-sm">
-            <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#F9F8F6]/70 mb-6 text-center">Or send us a message</p>
-            <ConsultationForm />
+          <div id="message-form" className="mt-16 max-w-xl mx-auto">
+            <div className="flex items-center gap-4 mb-8">
+              <div className="flex-1 h-[1px] bg-gray-300"></div>
+              <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-gray-500 whitespace-nowrap">Or send us a message</p>
+              <div className="flex-1 h-[1px] bg-gray-300"></div>
+            </div>
+            <div className="bg-[#163f28] p-8 md:p-10 rounded-sm">
+              <ConsultationForm />
+            </div>
           </div>
         </div>
       </section>

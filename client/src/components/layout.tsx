@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { CalendlyButton } from "@/components/calendly-embed";
+import logoImg from "@assets/Blank_Logo_1773496064945.png";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
@@ -32,9 +33,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
   ];
 
   const handleNavClick = (e: React.MouseEvent, href: string) => {
-    if (href.startsWith("#") && location !== "/") {
-      e.preventDefault();
-      window.location.href = "/" + href;
+    if (href.startsWith("#")) {
+      if (location !== "/") {
+        e.preventDefault();
+        window.location.href = "/" + href;
+      } else {
+        e.preventDefault();
+        const el = document.querySelector(href);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
     }
   };
 
@@ -57,7 +66,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             aria-label="Thrive Doctor - Home"
             data-testid="link-nav-home"
           >
-            <span className="text-[#C9A96E] text-xl">&#10022;</span>
+            <img src={logoImg} alt="" className="h-8 w-8 object-contain rounded-full" aria-hidden="true" />
             <span className={cn(
               "font-serif text-2xl tracking-widest uppercase transition-colors duration-700",
               scrolled ? "text-[#1D5536]" : "text-[#1A1A1A]"
@@ -115,7 +124,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#C9A96E] rounded p-1"
+            className="md:hidden text-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#C9A96E] rounded p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
             data-testid="button-mobile-menu"
@@ -179,7 +188,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2">
-                <span className="text-[#C9A96E]">&#10022;</span>
+                <img src={logoImg} alt="" className="h-8 w-8 object-contain rounded-full" aria-hidden="true" />
                 <span className="font-serif text-2xl uppercase tracking-widest text-[#F9F8F6]">
                   Thrive Doctor
                 </span>
@@ -200,6 +209,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                         if (location !== "/") {
                           e.preventDefault();
                           window.location.href = "/#message-form";
+                        } else {
+                          e.preventDefault();
+                          const el = document.querySelector("#message-form");
+                          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
                         }
                       }}
                       className="hover:text-[#C9A96E] transition-colors cursor-pointer"
