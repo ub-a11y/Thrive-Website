@@ -9,17 +9,17 @@ declare global {
   }
 }
 
-const CALENDLY_BASE_URL = "https://calendly.com/thrivedoctor/longevitymasterplan";
+const CALENDLY_BASE_URL = "https://calendly.com/thrivedoctor/initialconsultation";
 
 function buildCalendlyUrl(url: string) {
   try {
     const parsed = new URL(url);
     parsed.searchParams.set("hide_event_type_details", "1");
     parsed.searchParams.set("hide_gdpr_banner", "1");
-    parsed.searchParams.set("primary_color", "1D5536");
+    parsed.searchParams.set("primary_color", "2d5439");
     return parsed.toString();
   } catch {
-    return `${url}${url.includes("?") ? "&" : "?"}hide_event_type_details=1&hide_gdpr_banner=1&primary_color=1D5536`;
+    return `${url}${url.includes("?") ? "&" : "?"}hide_event_type_details=1&hide_gdpr_banner=1&primary_color=2d5439`;
   }
 }
 
@@ -45,7 +45,7 @@ export function CalendlyEmbed({ url = CALENDLY_BASE_URL }: CalendlyEmbedProps) {
     <div 
       className="calendly-inline-widget" 
       data-url={embedUrl}
-      style={{ minWidth: "320px", height: "580px", border: "none" }}
+      style={{ minWidth: "320px", height: "700px", border: "none" }}
       aria-label="Book a consultation calendar"
     />
   );

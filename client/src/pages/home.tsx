@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { Layout } from "@/components/layout";
 import { ConsultationForm } from "@/components/consultation-form";
-import { CalendlyButton } from "@/components/calendly-embed";
+import { CalendlyButton, CalendlyEmbed } from "@/components/calendly-embed";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -887,8 +887,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* INLINE BOOKING */}
+      <section id="book" className="py-24 bg-white px-6 md:px-12" aria-label="Book your consultation" data-testid="section-booking">
+        <div className="container mx-auto max-w-3xl">
+          <div className="text-center mb-12">
+            <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">Schedule</span>
+            <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536]">Book Your Consultation</h2>
+            <p className="mt-4 font-light text-gray-600 max-w-lg mx-auto">
+              Choose a time that works for you. Your 30-minute initial consultation is the first step toward a personalised longevity programme.
+            </p>
+          </div>
+          <CalendlyEmbed />
+        </div>
+      </section>
+
       {/* FINAL CTA - Vertically Stacked */}
-      <section id="contact" className="py-24 bg-white px-6 md:px-12" aria-label="Start your longevity journey" data-testid="section-final-cta">
+      <section id="contact" className="py-24 bg-[#F9F8F6] px-6 md:px-12" aria-label="Start your longevity journey" data-testid="section-final-cta">
         <div className="container mx-auto max-w-2xl">
           <div className="text-center mb-16">
             <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">Get Started</span>
