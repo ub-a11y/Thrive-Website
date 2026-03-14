@@ -126,20 +126,28 @@ const pillars = [
 
 const homepageFaqs = [
   {
-    q: "Do I need to live in London?",
-    a: "No. While our clinic is based in London, the majority of our programme is delivered via video consultations. We work with patients across the UK and internationally. Diagnostic kits are posted directly to you, and all consultations, reviews, and ongoing support happen remotely. If you're local, in-person sessions are available but not required.",
-  },
-  {
-    q: "Who is this programme designed for?",
-    a: "High-performing individuals, executives, and professionals who are proactive about their health span, want to reverse early signs of metabolic decline, or are looking to optimise their physical and cognitive performance.",
+    q: "What does a longevity doctor do?",
+    a: "We focus on preventative and highly-personalised medicine. Rather than just treating symptoms, we use advanced diagnostics to identify the root causes of ageing and disease, providing actionable protocols to optimise your baseline.",
   },
   {
     q: "What does a programme include?",
     a: "A typical three-month programme includes weekly or fortnightly video consultations, direct doctor support between sessions, a comprehensive longevity assessment, a personalised plan covering all Five Pillars, a diagnostic kit with live glucose monitors, VO₂ max assessments, sleep and recovery analysis, and optional biomarkers and genetic testing.",
   },
   {
+    q: "Is this safe if I have existing health conditions?",
+    a: "Yes. As a medically-led practice, all protocols are designed around your specific health history, current medications, and unique physiology. We ensure all interventions are medically sound.",
+  },
+  {
+    q: "Can you work with my GP or other doctors?",
+    a: "Absolutely. We view ourselves as a complementary layer to your existing healthcare team, and we can liaise directly with your GP or specialists when required.",
+  },
+  {
     q: "How is this different from wellness coaching?",
     a: "We are a clinical medical practice. Every recommendation is rooted in peer-reviewed science, driven by clinical diagnostics, and overseen by a registered medical doctor.",
+  },
+  {
+    q: "Do I have to live in London?",
+    a: "No. While our clinic is based in London, the majority of our programme is delivered via video consultations. We work with patients across the UK and internationally. Diagnostic kits are posted directly to you, and all consultations, reviews, and ongoing support happen remotely. If you're local, in-person sessions are available but not required.",
   },
 ];
 
@@ -853,6 +861,15 @@ export default function Home() {
           <div className="mb-20 text-center">
             <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">Inquiries</span>
             <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536]">Frequently Asked Questions</h2>
+            <div className="mt-6">
+              <Link
+                href="/faq"
+                className="inline-flex items-center gap-2 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] hover:text-[#C9A96E] transition-colors border-b border-[#1D5536] hover:border-[#C9A96E] pb-1"
+                data-testid="link-full-faq"
+              >
+                For further questions, explore the full FAQ <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
           <Accordion type="single" collapsible className="w-full">
@@ -867,16 +884,6 @@ export default function Home() {
               </AccordionItem>
             ))}
           </Accordion>
-
-          <div className="mt-12 text-center">
-            <Link
-              href="/faq"
-              className="inline-flex items-center gap-2 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] hover:text-[#C9A96E] transition-colors border-b border-[#1D5536] hover:border-[#C9A96E] pb-1"
-              data-testid="link-full-faq"
-            >
-              For further questions, explore the full FAQ <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          </div>
         </div>
       </section>
 
