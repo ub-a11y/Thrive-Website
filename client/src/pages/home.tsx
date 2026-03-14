@@ -590,23 +590,23 @@ export default function Home() {
       </section>
 
       {/* TRUSTED BY */}
-      <section className="py-10 bg-white" aria-label="Trusted by leading fitness and wellness partners" data-testid="section-trusted-by">
+      <section className="py-14 md:py-20 bg-white" aria-label="Trusted by leading fitness and wellness partners" data-testid="section-trusted-by">
         <div className="container mx-auto px-6 md:px-12">
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
-            <p className="font-heading text-[9px] uppercase tracking-[0.3em] text-gray-500 whitespace-nowrap">
+          <div className="flex flex-col items-center gap-8 md:gap-10">
+            <p className="font-heading text-[11px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] text-gray-500 text-center">
               Trusted by leading fitness and wellness partners
             </p>
-            <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
+            <div className="flex flex-wrap justify-center items-center gap-10 md:gap-16">
               {partnerLogos.map((partner, i) => (
                 <div
                   key={i}
-                  className="h-8 md:h-10 px-4 flex items-center justify-center grayscale opacity-40 hover:opacity-70 transition-all cursor-default"
+                  className="h-10 md:h-14 px-4 flex items-center justify-center grayscale opacity-55 hover:opacity-75 transition-all cursor-default"
                   data-testid={`img-partner-logo-${i}`}
                 >
                   <img
                     src={partner.src}
                     alt={partner.name}
-                    className="h-full w-auto object-contain max-w-[120px]"
+                    className="h-full w-auto object-contain"
                     loading="lazy"
                   />
                 </div>
