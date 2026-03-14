@@ -122,15 +122,34 @@ export function Layout({ children }: { children: React.ReactNode }) {
             )}
           </div>
 
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#C9A96E] rounded p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileMenuOpen}
-            data-testid="button-mobile-menu"
-          >
-            {mobileMenuOpen ? <X size={24} strokeWidth={1} /> : <Menu size={24} strokeWidth={1} />}
-          </button>
+          <div className="md:hidden flex items-center gap-3">
+            <AnimatePresence>
+              {pastHero && !mobileMenuOpen && (
+                <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 20 }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
+                >
+                  <CalendlyButton
+                    className="px-4 py-2.5 bg-[#1D5536] text-[#F9F8F6] font-heading text-[9px] uppercase tracking-[0.15em] hover:bg-[#163f28] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] whitespace-nowrap"
+                    data-testid="link-nav-consultation-sticky-mobile"
+                  >
+                    Book Now
+                  </CalendlyButton>
+                </motion.div>
+              )}
+            </AnimatePresence>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="text-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#C9A96E] rounded p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
+              data-testid="button-mobile-menu"
+            >
+              {mobileMenuOpen ? <X size={24} strokeWidth={1} /> : <Menu size={24} strokeWidth={1} />}
+            </button>
+          </div>
         </div>
       </nav>
 

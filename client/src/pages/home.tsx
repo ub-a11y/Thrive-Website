@@ -524,22 +524,19 @@ export default function Home() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start mb-8">
-                  <Link
-                    href="/assessment"
-                    className="group w-full sm:w-auto relative px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] overflow-hidden inline-flex items-center justify-center gap-3 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] hover:bg-[#163f28] transition-colors duration-300"
-                    data-testid="button-hero-assessment"
-                  >
-                    <span className="relative z-10 flex items-center justify-center gap-3">
-                      Begin Assessment <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                    </span>
-                    <div className="absolute inset-0 bg-[#163f28] transform scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-out"></div>
-                  </Link>
                   <CalendlyButton
-                    className="px-8 py-4 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] border border-[#1D5536] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] inline-flex items-center justify-center gap-3"
+                    className="group w-full sm:w-auto relative px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] overflow-hidden inline-flex items-center justify-center gap-3 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] hover:bg-[#163f28] transition-colors duration-300"
                     data-testid="button-hero-consultation"
                   >
-                    Initial Consultation
+                    Initial Consultation <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                   </CalendlyButton>
+                  <Link
+                    href="/assessment"
+                    className="px-8 py-4 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] border border-[#1D5536] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] inline-flex items-center justify-center gap-3"
+                    data-testid="button-hero-assessment"
+                  >
+                    Begin Assessment
+                  </Link>
                 </div>
 
                 <p className="font-serif text-lg italic text-[#1D5536]/80" data-testid="text-hero-tagline">
