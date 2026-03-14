@@ -527,19 +527,22 @@ export default function Home() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start mb-8">
-                  <CalendlyButton
-                    className="group w-full sm:w-auto relative px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] overflow-hidden inline-flex items-center justify-center gap-3 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] hover:bg-[#163f28] transition-colors duration-300"
-                    data-testid="button-hero-consultation"
-                  >
-                    Initial Consultation <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                  </CalendlyButton>
                   <Link
                     href="/assessment"
-                    className="px-8 py-4 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] border border-[#1D5536] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] inline-flex items-center justify-center gap-3"
+                    className="group w-full sm:w-auto relative px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] overflow-hidden inline-flex items-center justify-center gap-3 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] hover:bg-[#163f28] transition-colors duration-300"
                     data-testid="button-hero-assessment"
                   >
-                    Begin Assessment
+                    <span className="relative z-10 flex items-center justify-center gap-3">
+                      Begin Assessment <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                    </span>
+                    <div className="absolute inset-0 bg-[#163f28] transform scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-out"></div>
                   </Link>
+                  <CalendlyButton
+                    className="px-8 py-4 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] border border-[#1D5536] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] inline-flex items-center justify-center gap-3"
+                    data-testid="button-hero-consultation"
+                  >
+                    Initial Consultation
+                  </CalendlyButton>
                 </div>
 
                 <p className="font-serif text-lg italic text-[#1D5536]/80" data-testid="text-hero-tagline">
@@ -857,31 +860,31 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col gap-6">
-            <div className="bg-[#1D5536] p-10 md:p-14 text-[#F9F8F6] text-center flex flex-col" data-testid="card-cta-consultation">
-              <h3 className="font-serif text-3xl md:text-4xl mb-4">Initial Consultation</h3>
+            <div className="bg-[#1D5536] p-10 md:p-14 text-[#F9F8F6] text-center flex flex-col" data-testid="card-cta-assessment">
+              <h3 className="font-serif text-3xl md:text-4xl mb-4">Longevity Assessment</h3>
               <p className="font-light text-[#F9F8F6]/80 mb-8 max-w-md mx-auto">
-                A 30-minute video consultation with your dedicated longevity doctor. We'll discuss your goals, review your health history, and create a clear next step.
-              </p>
-              <CalendlyButton
-                className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-[#C9A96E] text-[#1D5536] font-heading text-[12px] uppercase tracking-[0.2em] hover:bg-[#F9F8F6] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-white"
-                data-testid="button-cta-book-consultation"
-              >
-                Book Initial Consultation <ArrowRight size={14} aria-hidden="true" />
-              </CalendlyButton>
-            </div>
-
-            <div className="bg-gray-100 p-8 md:p-10 text-center flex flex-col border border-gray-200" data-testid="card-cta-assessment">
-              <h3 className="font-serif text-2xl text-[#1A1A1A] mb-3">Longevity Assessment</h3>
-              <p className="font-light text-gray-600 mb-6 max-w-md mx-auto text-sm">
                 Take our quick health questionnaire to understand where your health stands and what you could improve.
               </p>
               <Link
                 href="/assessment"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-[#1D5536] text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] mx-auto"
+                className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-[#C9A96E] text-[#1D5536] font-heading text-[12px] uppercase tracking-[0.2em] hover:bg-[#F9F8F6] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-white"
                 data-testid="button-cta-assessment"
               >
                 Begin Assessment <ArrowRight size={14} aria-hidden="true" />
               </Link>
+            </div>
+
+            <div className="bg-gray-100 p-8 md:p-10 text-center flex flex-col border border-gray-200" data-testid="card-cta-consultation">
+              <h3 className="font-serif text-2xl text-[#1A1A1A] mb-3">Initial Consultation</h3>
+              <p className="font-light text-gray-600 mb-6 max-w-md mx-auto text-sm">
+                A 30-minute video consultation with your dedicated longevity doctor. We'll discuss your goals, review your health history, and create a clear next step.
+              </p>
+              <CalendlyButton
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-[#1D5536] text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] mx-auto"
+                data-testid="button-cta-book-consultation"
+              >
+                Book Initial Consultation <ArrowRight size={14} aria-hidden="true" />
+              </CalendlyButton>
             </div>
           </div>
 
