@@ -86,7 +86,7 @@ const videoTestimonials = [
 ];
 
 const partnerLogos = [
-  { name: "Vivobarefoot", src: vivoLogo, imgClass: "scale-[1.35]" },
+  { name: "Vivobarefoot", src: vivoLogo, imgClass: "sm:scale-[1.35]" },
   { name: "Sunlighten", src: sunlightenLogo },
   { name: "Club Kingswood", src: clubKingswoodLogo },
   { name: "Exclusive Fitness", src: exclusiveLogo },
@@ -599,17 +599,17 @@ export default function Home() {
             <p className="font-heading text-[11px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] text-gray-500 text-center">
               Trusted by leading fitness and wellness partners
             </p>
-            <div className="flex flex-nowrap justify-center items-center gap-4 sm:gap-8 md:gap-14 w-full">
+            <div className="flex flex-nowrap justify-center items-center gap-3 sm:gap-6 md:gap-14 w-full">
               {partnerLogos.map((partner, i) => (
                 <div
                   key={i}
-                  className="h-8 sm:h-10 md:h-14 flex-shrink-0 flex items-center justify-center grayscale opacity-55 hover:opacity-75 transition-all cursor-default"
+                  className="h-6 sm:h-9 md:h-14 min-w-0 flex items-center justify-center grayscale opacity-55 hover:opacity-75 transition-all cursor-default"
                   data-testid={`img-partner-logo-${i}`}
                 >
                   <img
                     src={partner.src}
                     alt={partner.name}
-                    className={`h-full w-auto object-contain ${partner.imgClass || ""}`}
+                    className={`h-full w-auto object-contain max-w-full ${partner.imgClass || ""}`}
                     loading="lazy"
                   />
                 </div>
