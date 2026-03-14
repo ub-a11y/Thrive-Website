@@ -174,9 +174,6 @@ function VideoTestimonialsSection() {
         <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#F9F8F6]">
           Hear from Our Patients
         </h2>
-        <p className="mt-6 text-[#F9F8F6]/60 font-light max-w-xl mx-auto">
-          Hear directly from our patients about their experience with Thrive Doctor.
-        </p>
       </motion.div>
 
       <motion.div
