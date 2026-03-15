@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Layout } from "@/components/layout";
+import { PageHead } from "@/components/page-head";
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
@@ -11,6 +12,10 @@ export default function Complaints() {
 
   return (
     <Layout>
+      <PageHead
+        title="Complaints"
+        description="How to make a complaint about Thrive Doctor services. We are committed to resolving concerns fairly and promptly."
+      />
       <section className="pt-40 pb-32 px-6 md:px-12 bg-[#F9F8F6]" data-testid="section-complaints-page">
         <div className="container mx-auto max-w-3xl">
           <motion.div

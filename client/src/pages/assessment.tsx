@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowLeft, CheckCircle, Loader2, X, ChevronDown } from "lucide-react";
 import { Link } from "wouter";
+import { PageHead } from "@/components/page-head";
 import type { InsertAssessment } from "@shared/schema";
 
 const SECTIONS = [
@@ -455,6 +456,10 @@ export default function AssessmentPage() {
 
   return (
     <div className="min-h-screen bg-[#F9F8F6]">
+      <PageHead
+        title="Longevity Health Assessment"
+        description="Complete your confidential health assessment for Thrive Doctor. Covers medical history, lifestyle, mental fitness, and health goals to build your personalised longevity plan."
+      />
       <div className="fixed top-0 left-0 right-0 z-50 bg-[#F9F8F6]/95 backdrop-blur-md border-b border-gray-100">
         <div className="container mx-auto px-6 md:px-12">
           <div className="flex items-center justify-between py-4">

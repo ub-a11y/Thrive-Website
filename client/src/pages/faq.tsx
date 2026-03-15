@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Layout } from "@/components/layout";
+import { PageHead } from "@/components/page-head";
 import { Link } from "wouter";
 import { CalendlyButton } from "@/components/calendly-embed";
 import { ContactFormModal } from "@/components/consultation-form";
@@ -76,6 +77,10 @@ export default function FAQ() {
 
   return (
     <Layout>
+      <PageHead
+        title="Frequently Asked Questions"
+        description="Answers to common questions about Thrive Doctor's longevity programmes, consultations, pricing, and what to expect from doctor-led preventative medicine."
+      />
       <section className="pt-40 pb-32 px-6 md:px-12 bg-[#F9F8F6]" data-testid="section-faq-page">
         <div className="container mx-auto max-w-3xl">
           <motion.div

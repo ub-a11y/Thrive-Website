@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Layout } from "@/components/layout";
+import { PageHead } from "@/components/page-head";
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
@@ -62,6 +63,10 @@ export default function Events() {
 
   return (
     <Layout>
+      <PageHead
+        title="Events & Speaking"
+        description="Keynotes, panels, and masterclasses by Thrive Doctor on longevity medicine, preventative health, and high-performance living across the UK."
+      />
       <section className="pt-40 pb-32 px-6 md:px-12 bg-[#F9F8F6]" data-testid="section-events-page">
         <div className="container mx-auto max-w-5xl">
           <motion.div

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Layout } from "@/components/layout";
+import { PageHead } from "@/components/page-head";
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
@@ -11,6 +12,10 @@ export default function Privacy() {
 
   return (
     <Layout>
+      <PageHead
+        title="Privacy Policy"
+        description="How Thrive Doctor Limited collects, uses, and protects your personal data in accordance with UK data protection law."
+      />
       <section className="pt-40 pb-32 px-6 md:px-12 bg-[#F9F8F6]" data-testid="section-privacy-page">
         <div className="container mx-auto max-w-3xl">
           <motion.div

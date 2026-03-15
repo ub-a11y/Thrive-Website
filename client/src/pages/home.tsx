@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Layout } from "@/components/layout";
+import { PageHead } from "@/components/page-head";
 import { ConsultationForm } from "@/components/consultation-form";
 import { CalendlyButton } from "@/components/calendly-embed";
 import { motion, AnimatePresence } from "framer-motion";
@@ -821,9 +822,54 @@ function EventsCarousel() {
   );
 }
 
+const medicalBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  "name": "Thrive Doctor",
+  "description": "Doctor-led longevity medicine. Clear next steps for energy, performance and long-term health.",
+  "url": "https://thrivedoctor.health",
+  "email": "team@thrivedoctor.health",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Collingham House, 6-12 Gladstone Road",
+    "addressLocality": "Wimbledon",
+    "addressRegion": "London",
+    "postalCode": "SW19 1QT",
+    "addressCountry": "GB"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 51.4214,
+    "longitude": -0.2064
+  },
+  "medicalSpecialty": "Preventive Medicine",
+  "availableService": [
+    {
+      "@type": "MedicalProcedure",
+      "name": "Longevity Consultation",
+      "description": "Doctor-led consultation covering metabolic health, cardiovascular fitness, sleep, and long-term disease prevention."
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "2-Week Metabolic Assessment",
+      "description": "Comprehensive health assessment including continuous glucose monitoring, VO2 max testing, and doctor review."
+    }
+  ],
+  "areaServed": {
+    "@type": "Country",
+    "name": "United Kingdom"
+  },
+  "priceRange": "From £50"
+};
+
 export default function Home() {
   return (
     <Layout>
+      <PageHead
+        title="Thrive Doctor | Doctor-led Longevity Medicine"
+        description="Doctor-led longevity medicine. Clear next steps for energy, performance and long-term health. Book a consultation from £50."
+        jsonLd={medicalBusinessJsonLd}
+      />
       {/* HERO */}
       <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 px-6 md:px-12" data-testid="section-hero" aria-label="Welcome to Thrive Doctor">
         <div className="container mx-auto">
