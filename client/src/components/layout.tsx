@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { CalendlyButton } from "@/components/calendly-embed";
 import { ContactFormModal } from "@/components/consultation-form";
+import { NewsletterForm } from "@/components/newsletter-form";
 import logoImg from "@assets/naked_logo_optimized.webp";
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -216,60 +217,109 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       <footer className="py-16 bg-[#163f28] px-6 md:px-12 text-[#F9F8F6]" role="contentinfo">
         <div className="container mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
-            <div className="flex flex-col gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div className="flex flex-col gap-4 lg:col-span-1">
               <div className="flex items-center gap-2">
                 <img src={logoImg} alt="" className="h-11 w-11 object-contain" aria-hidden="true" />
                 <span className="font-serif text-2xl uppercase tracking-widest text-[#F9F8F6]">
                   Thrive Doctor
                 </span>
               </div>
-              <p className="font-sans font-light text-sm text-[#F9F8F6]/70">
-                Doctor-led longevity medicine, based in London.
+              <p className="font-sans font-light text-sm text-[#F9F8F6]/70 leading-relaxed">
+                Doctor-led longevity medicine, based in London. Clear next steps for energy, performance and long-term health.
               </p>
+              <div className="mt-2 space-y-2 text-sm text-[#F9F8F6]/70 font-light">
+                <a
+                  href="mailto:team@thrivedoctor.health"
+                  className="hover:text-[#C9A96E] transition-colors block"
+                  data-testid="link-footer-email"
+                >
+                  team@thrivedoctor.health
+                </a>
+                <p>London, UK</p>
+              </div>
             </div>
 
-            <div className="flex flex-col md:flex-row gap-12">
-              <div>
-                <button
-                  onClick={() => setContactOpen(true)}
-                  className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-4 hover:text-[#F9F8F6] transition-colors cursor-pointer block"
-                  data-testid="button-footer-contact"
-                >
-                  Contact
-                </button>
-                <ul className="space-y-3 text-sm text-[#F9F8F6]/70 font-light">
-                  <li>
-                    <a
-                      href="#message-form"
-                      onClick={(e) => {
-                        if (location !== "/") {
-                          e.preventDefault();
-                          window.location.href = "/#message-form";
-                        } else {
-                          e.preventDefault();
-                          const el = document.querySelector("#message-form");
-                          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-                        }
-                      }}
-                      className="hover:text-[#C9A96E] transition-colors cursor-pointer"
-                      data-testid="link-footer-london"
-                    >
-                      London, UK
-                    </a>
-                  </li>
-                  <li>Video consultations available</li>
-                  <li>
-                    <a
-                      href="mailto:team@thrivedoctor.health"
-                      className="hover:text-[#C9A96E] transition-colors"
-                      data-testid="link-footer-email"
-                    >
-                      team@thrivedoctor.health
-                    </a>
-                  </li>
-                </ul>
-              </div>
+            <div>
+              <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-5">
+                Quick Links
+              </h4>
+              <ul className="space-y-3 text-sm text-[#F9F8F6]/70 font-light">
+                <li>
+                  <Link href="/faq" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-faq">
+                    Frequently Asked Questions
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/events" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-events">
+                    Events & Speaking
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/assessment" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-assessment">
+                    Health Assessment
+                  </Link>
+                </li>
+                <li>
+                  <button
+                    onClick={() => setContactOpen(true)}
+                    className="hover:text-[#C9A96E] transition-colors cursor-pointer"
+                    data-testid="button-footer-contact"
+                  >
+                    Contact Us
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-5">
+                Services
+              </h4>
+              <ul className="space-y-3 text-sm text-[#F9F8F6]/70 font-light">
+                <li>
+                  <CalendlyButton
+                    className="hover:text-[#C9A96E] transition-colors cursor-pointer text-left"
+                    data-testid="link-footer-consultation"
+                  >
+                    Initial Consultation
+                  </CalendlyButton>
+                </li>
+                <li>
+                  <Link href="/assessment" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-metabolic">
+                    Metabolic Assessment
+                  </Link>
+                </li>
+                <li>
+                  <a
+                    href="#how-it-works"
+                    onClick={(e) => {
+                      if (location !== "/") {
+                        e.preventDefault();
+                        window.location.href = "/#how-it-works";
+                      } else {
+                        e.preventDefault();
+                        const el = document.querySelector("#how-it-works");
+                        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }
+                    }}
+                    className="hover:text-[#C9A96E] transition-colors cursor-pointer"
+                    data-testid="link-footer-programme"
+                  >
+                    Longevity Programme
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-5">
+                Stay Informed
+              </h4>
+              <p className="text-sm text-[#F9F8F6]/70 font-light mb-4 leading-relaxed">
+                Practical insights on longevity, metabolic health, and performance — direct to your inbox.
+              </p>
+              <NewsletterForm />
             </div>
           </div>
 
