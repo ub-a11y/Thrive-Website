@@ -15,6 +15,7 @@ import {
   Shield,
   HeartPulse,
   Search,
+  TrendingUp,
 } from "lucide-react";
 import {
   Accordion,
@@ -58,7 +59,7 @@ const whoWeWorkWith = [
   {
     title: "Your weight, blood pressure, or blood sugar is rising",
     description: "Address cardiometabolic risk before it becomes harder to reverse.",
-    icon: "Activity",
+    icon: "TrendingUp",
   },
   {
     title: "You have a family history you want to act on",
@@ -769,15 +770,15 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 md:gap-8 max-w-4xl mx-auto">
             {whoWeWorkWith.map((card, i) => {
-              const IconComponent = { Shield, Activity, HeartPulse, Search }[card.icon];
+              const IconComponent = { Shield, TrendingUp, HeartPulse, Search }[card.icon];
               return (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 30, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1, duration: 0.7 }}
-                  className="bg-white border border-[#E5E7EB] rounded-xl p-8 md:p-10"
+                  className="bg-white border border-[#E5E7EB] rounded-xl p-8 md:p-10 border-l-2 border-l-transparent hover:border-l-[#C9A96E] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300"
                   data-testid={`card-who-${i}`}
                 >
                   {IconComponent && <IconComponent className="text-[#C9A96E] mb-3 stroke-[1.5]" size={30} aria-hidden="true" />}
