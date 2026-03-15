@@ -1006,7 +1006,7 @@ export default function Home() {
             <motion.h2 variants={fadeIn} className="font-serif text-4xl md:text-5xl text-[#1D5536] mb-4">
               Who We Work Best With
             </motion.h2>
-            <motion.p variants={fadeIn} className="text-[#6B7280] font-light max-w-lg mx-auto">
+            <motion.p variants={fadeIn} className="text-gray-500 font-light max-w-lg mx-auto">
               Many of the people we work with recognise themselves in one or more of the profiles below.
             </motion.p>
           </motion.div>
@@ -1026,7 +1026,7 @@ export default function Home() {
                 >
                   {IconComponent && <IconComponent className="text-[#C9A96E] mb-3 stroke-[1.5]" size={30} aria-hidden="true" />}
                   <h3 className="text-lg font-semibold text-[#1A1A1A] mb-2.5">{card.title}</h3>
-                  <p className="text-[#6B7280] text-sm leading-[1.45]">{card.description}</p>
+                  <p className="text-gray-500 text-sm leading-[1.45]">{card.description}</p>
                 </motion.div>
               );
             })}

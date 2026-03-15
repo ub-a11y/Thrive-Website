@@ -16,7 +16,7 @@ export default function Privacy() {
         title="Privacy Policy"
         description="How Thrive Doctor Limited collects, uses, and protects your personal data in accordance with UK data protection law."
       />
-      <section className="pt-40 pb-32 px-6 md:px-12 bg-[#F9F8F6]" data-testid="section-privacy-page">
+      <section className="pt-32 pb-32 px-6 md:px-12 bg-[#F9F8F6]" data-testid="section-privacy-page">
         <div className="container mx-auto max-w-3xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

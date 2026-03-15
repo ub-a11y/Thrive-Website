@@ -16,7 +16,7 @@ export default function Terms() {
         title="Terms of Use"
         description="Terms and conditions for using the Thrive Doctor website, including limitations of liability and governing law under England and Wales."
       />
-      <section className="pt-40 pb-32 px-6 md:px-12 bg-[#F9F8F6]" data-testid="section-terms-page">
+      <section className="pt-32 pb-32 px-6 md:px-12 bg-[#F9F8F6]" data-testid="section-terms-page">
         <div className="container mx-auto max-w-3xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

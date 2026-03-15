@@ -81,7 +81,7 @@ export default function FAQ() {
         title="Frequently Asked Questions"
         description="Answers to common questions about Thrive Doctor's longevity programmes, consultations, pricing, and what to expect from doctor-led preventative medicine."
       />
-      <section className="pt-40 pb-32 px-6 md:px-12 bg-[#F9F8F6]" data-testid="section-faq-page">
+      <section className="pt-32 pb-32 px-6 md:px-12 bg-[#F9F8F6]" data-testid="section-faq-page">
         <div className="container mx-auto max-w-3xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

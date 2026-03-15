@@ -12,7 +12,7 @@ export default function NotFound() {
         title="Page Not Found"
         description="The page you are looking for does not exist. Return to the Thrive Doctor homepage or book a consultation."
       />
-      <section className="pt-40 pb-32 px-6 md:px-12 bg-[#F9F8F6]" data-testid="section-not-found">
+      <section className="pt-32 pb-32 px-6 md:px-12 bg-[#F9F8F6]" data-testid="section-not-found">
         <div className="container mx-auto max-w-2xl text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
