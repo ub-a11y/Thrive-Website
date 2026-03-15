@@ -1,8 +1,9 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ArrowLeft, CheckCircle, Loader2, X, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowLeft, CheckCircle, Loader2, ChevronDown } from "lucide-react";
 import { Link } from "wouter";
+import { Layout } from "@/components/layout";
 import { PageHead } from "@/components/page-head";
 import type { InsertAssessment } from "@shared/schema";
 
@@ -419,32 +420,42 @@ export default function AssessmentPage() {
 
   const progressPercent = ((currentStep + 1) / TOTAL_STEPS) * 100;
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   if (mutation.isSuccess) {
     return (
-      <div className="min-h-screen bg-[#F9F8F6] flex items-center justify-center px-6">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="max-w-lg w-full text-center py-20"
-        >
-          <div className="w-20 h-20 mx-auto bg-[#1D5536] rounded-full flex items-center justify-center mb-8">
-            <CheckCircle className="text-[#C9A96E]" size={40} />
-          </div>
-          <h1 className="font-serif text-4xl text-[#1A1A1A] mb-4" data-testid="text-assessment-success">
-            Assessment Submitted
-          </h1>
-          <p className="text-gray-600 font-light leading-relaxed mb-10" data-testid="text-success-message">
-            Thank you for completing the Thrive Doctor Health Assessment. Our medical team will review your responses and be in touch to discuss your personalised longevity plan.
-          </p>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#163f28] transition-colors duration-300"
-            data-testid="link-back-home"
+      <Layout>
+        <PageHead
+          title="Longevity Health Assessment"
+          description="Complete your confidential health assessment for Thrive Doctor. Covers medical history, lifestyle, mental fitness, and health goals to build your personalised longevity plan."
+        />
+        <div className="pt-40 pb-32 px-6 bg-[#F9F8F6] flex items-center justify-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="max-w-lg w-full text-center py-20"
           >
-            Return Home <ArrowRight size={14} />
-          </Link>
-        </motion.div>
-      </div>
+            <div className="w-20 h-20 mx-auto bg-[#1D5536] rounded-full flex items-center justify-center mb-8">
+              <CheckCircle className="text-[#C9A96E]" size={40} />
+            </div>
+            <h1 className="font-serif text-4xl text-[#1A1A1A] mb-4" data-testid="text-assessment-success">
+              Assessment Submitted
+            </h1>
+            <p className="text-gray-600 font-light leading-relaxed mb-10" data-testid="text-success-message">
+              Thank you for completing the Thrive Doctor Health Assessment. Our medical team will review your responses and be in touch to discuss your personalised longevity plan.
+            </p>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#163f28] transition-colors duration-300"
+              data-testid="link-back-home"
+            >
+              Return Home <ArrowRight size={14} />
+            </Link>
+          </motion.div>
+        </div>
+      </Layout>
     );
   }
 
@@ -455,28 +466,14 @@ export default function AssessmentPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F8F6]">
+    <Layout>
       <PageHead
         title="Longevity Health Assessment"
         description="Complete your confidential health assessment for Thrive Doctor. Covers medical history, lifestyle, mental fitness, and health goals to build your personalised longevity plan."
       />
-      <div className="fixed top-0 left-0 right-0 z-50 bg-[#F9F8F6]/95 backdrop-blur-md border-b border-gray-100">
+      <div className="sticky top-[72px] z-40 bg-[#F9F8F6]/95 backdrop-blur-md">
         <div className="container mx-auto px-6 md:px-12">
-          <div className="flex items-center justify-between py-4">
-            <Link href="/" className="flex items-center gap-2" data-testid="link-assessment-home">
-              <span className="text-[#C9A96E] text-lg">✦</span>
-              <span className="font-serif text-lg tracking-widest uppercase text-[#1D5536]">Thrive Doctor</span>
-            </Link>
-            <Link
-              href="/"
-              className="p-2 text-gray-400 hover:text-[#1A1A1A] transition-colors"
-              aria-label="Close assessment"
-              data-testid="button-close-assessment"
-            >
-              <X size={20} />
-            </Link>
-          </div>
-          <div className="h-[2px] bg-gray-100 -mx-6 md:-mx-12">
+          <div className="h-[2px] bg-gray-100">
             <motion.div
               className="h-full bg-[#1D5536]"
               initial={false}
@@ -487,7 +484,7 @@ export default function AssessmentPage() {
         </div>
       </div>
 
-      <div className="pt-24 pb-16 px-6">
+      <div className="pt-8 pb-16 px-6">
         <div className="container mx-auto max-w-2xl">
           <div className="mb-8">
             <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] mb-2" data-testid="text-step-indicator">
@@ -589,7 +586,7 @@ export default function AssessmentPage() {
           </div>
         </div>
       </div>
-    </div>
+    </Layout>
   );
 }
 
