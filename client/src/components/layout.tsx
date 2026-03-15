@@ -204,7 +204,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2">
-                <img src={logoImg} alt="" className="h-11 w-11 object-contain brightness-125" aria-hidden="true" />
+                <img src={logoImg} alt="" className="h-11 w-11 object-contain mix-blend-multiply brightness-150" aria-hidden="true" />
                 <span className="font-serif text-2xl uppercase tracking-widest text-[#F9F8F6]">
                   Thrive Doctor
                 </span>
