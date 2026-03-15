@@ -16,6 +16,7 @@ import {
   HeartPulse,
   Search,
   TrendingUp,
+  Calendar,
 } from "lucide-react";
 import {
   Accordion,
@@ -135,28 +136,51 @@ const pillars = [
 
 const homepageFaqs = [
   {
+    q: "Do I need to live in London?",
+    a: "No. While Thrive Doctor is based in London, the programme is delivered remotely across the UK through video consultations, doctor support, and home-delivered testing. Living in London is not necessary.",
+  },
+  {
     q: "What does a longevity doctor do?",
-    a: "We focus on preventative and highly-personalised medicine. Rather than just treating symptoms, we use advanced diagnostics to identify the root causes of ageing and disease, providing actionable protocols to optimise your baseline.",
+    a: "A longevity doctor specialises in preventative and performance medicine. We use glucose data, VO₂ max testing, biomarkers, sleep analysis, and clinical review to identify your biggest levers, improve long-term health, and support you between consultations.",
   },
   {
     q: "What does a programme include?",
-    a: "A typical three-month programme includes weekly or fortnightly video consultations, direct doctor support between sessions, a comprehensive longevity assessment, a personalised plan covering all Five Pillars, a diagnostic kit with live glucose monitors, VO₂ max assessments, sleep and recovery analysis, and optional biomarkers and genetic testing.",
+    a: "This is a bespoke service. A typical three-month programme includes weekly or fortnightly video consultations, direct doctor support between sessions, a comprehensive longevity assessment, a personalised plan covering all Five Pillars, continuous glucose monitoring, VO₂ max assessments, sleep and recovery analysis, and optional biomarkers and genetic testing.",
   },
   {
     q: "Is this safe if I have existing health conditions?",
-    a: "Yes. As a medically-led practice, all protocols are designed around your specific health history, current medications, and unique physiology. We ensure all interventions are medically sound.",
+    a: "Yes. We routinely support individuals managing diabetes, hypertension, high cholesterol, and mood-related conditions. All recommendations are personalised, clinically monitored, and designed around your health history, current medication, and wider medical context.",
   },
   {
     q: "Can you work with my GP or other doctors?",
-    a: "Absolutely. We view ourselves as a complementary layer to your existing healthcare team, and we can liaise directly with your GP or specialists when required.",
+    a: "Yes. With your consent, we can work alongside your GP, specialist, or wider healthcare team to create a more unified plan for your long-term health. We do not replace them. We focus on proactive, preventative, and performance medicine.",
   },
   {
     q: "How is this different from wellness coaching?",
-    a: "We are a clinical medical practice. Every recommendation is rooted in peer-reviewed science, driven by clinical diagnostics, and overseen by a registered medical doctor.",
+    a: "This is medical, not cosmetic. All consultations are with doctors using diagnostics, biomarkers, metabolic data, sleep analysis, and VO₂ max assessments. Everything is measurable, evidence-based, and designed to produce meaningful improvements in healthspan.",
   },
   {
-    q: "Do I have to live in London?",
-    a: "No. While our clinic is based in London, the majority of our programme is delivered via video consultations. We work with patients across the UK and internationally. Diagnostic kits are posted directly to you, and all consultations, reviews, and ongoing support happen remotely. If you're local, in-person sessions are available but not required.",
+    q: "What happens after the three-month programme?",
+    a: "Most clients move into an ongoing review phase with monthly or quarterly follow-up. This helps maintain progress, refine the plan, and strengthen long-term results.",
+  },
+];
+
+const homepageEvents = [
+  {
+    title: "Coaches Congress at Twickenham Stadium",
+    description: "A keynote on the rise of the Longevity Hub and doctor-led care in elite fitness.",
+  },
+  {
+    title: "In Conversation with Sol Campbell",
+    description: "A discussion on longevity, resilience, and sustaining high performance over time.",
+  },
+  {
+    title: "A Conversation with Jonny Wilkinson",
+    description: "Discussing how to sustain elite performance without sacrificing long-term health.",
+  },
+  {
+    title: "Chislehurst Society: Longevity & Ageing Well",
+    description: "A live masterclass on ageing well and how to add quality years.",
   },
 ];
 
@@ -470,12 +494,21 @@ function GoogleReviewsCarousel() {
 
   const nextDesktop = () => {
     setIsAutoPlaying(false);
-    setDesktopIndex((prev) => Math.min(prev + 1, maxDesktopIndex));
+    setDesktopIndex((prev) => (prev >= maxDesktopIndex ? 0 : prev + 1));
   };
 
   const prevDesktop = () => {
     setIsAutoPlaying(false);
-    setDesktopIndex((prev) => Math.max(prev - 1, 0));
+    setDesktopIndex((prev) => (prev <= 0 ? maxDesktopIndex : prev - 1));
+  };
+
+  const handleDesktopSwipeEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: DragInfo) => {
+    const swipe = info.offset.x + info.velocity.x * 0.5;
+    if (swipe < -50) {
+      nextDesktop();
+    } else if (swipe > 50) {
+      prevDesktop();
+    }
   };
 
   const handleMobileSwipeEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: DragInfo) => {
@@ -492,9 +525,13 @@ function GoogleReviewsCarousel() {
       <div className="hidden md:block">
         <div className="overflow-hidden">
           <motion.div
-            className="flex gap-6"
+            className="flex gap-6 cursor-grab active:cursor-grabbing select-none"
             animate={{ x: `calc(-${desktopIndex} * (33.333% + 8px))` }}
             transition={{ type: "spring", stiffness: 200, damping: 30 }}
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.2}
+            onDragEnd={handleDesktopSwipeEnd}
           >
             {googleReviews.map((review, i) => (
               <motion.div
@@ -521,12 +558,9 @@ function GoogleReviewsCarousel() {
         <div className="flex justify-center items-center gap-4 mt-8">
           <button
             onClick={prevDesktop}
-            className={`w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors ${
-              desktopIndex === 0 ? "text-[#F9F8F6]/20 cursor-default" : "text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
-            }`}
+            className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
             aria-label="Previous reviews"
             data-testid="button-review-prev"
-            disabled={desktopIndex === 0}
           >
             <ChevronLeft size={18} />
           </button>
@@ -547,12 +581,9 @@ function GoogleReviewsCarousel() {
           </div>
           <button
             onClick={nextDesktop}
-            className={`w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors ${
-              desktopIndex >= maxDesktopIndex ? "text-[#F9F8F6]/20 cursor-default" : "text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
-            }`}
+            className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
             aria-label="Next reviews"
             data-testid="button-review-next"
-            disabled={desktopIndex >= maxDesktopIndex}
           >
             <ChevronRight size={18} />
           </button>
@@ -617,6 +648,151 @@ function GoogleReviewsCarousel() {
             className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
             aria-label="Next review"
             data-testid="button-review-next-mobile"
+          >
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EventsCarousel() {
+  const [index, setIndex] = useState(0);
+  const eventCount = homepageEvents.length;
+  const desktopVisible = 2;
+  const maxDesktopIndex = eventCount - desktopVisible;
+
+  const next = () => setIndex((prev) => (prev >= maxDesktopIndex ? 0 : prev + 1));
+  const prev = () => setIndex((prev) => (prev <= 0 ? maxDesktopIndex : prev - 1));
+
+  const handleSwipeEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: DragInfo) => {
+    const swipe = info.offset.x + info.velocity.x * 0.5;
+    if (swipe < -50) next();
+    else if (swipe > 50) prev();
+  };
+
+  return (
+    <div>
+      <div className="hidden md:block">
+        <div className="overflow-hidden">
+          <motion.div
+            className="flex gap-6 cursor-grab active:cursor-grabbing select-none"
+            animate={{ x: `calc(-${index} * (50% + 12px))` }}
+            transition={{ type: "spring", stiffness: 200, damping: 30 }}
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.2}
+            onDragEnd={handleSwipeEnd}
+          >
+            {homepageEvents.map((event, i) => (
+              <div
+                key={i}
+                className="flex-shrink-0 bg-white border border-gray-200 rounded-sm overflow-hidden"
+                style={{ width: "calc(50% - 12px)" }}
+                data-testid={`card-event-home-${i}`}
+              >
+                <div className="aspect-[16/9] bg-[#1D5536]/5 flex items-center justify-center">
+                  <Calendar className="w-10 h-10 text-[#1D5536]/30" strokeWidth={1} />
+                </div>
+                <div className="p-6">
+                  <h3 className="font-serif text-xl text-[#1A1A1A] mb-2">{event.title}</h3>
+                  <p className="text-sm font-light text-gray-600 leading-relaxed">{event.description}</p>
+                </div>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+        <div className="flex justify-center items-center gap-4 mt-8">
+          <button
+            onClick={prev}
+            className="w-11 h-11 rounded-full border border-gray-300 flex items-center justify-center transition-colors text-gray-500 hover:text-[#C9A96E] hover:border-[#C9A96E]"
+            aria-label="Previous events"
+            data-testid="button-event-prev"
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <div className="flex gap-1">
+            {Array.from({ length: maxDesktopIndex + 1 }).map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setIndex(i)}
+                className="p-2 flex items-center justify-center"
+                aria-label={`Go to event set ${i + 1}`}
+                data-testid={`button-event-dot-${i}`}
+              >
+                <span className={`block w-2 h-2 rounded-full transition-all duration-300 ${
+                  i === index ? "bg-[#C9A96E] w-6" : "bg-gray-300"
+                }`} />
+              </button>
+            ))}
+          </div>
+          <button
+            onClick={next}
+            className="w-11 h-11 rounded-full border border-gray-300 flex items-center justify-center transition-colors text-gray-500 hover:text-[#C9A96E] hover:border-[#C9A96E]"
+            aria-label="Next events"
+            data-testid="button-event-next"
+          >
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      </div>
+
+      <div className="md:hidden overflow-hidden">
+        <motion.div
+          className="flex gap-4 cursor-grab active:cursor-grabbing select-none"
+          animate={{ x: `calc(-${index} * (100% + 16px))` }}
+          transition={{ type: "spring", stiffness: 200, damping: 30 }}
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.2}
+          onDragEnd={handleSwipeEnd}
+        >
+          {homepageEvents.map((event, i) => (
+            <div
+              key={i}
+              className="flex-shrink-0 w-full bg-white border border-gray-200 rounded-sm overflow-hidden"
+              data-testid={`card-event-home-mobile-${i}`}
+            >
+              <div className="aspect-[16/9] bg-[#1D5536]/5 flex items-center justify-center">
+                <Calendar className="w-10 h-10 text-[#1D5536]/30" strokeWidth={1} />
+              </div>
+              <div className="p-6">
+                <h3 className="font-serif text-xl text-[#1A1A1A] mb-2">{event.title}</h3>
+                <p className="text-sm font-light text-gray-600 leading-relaxed">{event.description}</p>
+              </div>
+            </div>
+          ))}
+        </motion.div>
+        <div className="flex justify-center items-center gap-4 mt-6">
+          <button
+            onClick={prev}
+            className="w-11 h-11 rounded-full border border-gray-300 flex items-center justify-center transition-colors text-gray-500 hover:text-[#C9A96E] hover:border-[#C9A96E]"
+            aria-label="Previous event"
+            data-testid="button-event-prev-mobile"
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <div className="flex gap-1">
+            {homepageEvents.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setIndex(i)}
+                className="p-2 flex items-center justify-center"
+                aria-label={`Go to event ${i + 1}`}
+                data-testid={`button-event-dot-mobile-${i}`}
+              >
+                <span className={`block w-2 h-2 rounded-full transition-all duration-300 ${
+                  i === index ? "bg-[#C9A96E] w-6" : "bg-gray-300"
+                }`} />
+              </button>
+            ))}
+          </div>
+          <button
+            onClick={next}
+            className="w-11 h-11 rounded-full border border-gray-300 flex items-center justify-center transition-colors text-gray-500 hover:text-[#C9A96E] hover:border-[#C9A96E]"
+            aria-label="Next event"
+            data-testid="button-event-next-mobile"
           >
             <ChevronRight size={18} />
           </button>
@@ -804,6 +980,86 @@ export default function Home() {
         </div>
       </section>
 
+      {/* THE MEDICAL DIRECTOR */}
+      <section id="doctor" className="py-32 bg-white px-6 md:px-12" aria-label="About the Medical Director" data-testid="section-doctor">
+        <div className="container mx-auto max-w-6xl">
+          <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
+            <motion.div
+              className="lg:w-5/12 w-full max-w-md"
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1 }}
+            >
+              <div className="aspect-[3/4] overflow-hidden shadow-xl">
+                <img
+                  src={doctorImg}
+                  alt="Dr. Gaurav Gupta"
+                  className="w-full h-full object-cover object-top hover:scale-[1.02] transition-all duration-700"
+                  loading="lazy"
+                  data-testid="img-doctor"
+                />
+              </div>
+            </motion.div>
+
+            <div className="lg:w-7/12">
+              <div className="flex items-center gap-4 mb-8">
+                <div className="w-8 h-[1px] bg-[#C9A96E]"></div>
+                <span className="font-heading text-[10px] uppercase tracking-[0.2em] text-[#1D5536]">
+                  The Medical Director
+                </span>
+              </div>
+
+              <h2 className="font-serif text-5xl md:text-6xl text-[#1A1A1A] mb-8" data-testid="text-doctor-name">
+                Dr. Gaurav Gupta
+              </h2>
+
+              <div className="text-lg font-light text-gray-600 space-y-6 max-w-xl">
+                <p>
+                  He studied medicine at the University of Nottingham and has worked across A&E, intensive care, general practice, and private medicine.
+                </p>
+                <p>
+                  Over time, he noticed the same pattern: high-performing professionals appeared well on the surface, while early signs of decline were quietly building underneath. Thrive Doctor was created to address this - the High Achiever's Trap.
+                </p>
+                <div className="pt-10 border-t border-gray-200 mt-10">
+                  <p className="font-serif italic text-2xl text-[#1D5536] mb-4">
+                    "The best health strategies do not rely on willpower. They are precise, personalised, and sustainable."
+                  </p>
+                  <p className="text-[10px] text-gray-500 uppercase tracking-widest font-heading">
+                    MBBS, BMedSci Hons, MRCGP
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* EVENTS & SPEAKING */}
+      <section className="py-24 md:py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="Events and speaking" data-testid="section-events">
+        <div className="container mx-auto max-w-5xl">
+          <div className="text-center mb-16">
+            <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">Events & Speaking</span>
+            <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536] mb-4">Recent Appearances</h2>
+            <p className="text-gray-500 font-light max-w-lg mx-auto">
+              Keynotes, panels, and conversations on longevity medicine and elite performance.
+            </p>
+          </div>
+
+          <EventsCarousel />
+
+          <div className="text-center mt-10">
+            <Link
+              href="/events"
+              className="inline-flex items-center gap-2 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] hover:text-[#C9A96E] transition-colors border-b border-[#1D5536] hover:border-[#C9A96E] pb-1"
+              data-testid="link-view-all-events"
+            >
+              View All Events <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* FIVE PILLARS (Longevity Framework) */}
       <section id="pillars" className="py-24 md:py-32 px-6 md:px-12 bg-white overflow-hidden" aria-label="Our approach — Five Pillars of Longevity" data-testid="section-pillars">
         <div className="container mx-auto">
@@ -894,62 +1150,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* THE MEDICAL DIRECTOR */}
-      <section id="doctor" className="py-32 bg-white px-6 md:px-12" aria-label="About the Medical Director" data-testid="section-doctor">
-        <div className="container mx-auto max-w-6xl">
-          <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
-            <motion.div
-              className="lg:w-5/12 w-full max-w-md"
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1 }}
-            >
-              <div className="aspect-[3/4] overflow-hidden shadow-xl">
-                <img
-                  src={doctorImg}
-                  alt="Dr. Gaurav Gupta"
-                  className="w-full h-full object-cover object-top hover:scale-[1.02] transition-all duration-700"
-                  loading="lazy"
-                  data-testid="img-doctor"
-                />
-              </div>
-            </motion.div>
-
-            <div className="lg:w-7/12">
-              <div className="flex items-center gap-4 mb-8">
-                <div className="w-8 h-[1px] bg-[#C9A96E]"></div>
-                <span className="font-heading text-[10px] uppercase tracking-[0.2em] text-[#1D5536]">
-                  The Medical Director
-                </span>
-              </div>
-
-              <h2 className="font-serif text-5xl md:text-6xl text-[#1A1A1A] mb-8" data-testid="text-doctor-name">
-                Dr. Gaurav Gupta
-              </h2>
-
-              <div className="text-lg font-light text-gray-600 space-y-6 max-w-xl">
-                <p>
-                  He studied medicine at the University of Nottingham and has worked across A&E, intensive care, general practice, and private medicine.
-                </p>
-                <p>
-                  Over time, he noticed the same pattern: high-performing professionals appeared well on the surface, while early signs of decline were quietly building underneath. Thrive Doctor was created to address this - the High Achiever's Trap.
-                </p>
-                <div className="pt-10 border-t border-gray-200 mt-10">
-                  <p className="font-serif italic text-2xl text-[#1D5536] mb-4">
-                    "The best health strategies do not rely on willpower. They are precise, personalised, and sustainable."
-                  </p>
-                  <p className="text-[10px] text-gray-500 uppercase tracking-widest font-heading">
-                    MBBS, BMedSci Hons, MRCGP
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ (3-5 questions) */}
+      {/* FAQ */}
       <section className="py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="Frequently asked questions" data-testid="section-faq">
         <div className="container mx-auto max-w-3xl">
           <div className="mb-20 text-center">
