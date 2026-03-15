@@ -72,8 +72,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           >
             <img src={logoImg} alt="" className="h-11 w-11 object-contain" aria-hidden="true" />
             <span className={cn(
-              "font-serif tracking-widest uppercase transition-all duration-700 md:inline md:text-2xl",
-              pastHero ? "text-base min-[480px]:text-2xl" : "text-2xl",
+              "font-serif text-2xl tracking-widest uppercase transition-colors duration-700 md:inline",
+              pastHero ? "hidden min-[480px]:inline" : "inline",
               scrolled ? "text-[#1D5536]" : "text-[#1A1A1A]"
             )}>
               Thrive Doctor
