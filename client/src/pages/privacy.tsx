@@ -54,10 +54,16 @@ export default function Privacy() {
             <div className="space-y-10">
               <div>
                 <h2 className="font-serif text-2xl text-[#1D5536] mb-4">1. Who we are</h2>
+                <p className="text-gray-600 mb-3">
+                  This website is operated by Thrive Doctor Limited.
+                </p>
+                <div className="text-gray-600 space-y-1 mb-3">
+                  <p><span className="font-semibold text-[#1A1A1A]">Company number:</span> 15725921</p>
+                  <p><span className="font-semibold text-[#1A1A1A]">Registered office:</span> Collingham House, 6-12 Gladstone Road, Wimbledon, London, United Kingdom, SW19 1QT</p>
+                  <p><span className="font-semibold text-[#1A1A1A]">Email:</span>{" "}<a href="mailto:team@thrivedoctor.health" className="text-[#1D5536] underline hover:text-[#C9A96E] transition-colors" data-testid="link-privacy-email-who">team@thrivedoctor.health</a></p>
+                </div>
                 <p className="text-gray-600">
-                  This website is operated by Thrive Doctor Limited. Company number: 15725921 Registered office: Collingham House, 6-12 Gladstone Road, Wimbledon, London, United Kingdom, SW19 1QT Email:{" "}
-                  <a href="mailto:team@thrivedoctor.health" className="text-[#1D5536] underline hover:text-[#C9A96E] transition-colors" data-testid="link-privacy-email-who">team@thrivedoctor.health</a>.
-                  {" "}For the purposes of data protection law, Thrive Doctor Limited is the controller of your personal data.
+                  For the purposes of data protection law, Thrive Doctor Limited is the controller of your personal data.
                 </p>
               </div>
 
@@ -70,23 +76,48 @@ export default function Privacy() {
 
               <div>
                 <h2 className="font-serif text-2xl text-[#1D5536] mb-4">3. The information we collect</h2>
-                <p className="text-gray-600">
-                  Depending on how you use the website or our services, we may collect: your name, email address, telephone number and contact details; booking information submitted through our scheduling provider; information you enter into contact forms or questionnaires; health information you choose to provide, including symptoms, medical history, medication history, lifestyle information and other health-related details; communications you send to us by email or through the website; technical website information, including cookies and similar technologies where applicable.
+                <p className="text-gray-600 mb-3">
+                  Depending on how you use the website or our services, we may collect:
                 </p>
+                <ul className="list-disc pl-6 space-y-1 text-gray-600">
+                  <li>Your name, email address, telephone number and contact details</li>
+                  <li>Booking information submitted through our scheduling provider</li>
+                  <li>Information you enter into contact forms or questionnaires</li>
+                  <li>Health information you choose to provide, including symptoms, medical history, medication history, lifestyle information and other health-related details</li>
+                  <li>Communications you send to us by email or through the website</li>
+                  <li>Technical website information, including cookies and similar technologies where applicable</li>
+                </ul>
               </div>
 
               <div>
                 <h2 className="font-serif text-2xl text-[#1D5536] mb-4">4. How we collect your information</h2>
-                <p className="text-gray-600">
-                  We collect personal data when you: complete a website form; complete a health questionnaire; book an appointment through our website; contact us by email; use the website.
+                <p className="text-gray-600 mb-3">
+                  We collect personal data when you:
                 </p>
+                <ul className="list-disc pl-6 space-y-1 text-gray-600">
+                  <li>Complete a website form</li>
+                  <li>Complete a health questionnaire</li>
+                  <li>Book an appointment through our website</li>
+                  <li>Contact us by email</li>
+                  <li>Use the website</li>
+                </ul>
               </div>
 
               <div>
                 <h2 className="font-serif text-2xl text-[#1D5536] mb-4">5. How we use your information</h2>
-                <p className="text-gray-600">
-                  We may use your personal data to: respond to enquiries; arrange and manage consultations; review completed questionnaires; assess whether our services may be appropriate for you; provide services where you become a client; maintain records of communications and bookings; operate, secure and improve the website; comply with legal, regulatory and professional obligations.
+                <p className="text-gray-600 mb-3">
+                  We may use your personal data to:
                 </p>
+                <ul className="list-disc pl-6 space-y-1 text-gray-600">
+                  <li>Respond to enquiries</li>
+                  <li>Arrange and manage consultations</li>
+                  <li>Review completed questionnaires</li>
+                  <li>Assess whether our services may be appropriate for you</li>
+                  <li>Provide services where you become a client</li>
+                  <li>Maintain records of communications and bookings</li>
+                  <li>Operate, secure and improve the website</li>
+                  <li>Comply with legal, regulatory and professional obligations</li>
+                </ul>
               </div>
 
               <div>
@@ -105,8 +136,17 @@ export default function Privacy() {
 
               <div>
                 <h2 className="font-serif text-2xl text-[#1D5536] mb-4">8. Who we share your information with</h2>
-                <p className="text-gray-600">
-                  We only share personal data where necessary and appropriate. This may include: providers who support our website, forms, communications and scheduling, including Calendly for appointment booking; IT, hosting and email service providers; professional advisers where necessary; regulators, authorities or law enforcement where required by law. We do not sell your personal data.
+                <p className="text-gray-600 mb-3">
+                  We only share personal data where necessary and appropriate. This may include:
+                </p>
+                <ul className="list-disc pl-6 space-y-1 text-gray-600">
+                  <li>Providers who support our website, forms, communications and scheduling, including Calendly for appointment booking</li>
+                  <li>IT, hosting and email service providers</li>
+                  <li>Professional advisers where necessary</li>
+                  <li>Regulators, authorities or law enforcement where required by law</li>
+                </ul>
+                <p className="text-gray-600 mt-3">
+                  We do not sell your personal data.
                 </p>
               </div>
 
@@ -126,8 +166,20 @@ export default function Privacy() {
 
               <div>
                 <h2 className="font-serif text-2xl text-[#1D5536] mb-4">11. Your rights</h2>
-                <p className="text-gray-600">
-                  Depending on the circumstances, you may have the right to: request access to your personal data; request correction of inaccurate personal data; request erasure of your personal data; request restriction of processing; object to processing; request transfer of certain personal data; withdraw consent where consent is relied upon. To exercise any of these rights, please email{" "}
+                <p className="text-gray-600 mb-3">
+                  Depending on the circumstances, you may have the right to:
+                </p>
+                <ul className="list-disc pl-6 space-y-1 text-gray-600">
+                  <li>Request access to your personal data</li>
+                  <li>Request correction of inaccurate personal data</li>
+                  <li>Request erasure of your personal data</li>
+                  <li>Request restriction of processing</li>
+                  <li>Object to processing</li>
+                  <li>Request transfer of certain personal data</li>
+                  <li>Withdraw consent where consent is relied upon</li>
+                </ul>
+                <p className="text-gray-600 mt-3">
+                  To exercise any of these rights, please email{" "}
                   <a href="mailto:team@thrivedoctor.health" className="text-[#1D5536] underline hover:text-[#C9A96E] transition-colors" data-testid="link-privacy-email-rights">team@thrivedoctor.health</a>.
                   {" "}You also have the right to complain to the Information Commissioner's Office.
                 </p>

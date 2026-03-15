@@ -54,10 +54,14 @@ export default function Terms() {
             <div className="space-y-10">
               <div>
                 <h2 className="font-serif text-2xl text-[#1D5536] mb-4">1. About us</h2>
-                <p className="text-gray-600">
-                  This website is operated by Thrive Doctor Limited. Company number: 15725921 Registered office: Collingham House, 6-12 Gladstone Road, Wimbledon, London, United Kingdom, SW19 1QT Email:{" "}
-                  <a href="mailto:team@thrivedoctor.health" className="text-[#1D5536] underline hover:text-[#C9A96E] transition-colors" data-testid="link-terms-email-about">team@thrivedoctor.health</a>
+                <p className="text-gray-600 mb-3">
+                  This website is operated by Thrive Doctor Limited.
                 </p>
+                <div className="text-gray-600 space-y-1">
+                  <p><span className="font-semibold text-[#1A1A1A]">Company number:</span> 15725921</p>
+                  <p><span className="font-semibold text-[#1A1A1A]">Registered office:</span> Collingham House, 6-12 Gladstone Road, Wimbledon, London, United Kingdom, SW19 1QT</p>
+                  <p><span className="font-semibold text-[#1A1A1A]">Email:</span>{" "}<a href="mailto:team@thrivedoctor.health" className="text-[#1D5536] underline hover:text-[#C9A96E] transition-colors" data-testid="link-terms-email-about">team@thrivedoctor.health</a></p>
+                </div>
               </div>
 
               <div>

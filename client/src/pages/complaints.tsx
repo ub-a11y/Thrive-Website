@@ -61,17 +61,32 @@ export default function Complaints() {
 
               <div>
                 <h2 className="font-serif text-2xl text-[#1D5536] mb-4">2. How to make a complaint</h2>
-                <p className="text-gray-600">
+                <p className="text-gray-600 mb-3">
                   To make a complaint, please contact us by email at:{" "}
                   <a href="mailto:team@thrivedoctor.health" className="text-[#1D5536] underline hover:text-[#C9A96E] transition-colors" data-testid="link-complaints-email-submit">team@thrivedoctor.health</a>.
-                  {" "}Please include: your name; your contact details; a clear description of your complaint; any relevant dates or supporting information.
                 </p>
+                <p className="text-gray-600 mb-3">Please include:</p>
+                <ul className="list-disc pl-6 space-y-1 text-gray-600">
+                  <li>Your name</li>
+                  <li>Your contact details</li>
+                  <li>A clear description of your complaint</li>
+                  <li>Any relevant dates or supporting information</li>
+                </ul>
               </div>
 
               <div>
                 <h2 className="font-serif text-2xl text-[#1D5536] mb-4">3. What happens next</h2>
-                <p className="text-gray-600">
-                  We aim to: acknowledge your complaint promptly; review the issues raised fairly and objectively; investigate where appropriate; respond as clearly and helpfully as possible. Where we need more time to investigate properly, we will let you know.
+                <p className="text-gray-600 mb-3">
+                  We aim to:
+                </p>
+                <ul className="list-disc pl-6 space-y-1 text-gray-600">
+                  <li>Acknowledge your complaint promptly</li>
+                  <li>Review the issues raised fairly and objectively</li>
+                  <li>Investigate where appropriate</li>
+                  <li>Respond as clearly and helpfully as possible</li>
+                </ul>
+                <p className="text-gray-600 mt-3">
+                  Where we need more time to investigate properly, we will let you know.
                 </p>
               </div>
 
