@@ -34,7 +34,7 @@ import russellThumb from "@assets/Russell_thumbnail_1773496064940.jpg";
 import jackieThumb from "@assets/JACKIE_THUMBNAIL_1773496064943.jpg";
 import olympianThumb from "@assets/OLYMPIAN_THUMBNAIL_1773496064943.jpg";
 import vivoLogo from "@assets/vivobarefoot_horizontal_logo_1773588259973.png";
-import sunlightenLogo from "@assets/Sunlighten_1773496064944.png";
+import sunlightenLogo from "@assets/Sunlighten_1773588979381.png";
 import eleyLogo from "@assets/Eley_Fitness_1773496064944.png";
 import exclusiveLogo from "@assets/exclusive_fitness_1773496064944.png";
 import clubKingswoodLogo from "@assets/club_kingswood_logo_1773496064944.png";
@@ -729,11 +729,11 @@ export default function Home() {
             <p className="font-heading text-[11px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] text-gray-500 text-center">
               Trusted by leading fitness and wellness partners
             </p>
-            <div className="flex flex-nowrap items-center gap-4 sm:gap-6 md:gap-10 w-full">
+            <div className="flex flex-nowrap justify-center items-center gap-2 sm:gap-6 md:gap-14 w-full">
               {partnerLogos.map((partner, i) => (
                 <div
                   key={i}
-                  className="flex-1 flex items-center justify-center grayscale opacity-55 hover:opacity-75 transition-all cursor-default"
+                  className="h-11 sm:h-12 md:h-14 min-w-0 flex items-center justify-center grayscale opacity-55 hover:opacity-75 transition-all cursor-default"
                   data-testid={`img-partner-logo-${i}`}
                 >
                   <img
