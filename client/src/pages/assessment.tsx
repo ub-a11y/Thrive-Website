@@ -1,144 +1,156 @@
 import { useState, useCallback, useEffect } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ArrowLeft, CheckCircle, Loader2, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowLeft, CheckCircle, Loader2 } from "lucide-react";
 import { Link } from "wouter";
 import { Layout } from "@/components/layout";
 import { PageHead } from "@/components/page-head";
 import type { InsertAssessment } from "@shared/schema";
+import logoImg from "@assets/naked_logo_optimized.webp";
 
 const SECTIONS = [
-  { title: "Personal Details", subtitle: "Let's start with the basics" },
-  { title: "Medical History", subtitle: "Help us understand your health background" },
-  { title: "Lifestyle & Routine", subtitle: "Tell us about your daily habits" },
-  { title: "Mental Fitness", subtitle: "Your emotional wellbeing matters" },
-  { title: "Substance Use", subtitle: "Confidential and judgement-free" },
-  { title: "Additional Questions", subtitle: "A few more things we'd like to know" },
-  { title: "Consent & Preferences", subtitle: "Almost there" },
+  { title: "Contact Details", subtitle: "Let's start with the basics" },
+  { title: "Main Reason for Enquiring", subtitle: "Tell us what matters most to you" },
+  { title: "Basic Medical Context", subtitle: "Help us understand your health background" },
+  { title: "Lifestyle Snapshot", subtitle: "A quick look at your daily habits" },
+  { title: "Readiness", subtitle: "Understanding where you are right now" },
 ];
 
-const TOTAL_STEPS = SECTIONS.length + 1;
+const TOTAL_STEPS = SECTIONS.length;
+
+const INTRO_TEXT = "Your answers will be reviewed by a doctor, not support staff. This assessment takes 2–3 minutes and helps us understand your priorities and recommend the most appropriate next step.";
 
 type FormData = {
   fullName: string;
+  email: string;
   phone: string;
-  dateOfBirth: string;
-  diagnosedConditions: string;
-  diagnosedConditionsDetails: string;
-  currentMedications: string;
-  currentMedicationsDetails: string;
-  previousSurgeries: string;
-  previousSurgeriesDetails: string;
-  familyHistory: string;
-  familyHistoryDetails: string;
-  allergies: string;
-  allergiesDetails: string;
-  exerciseRoutine: string;
-  dietDescription: string;
-  stressManagement: string;
-  sleepHours: string;
-  stressFrequency: string;
-  anxietyFrequency: string;
-  mentalHealthSupport: string;
-  mentalHealthSupportDetails: string;
-  smokingStatus: string;
-  smokingDetails: string;
-  recreationalDrugs: string;
-  recreationalDrugsDetails: string;
-  alcoholConsumption: string;
-  alcoholUnits: string;
-  healthGoals: string;
-  pastProgrammes: string;
-  healthSatisfaction: string;
-  gdprConsent: string;
-  accessibilityNeeds: string;
-  accessibilityNeedsDetails: string;
-  additionalComments: string;
+  ageRange: string;
+  helpWith: string[];
+  successOutcome: string;
+  diagnosedConditions: string[];
+  prescriptionMedication: string;
+  medicationsList: string;
+  lifestyleStatement: string;
+  sleepQuality: string;
+  weeklyActivity: string;
+  supportType: string;
+  readiness: string;
+  doctorNotes: string;
 };
 
 const initialFormData: FormData = {
   fullName: "",
+  email: "",
   phone: "",
-  dateOfBirth: "",
-  diagnosedConditions: "",
-  diagnosedConditionsDetails: "",
-  currentMedications: "",
-  currentMedicationsDetails: "",
-  previousSurgeries: "",
-  previousSurgeriesDetails: "",
-  familyHistory: "",
-  familyHistoryDetails: "",
-  allergies: "",
-  allergiesDetails: "",
-  exerciseRoutine: "",
-  dietDescription: "",
-  stressManagement: "",
-  sleepHours: "",
-  stressFrequency: "",
-  anxietyFrequency: "",
-  mentalHealthSupport: "",
-  mentalHealthSupportDetails: "",
-  smokingStatus: "",
-  smokingDetails: "",
-  recreationalDrugs: "",
-  recreationalDrugsDetails: "",
-  alcoholConsumption: "",
-  alcoholUnits: "",
-  healthGoals: "",
-  pastProgrammes: "",
-  healthSatisfaction: "",
-  gdprConsent: "",
-  accessibilityNeeds: "",
-  accessibilityNeedsDetails: "",
-  additionalComments: "",
+  ageRange: "",
+  helpWith: [],
+  successOutcome: "",
+  diagnosedConditions: [],
+  prescriptionMedication: "",
+  medicationsList: "",
+  lifestyleStatement: "",
+  sleepQuality: "",
+  weeklyActivity: "",
+  supportType: "",
+  readiness: "",
+  doctorNotes: "",
 };
 
-const REQUIRED_BY_STEP: Record<number, (keyof FormData)[]> = {
-  0: ["fullName", "phone", "dateOfBirth"],
-  1: ["diagnosedConditions", "currentMedications", "previousSurgeries", "familyHistory", "allergies"],
-  2: ["exerciseRoutine", "dietDescription", "stressManagement", "sleepHours"],
-  3: ["stressFrequency", "anxietyFrequency", "mentalHealthSupport"],
-  4: ["smokingStatus", "recreationalDrugs", "alcoholConsumption"],
-  5: ["healthGoals", "pastProgrammes", "healthSatisfaction"],
-  6: ["gdprConsent", "accessibilityNeeds"],
-};
+const HELP_WITH_OPTIONS = [
+  "Energy",
+  "Weight/body composition",
+  "Blood sugar/metabolic health",
+  "Sleep",
+  "Stress/mood",
+  "Fitness/performance",
+  "Healthy ageing/longevity",
+  "Reducing medication reliance",
+  "General optimisation",
+];
 
-const CONDITIONAL_REQUIRED: Record<string, { parent: keyof FormData; trigger: string; }> = {
-  diagnosedConditionsDetails: { parent: "diagnosedConditions", trigger: "Yes" },
-  currentMedicationsDetails: { parent: "currentMedications", trigger: "Yes" },
-  previousSurgeriesDetails: { parent: "previousSurgeries", trigger: "Yes" },
-  familyHistoryDetails: { parent: "familyHistory", trigger: "Yes" },
-  allergiesDetails: { parent: "allergies", trigger: "Yes" },
-  mentalHealthSupportDetails: { parent: "mentalHealthSupport", trigger: "Yes" },
-  smokingDetails: { parent: "smokingStatus", trigger: "Yes" },
-  recreationalDrugsDetails: { parent: "recreationalDrugs", trigger: "Yes" },
-  alcoholUnits: { parent: "alcoholConsumption", trigger: "Yes" },
-  accessibilityNeedsDetails: { parent: "accessibilityNeeds", trigger: "Yes" },
-};
+const DIAGNOSED_CONDITIONS_OPTIONS = [
+  "Prediabetes or type 2 diabetes",
+  "High blood pressure",
+  "High cholesterol",
+  "Heart disease",
+  "Fatty liver",
+  "Thyroid issues",
+  "Anxiety/depression",
+  "None of these",
+  "Other",
+];
+
+const AGE_RANGE_OPTIONS = [
+  { label: "25–34", value: "25-34" },
+  { label: "35–44", value: "35-44" },
+  { label: "45–54", value: "45-54" },
+  { label: "55–64", value: "55-64" },
+  { label: "65+", value: "65+" },
+];
+
+const LIFESTYLE_OPTIONS = [
+  "I'm fairly sedentary and my diet could be better",
+  "I'm moderately active and eat reasonably well",
+  "I'm active and health-conscious but want to optimise further",
+  "I already follow a structured health or fitness routine",
+];
+
+const SLEEP_OPTIONS = [
+  { label: "Poor", value: "Poor" },
+  { label: "Average", value: "Average" },
+  { label: "Good", value: "Good" },
+];
+
+const ACTIVITY_OPTIONS = [
+  "Mostly sedentary (little or no exercise)",
+  "Light activity (1–2 times per week)",
+  "Moderately active (3–4 times per week)",
+  "Very active (5+ times per week)",
+];
+
+const SUPPORT_TYPE_OPTIONS = [
+  "Medical guidance and diagnostics",
+  "Lifestyle and nutrition coaching",
+  "A structured programme with accountability",
+  "I'm not sure yet — I'd like advice",
+];
+
+const READINESS_OPTIONS = [
+  "I'm ready to start now",
+  "I'm exploring options and want to learn more",
+  "I need convincing — I'm cautious but curious",
+  "I'm enquiring for someone else",
+];
 
 function validateStep(step: number, data: FormData): Record<string, string> {
   const errors: Record<string, string> = {};
-  const required = REQUIRED_BY_STEP[step] || [];
 
-  for (const field of required) {
-    if (!data[field] || data[field].trim() === "") {
-      errors[field] = "This field is required";
-    }
-  }
-
-  if (step === 6 && data.gdprConsent === "No") {
-    errors.gdprConsent = "You must consent to data processing to submit this assessment";
-  }
-
-  for (const [condField, config] of Object.entries(CONDITIONAL_REQUIRED)) {
-    const parentStep = Object.entries(REQUIRED_BY_STEP).find(([, fields]) =>
-      fields.includes(config.parent)
-    );
-    if (parentStep && parseInt(parentStep[0]) === step) {
-      if (data[config.parent] === config.trigger && (!data[condField as keyof FormData] || data[condField as keyof FormData].trim() === "")) {
-        errors[condField] = "Please provide details";
-      }
-    }
+  switch (step) {
+    case 0:
+      if (!data.fullName.trim()) errors.fullName = "Full name is required";
+      if (!data.email.trim()) errors.email = "Email address is required";
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.email = "Please enter a valid email address";
+      if (!data.phone.trim()) errors.phone = "Phone number is required";
+      if (!data.ageRange) errors.ageRange = "Please select your age range";
+      break;
+    case 1:
+      if (data.helpWith.length === 0) errors.helpWith = "Please select at least one option";
+      if (!data.successOutcome.trim()) errors.successOutcome = "This field is required";
+      break;
+    case 2:
+      if (data.diagnosedConditions.length === 0) errors.diagnosedConditions = "Please select at least one option";
+      if (!data.prescriptionMedication) errors.prescriptionMedication = "This field is required";
+      if (data.prescriptionMedication === "Yes" && !data.medicationsList.trim()) errors.medicationsList = "Please list your main medications";
+      break;
+    case 3:
+      if (!data.lifestyleStatement) errors.lifestyleStatement = "Please select an option";
+      if (!data.sleepQuality) errors.sleepQuality = "Please select an option";
+      if (!data.weeklyActivity) errors.weeklyActivity = "Please select an option";
+      break;
+    case 4:
+      if (!data.supportType) errors.supportType = "Please select an option";
+      if (!data.readiness) errors.readiness = "Please select an option";
+      break;
   }
 
   return errors;
@@ -175,29 +187,38 @@ function RadioCards({ name, value, options, onChange, error }: {
   );
 }
 
-function FrequencyScale({ name, value, onChange, error }: {
+function SingleChoiceList({ name, value, options, onChange, error }: {
   name: string;
   value: string;
+  options: string[];
   onChange: (name: string, value: string) => void;
   error?: string;
 }) {
-  const options = ["Never", "Rarely", "Sometimes", "Often", "Very Often"];
   return (
     <div>
-      <div className="flex flex-wrap gap-2">
+      <div className="space-y-2">
         {options.map((opt) => (
           <button
             key={opt}
             type="button"
             onClick={() => onChange(name, opt)}
-            className={`px-4 py-2.5 border text-sm transition-all duration-300 font-light ${
+            className={`w-full flex items-center gap-4 px-5 py-3.5 border transition-all duration-300 text-left ${
               value === opt
-                ? "border-[#1D5536] bg-[#1D5536] text-[#F9F8F6]"
-                : "border-gray-200 bg-white text-[#1A1A1A] hover:border-[#1D5536]/40"
+                ? "border-[#1D5536] bg-[#1D5536]/5"
+                : "border-gray-200 bg-white hover:border-[#1D5536]/40"
             }`}
-            data-testid={`scale-${name}-${opt.toLowerCase().replace(/\s+/g, '-')}`}
+            data-testid={`choice-${name}-${opt.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '')}`}
           >
-            {opt}
+            <span className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${
+              value === opt
+                ? "border-[#1D5536] bg-[#1D5536]"
+                : "border-gray-300"
+            }`}>
+              {value === opt && <span className="w-2 h-2 rounded-full bg-white" />}
+            </span>
+            <span className={`text-sm font-light ${value === opt ? "text-[#1D5536] font-normal" : "text-[#1A1A1A]"}`}>
+              {opt}
+            </span>
           </button>
         ))}
       </div>
@@ -206,45 +227,56 @@ function FrequencyScale({ name, value, onChange, error }: {
   );
 }
 
-function SatisfactionScale({ value, onChange, error }: {
-  value: string;
-  onChange: (name: string, value: string) => void;
+function CheckboxGroup({ name, values, options, onChange, error }: {
+  name: string;
+  values: string[];
+  options: string[];
+  onChange: (name: string, values: string[]) => void;
   error?: string;
 }) {
-  const labels = [
-    { value: "1", label: "Not at all satisfied" },
-    { value: "2", label: "Slightly satisfied" },
-    { value: "3", label: "Moderately satisfied" },
-    { value: "4", label: "Very satisfied" },
-    { value: "5", label: "Extremely satisfied" },
-  ];
+  const toggle = (opt: string) => {
+    if (opt === "None of these") {
+      onChange(name, values.includes(opt) ? [] : [opt]);
+      return;
+    }
+    const filtered = values.filter(v => v !== "None of these");
+    if (filtered.includes(opt)) {
+      onChange(name, filtered.filter(v => v !== opt));
+    } else {
+      onChange(name, [...filtered, opt]);
+    }
+  };
+
   return (
     <div>
-      <div className="space-y-2">
-        {labels.map((item) => (
-          <button
-            key={item.value}
-            type="button"
-            onClick={() => onChange("healthSatisfaction", item.value)}
-            className={`w-full flex items-center gap-4 px-5 py-3.5 border transition-all duration-300 text-left ${
-              value === item.value
-                ? "border-[#1D5536] bg-[#1D5536]/5"
-                : "border-gray-200 bg-white hover:border-[#1D5536]/40"
-            }`}
-            data-testid={`satisfaction-${item.value}`}
-          >
-            <span className={`w-8 h-8 rounded-full border-2 flex items-center justify-center text-sm font-serif transition-all ${
-              value === item.value
-                ? "border-[#1D5536] bg-[#1D5536] text-white"
-                : "border-gray-300 text-gray-400"
-            }`}>
-              {item.value}
-            </span>
-            <span className={`text-sm font-light ${value === item.value ? "text-[#1D5536] font-normal" : "text-[#1A1A1A]"}`}>
-              {item.label}
-            </span>
-          </button>
-        ))}
+      <div className="flex flex-wrap gap-3">
+        {options.map((opt) => {
+          const isSelected = values.includes(opt);
+          return (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => toggle(opt)}
+              className={`px-5 py-3 border transition-all duration-300 text-sm font-light flex items-center gap-2 ${
+                isSelected
+                  ? "border-[#1D5536] bg-[#1D5536] text-[#F9F8F6]"
+                  : "border-gray-200 bg-white text-[#1A1A1A] hover:border-[#1D5536]/40"
+              }`}
+              data-testid={`checkbox-${name}-${opt.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '')}`}
+            >
+              <span className={`w-4 h-4 border flex items-center justify-center transition-all ${
+                isSelected ? "border-white bg-white/20" : "border-gray-300"
+              }`}>
+                {isSelected && (
+                  <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                )}
+              </span>
+              {opt}
+            </button>
+          );
+        })}
       </div>
       {error && <p className="text-xs text-red-500 mt-2" role="alert">{error}</p>}
     </div>
@@ -368,10 +400,8 @@ export default function AssessmentPage() {
   const handleRadioChange = useCallback((name: string, value: string) => {
     setFormData((prev) => {
       const updates: Partial<FormData> = { [name]: value };
-      for (const [childField, config] of Object.entries(CONDITIONAL_REQUIRED)) {
-        if (config.parent === name && value !== config.trigger) {
-          updates[childField as keyof FormData] = "";
-        }
+      if (name === "prescriptionMedication" && value !== "Yes") {
+        updates.medicationsList = "";
       }
       return { ...prev, ...updates };
     });
@@ -384,13 +414,22 @@ export default function AssessmentPage() {
     }
   }, [errors]);
 
+  const handleCheckboxChange = useCallback((name: string, values: string[]) => {
+    setFormData((prev) => ({ ...prev, [name]: values }));
+    if (errors[name]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
+  }, [errors]);
+
   const goNext = () => {
-    if (currentStep < SECTIONS.length) {
-      const stepErrors = validateStep(currentStep, formData);
-      if (Object.keys(stepErrors).length > 0) {
-        setErrors(stepErrors);
-        return;
-      }
+    const stepErrors = validateStep(currentStep, formData);
+    if (Object.keys(stepErrors).length > 0) {
+      setErrors(stepErrors);
+      return;
     }
     setErrors({});
     setDirection(1);
@@ -406,18 +445,33 @@ export default function AssessmentPage() {
   };
 
   const handleSubmit = () => {
-    const cleanedData: Partial<FormData> = {};
-    Object.entries(CONDITIONAL_REQUIRED).forEach(([field, config]) => {
-      if (formData[config.parent] !== config.trigger) {
-        cleanedData[field as keyof FormData] = undefined;
-      }
-    });
-    const submissionData: InsertAssessment = { ...formData, ...cleanedData };
+    const stepErrors = validateStep(currentStep, formData);
+    if (Object.keys(stepErrors).length > 0) {
+      setErrors(stepErrors);
+      return;
+    }
+
+    const submissionData: InsertAssessment = {
+      fullName: formData.fullName,
+      email: formData.email,
+      phone: formData.phone,
+      ageRange: formData.ageRange,
+      helpWith: formData.helpWith.join(", "),
+      successOutcome: formData.successOutcome,
+      diagnosedConditions: formData.diagnosedConditions.join(", "),
+      prescriptionMedication: formData.prescriptionMedication,
+      medicationsList: formData.prescriptionMedication === "Yes" ? formData.medicationsList : undefined,
+      lifestyleStatement: formData.lifestyleStatement,
+      sleepQuality: formData.sleepQuality,
+      weeklyActivity: formData.weeklyActivity,
+      supportType: formData.supportType,
+      readiness: formData.readiness,
+      doctorNotes: formData.doctorNotes.trim() || undefined,
+    };
     mutation.mutate(submissionData);
   };
 
-  const isReviewStep = currentStep === SECTIONS.length;
-
+  const isLastStep = currentStep === TOTAL_STEPS - 1;
   const progressPercent = ((currentStep + 1) / TOTAL_STEPS) * 100;
 
   useEffect(() => {
@@ -428,8 +482,8 @@ export default function AssessmentPage() {
     return (
       <Layout>
         <PageHead
-          title="Longevity Health Assessment"
-          description="Complete your confidential health assessment for Thrive Doctor. Covers medical history, lifestyle, mental fitness, and health goals to build your personalised longevity plan."
+          title="Assessment Submitted"
+          description="Thank you for completing the Thrive Doctor health assessment."
         />
         <div className="pt-40 pb-32 px-6 bg-[#F9F8F6] flex items-center justify-center">
           <motion.div
@@ -441,10 +495,10 @@ export default function AssessmentPage() {
               <CheckCircle className="text-[#C9A96E]" size={40} />
             </div>
             <h1 className="font-serif text-4xl text-[#1A1A1A] mb-4" data-testid="text-assessment-success">
-              Assessment Submitted
+              Thank You
             </h1>
             <p className="text-gray-600 font-light leading-relaxed mb-10" data-testid="text-success-message">
-              Thank you for completing the Thrive Doctor Health Assessment. Our medical team will review your responses and be in touch to discuss your personalised longevity plan.
+              Your assessment has been submitted. A doctor from the Thrive team will review your answers and be in touch to discuss your recommended next step.
             </p>
             <Link
               href="/"
@@ -468,8 +522,8 @@ export default function AssessmentPage() {
   return (
     <Layout>
       <PageHead
-        title="Longevity Health Assessment"
-        description="Complete your confidential health assessment for Thrive Doctor. Covers medical history, lifestyle, mental fitness, and health goals to build your personalised longevity plan."
+        title="Health Assessment"
+        description="Complete a short health assessment reviewed by a Thrive Doctor. Takes 2–3 minutes."
       />
       <div className="pt-28">
         <div className="sticky top-[72px] z-40 bg-[#F9F8F6]/95 backdrop-blur-md">
@@ -488,17 +542,28 @@ export default function AssessmentPage() {
 
       <div className="pt-8 pb-16 px-6">
         <div className="container mx-auto max-w-2xl">
-          <div className="mb-8">
+          <div className="mb-6">
+            <Link href="/" className="inline-block mb-6" data-testid="link-assessment-logo">
+              <img src={logoImg} alt="Thrive Doctor" className="h-12 w-12 object-contain" />
+            </Link>
             <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] mb-2" data-testid="text-step-indicator">
-              {isReviewStep ? "Review" : `Step ${currentStep + 1} of ${SECTIONS.length}`}
+              Step {currentStep + 1} of {TOTAL_STEPS}
             </p>
             <h1 className="font-serif text-3xl md:text-4xl text-[#1A1A1A]" data-testid="text-section-title">
-              {isReviewStep ? "Review Your Answers" : SECTIONS[currentStep].title}
+              {SECTIONS[currentStep].title}
             </h1>
             <p className="text-gray-500 font-light mt-2" data-testid="text-section-subtitle">
-              {isReviewStep ? "Please check everything looks correct before submitting" : SECTIONS[currentStep].subtitle}
+              {SECTIONS[currentStep].subtitle}
             </p>
           </div>
+
+          {currentStep === 0 && (
+            <div className="mb-10 p-6 bg-[#1D5536]/5 border border-[#1D5536]/10">
+              <p className="text-sm text-[#1A1A1A] font-light leading-relaxed" data-testid="text-intro-message">
+                {INTRO_TEXT}
+              </p>
+            </div>
+          )}
 
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
@@ -511,28 +576,19 @@ export default function AssessmentPage() {
               transition={{ duration: 0.3, ease: "easeInOut" }}
             >
               {currentStep === 0 && (
-                <StepPersonalDetails data={formData} errors={errors} onChange={handleInputChange} />
+                <StepContactDetails data={formData} errors={errors} onChange={handleInputChange} onRadioChange={handleRadioChange} />
               )}
               {currentStep === 1 && (
-                <StepMedicalHistory data={formData} errors={errors} onChange={handleInputChange} onRadioChange={handleRadioChange} />
+                <StepMainReason data={formData} errors={errors} onChange={handleInputChange} onCheckboxChange={handleCheckboxChange} />
               )}
               {currentStep === 2 && (
-                <StepLifestyle data={formData} errors={errors} onChange={handleInputChange} onRadioChange={handleRadioChange} />
+                <StepMedicalContext data={formData} errors={errors} onChange={handleInputChange} onRadioChange={handleRadioChange} onCheckboxChange={handleCheckboxChange} />
               )}
               {currentStep === 3 && (
-                <StepMentalFitness data={formData} errors={errors} onChange={handleInputChange} onRadioChange={handleRadioChange} />
+                <StepLifestyle data={formData} errors={errors} onRadioChange={handleRadioChange} />
               )}
               {currentStep === 4 && (
-                <StepSubstanceUse data={formData} errors={errors} onChange={handleInputChange} onRadioChange={handleRadioChange} />
-              )}
-              {currentStep === 5 && (
-                <StepAdditionalQuestions data={formData} errors={errors} onChange={handleInputChange} onRadioChange={handleRadioChange} />
-              )}
-              {currentStep === 6 && (
-                <StepConsent data={formData} errors={errors} onChange={handleInputChange} onRadioChange={handleRadioChange} />
-              )}
-              {isReviewStep && (
-                <ReviewStep data={formData} onEditStep={(step) => { setDirection(-1); setCurrentStep(step); }} />
+                <StepReadiness data={formData} errors={errors} onChange={handleInputChange} onRadioChange={handleRadioChange} />
               )}
             </motion.div>
           </AnimatePresence>
@@ -557,7 +613,7 @@ export default function AssessmentPage() {
               <div />
             )}
 
-            {isReviewStep ? (
+            {isLastStep ? (
               <button
                 type="button"
                 onClick={handleSubmit}
@@ -595,242 +651,96 @@ export default function AssessmentPage() {
 type StepProps = {
   data: FormData;
   errors: Record<string, string>;
-  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   onRadioChange?: (name: string, value: string) => void;
+  onCheckboxChange?: (name: string, values: string[]) => void;
 };
 
-function StepPersonalDetails({ data, errors, onChange }: StepProps) {
+function StepContactDetails({ data, errors, onChange, onRadioChange }: StepProps) {
   return (
     <div className="space-y-8">
-      <TextInput label="Full Name" name="fullName" value={data.fullName} onChange={onChange} error={errors.fullName} placeholder="Dr. Jane Smith" />
-      <TextInput label="Phone Number" name="phone" value={data.phone} onChange={onChange} error={errors.phone} placeholder="+44 20 1234 5678" type="tel" />
-      <TextInput label="Date of Birth" name="dateOfBirth" value={data.dateOfBirth} onChange={onChange} error={errors.dateOfBirth} type="date" />
-    </div>
-  );
-}
-
-function YesNoQuestion({ label, name, value, detailsName, detailsValue, detailsPlaceholder, errors, onRadioChange, onChange }: {
-  label: string;
-  name: string;
-  value: string;
-  detailsName: string;
-  detailsValue: string;
-  detailsPlaceholder: string;
-  errors: Record<string, string>;
-  onRadioChange: (name: string, value: string) => void;
-  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
-}) {
-  return (
-    <div className="space-y-3">
-      <p className="text-sm text-[#1A1A1A] font-light">
-        {label} <span className="text-[#C9A96E]">*</span>
-      </p>
-      <RadioCards
-        name={name}
-        value={value}
-        options={[{ label: "Yes", value: "Yes" }, { label: "No", value: "No" }]}
-        onChange={onRadioChange}
-        error={errors[name]}
-      />
-      <ConditionalField show={value === "Yes"}>
-        <TextArea
-          label="If yes, please provide details"
-          name={detailsName}
-          value={detailsValue}
-          onChange={onChange}
-          error={errors[detailsName]}
-          placeholder={detailsPlaceholder}
-        />
-      </ConditionalField>
-    </div>
-  );
-}
-
-function StepMedicalHistory({ data, errors, onChange, onRadioChange }: StepProps) {
-  return (
-    <div className="space-y-10">
-      <YesNoQuestion
-        label="Have you been diagnosed with any medical conditions?"
-        name="diagnosedConditions"
-        value={data.diagnosedConditions}
-        detailsName="diagnosedConditionsDetails"
-        detailsValue={data.diagnosedConditionsDetails}
-        detailsPlaceholder="Please list your diagnosed conditions..."
-        errors={errors}
-        onRadioChange={onRadioChange!}
-        onChange={onChange}
-      />
-      <YesNoQuestion
-        label="Are you currently taking any medications or supplements?"
-        name="currentMedications"
-        value={data.currentMedications}
-        detailsName="currentMedicationsDetails"
-        detailsValue={data.currentMedicationsDetails}
-        detailsPlaceholder="Please list your current medications and supplements..."
-        errors={errors}
-        onRadioChange={onRadioChange!}
-        onChange={onChange}
-      />
-      <YesNoQuestion
-        label="Have you had any previous surgeries or hospitalisations?"
-        name="previousSurgeries"
-        value={data.previousSurgeries}
-        detailsName="previousSurgeriesDetails"
-        detailsValue={data.previousSurgeriesDetails}
-        detailsPlaceholder="Please describe your surgical history..."
-        errors={errors}
-        onRadioChange={onRadioChange!}
-        onChange={onChange}
-      />
-      <YesNoQuestion
-        label="Is there a history of chronic illness in your family?"
-        name="familyHistory"
-        value={data.familyHistory}
-        detailsName="familyHistoryDetails"
-        detailsValue={data.familyHistoryDetails}
-        detailsPlaceholder="Please describe any family health history..."
-        errors={errors}
-        onRadioChange={onRadioChange!}
-        onChange={onChange}
-      />
-      <YesNoQuestion
-        label="Do you have any known allergies?"
-        name="allergies"
-        value={data.allergies}
-        detailsName="allergiesDetails"
-        detailsValue={data.allergiesDetails}
-        detailsPlaceholder="Please list your known allergies..."
-        errors={errors}
-        onRadioChange={onRadioChange!}
-        onChange={onChange}
-      />
-    </div>
-  );
-}
-
-function StepLifestyle({ data, errors, onChange, onRadioChange }: StepProps) {
-  return (
-    <div className="space-y-10">
-      <TextArea
-        label="Describe your current exercise routine"
-        name="exerciseRoutine"
-        value={data.exerciseRoutine}
-        onChange={onChange}
-        error={errors.exerciseRoutine}
-        placeholder="e.g. I run 3 times a week, do yoga on weekends..."
-      />
-      <TextArea
-        label="Describe your typical daily diet"
-        name="dietDescription"
-        value={data.dietDescription}
-        onChange={onChange}
-        error={errors.dietDescription}
-        placeholder="e.g. Mostly plant-based with occasional fish, I avoid dairy..."
-      />
-      <TextArea
-        label="How do you manage stress in your daily life?"
-        name="stressManagement"
-        value={data.stressManagement}
-        onChange={onChange}
-        error={errors.stressManagement}
-        placeholder="e.g. Meditation, walking, journaling..."
-      />
+      <TextInput label="Full Name" name="fullName" value={data.fullName} onChange={onChange!} error={errors.fullName} placeholder="Jane Smith" />
+      <TextInput label="Email Address" name="email" value={data.email} onChange={onChange!} error={errors.email} placeholder="jane@example.com" type="email" />
+      <TextInput label="Phone Number" name="phone" value={data.phone} onChange={onChange!} error={errors.phone} placeholder="+44 20 1234 5678" type="tel" />
       <div className="space-y-3">
         <p className="text-xs font-heading font-bold uppercase tracking-[0.15em] text-[#1A1A1A]/60">
-          On average, how many hours of sleep do you get per night? <span className="text-[#C9A96E]">*</span>
+          Age Range <span className="text-[#C9A96E]">*</span>
         </p>
         <RadioCards
-          name="sleepHours"
-          value={data.sleepHours}
-          options={[
-            { label: "Less than 5", value: "Less than 5" },
-            { label: "5–6", value: "5-6" },
-            { label: "6–7", value: "6-7" },
-            { label: "7–8", value: "7-8" },
-            { label: "8+", value: "8+" },
-          ]}
+          name="ageRange"
+          value={data.ageRange}
+          options={AGE_RANGE_OPTIONS}
           onChange={onRadioChange!}
-          error={errors.sleepHours}
+          error={errors.ageRange}
         />
       </div>
     </div>
   );
 }
 
-function StepMentalFitness({ data, errors, onChange, onRadioChange }: StepProps) {
+function StepMainReason({ data, errors, onChange, onCheckboxChange }: StepProps) {
   return (
     <div className="space-y-10">
       <div className="space-y-3">
         <p className="text-sm text-[#1A1A1A] font-light">
-          How often do you feel stressed? <span className="text-[#C9A96E]">*</span>
+          What would you most like help with? <span className="text-[#C9A96E]">*</span>
         </p>
-        <FrequencyScale name="stressFrequency" value={data.stressFrequency} onChange={onRadioChange!} error={errors.stressFrequency} />
+        <p className="text-xs text-gray-400 font-light">Select all that apply</p>
+        <CheckboxGroup
+          name="helpWith"
+          values={data.helpWith}
+          options={HELP_WITH_OPTIONS}
+          onChange={onCheckboxChange!}
+          error={errors.helpWith}
+        />
       </div>
-      <div className="space-y-3">
-        <p className="text-sm text-[#1A1A1A] font-light">
-          How often do you experience anxiety or low mood? <span className="text-[#C9A96E]">*</span>
-        </p>
-        <FrequencyScale name="anxietyFrequency" value={data.anxietyFrequency} onChange={onRadioChange!} error={errors.anxietyFrequency} />
-      </div>
-      <YesNoQuestion
-        label="Have you ever sought professional mental health support?"
-        name="mentalHealthSupport"
-        value={data.mentalHealthSupport}
-        detailsName="mentalHealthSupportDetails"
-        detailsValue={data.mentalHealthSupportDetails}
-        detailsPlaceholder="Please describe the type of support you received..."
-        errors={errors}
-        onRadioChange={onRadioChange!}
-        onChange={onChange}
+      <TextArea
+        label="What would a successful outcome look like for you over the next 3–6 months?"
+        name="successOutcome"
+        value={data.successOutcome}
+        onChange={onChange!}
+        error={errors.successOutcome}
+        placeholder="Describe what success would look like for you..."
       />
     </div>
   );
 }
 
-function StepSubstanceUse({ data, errors, onChange, onRadioChange }: StepProps) {
+function StepMedicalContext({ data, errors, onChange, onRadioChange, onCheckboxChange }: StepProps) {
   return (
     <div className="space-y-10">
-      <YesNoQuestion
-        label="Do you currently smoke or use tobacco products?"
-        name="smokingStatus"
-        value={data.smokingStatus}
-        detailsName="smokingDetails"
-        detailsValue={data.smokingDetails}
-        detailsPlaceholder="Please provide details (type, frequency)..."
-        errors={errors}
-        onRadioChange={onRadioChange!}
-        onChange={onChange}
-      />
-      <YesNoQuestion
-        label="Do you use any recreational drugs?"
-        name="recreationalDrugs"
-        value={data.recreationalDrugs}
-        detailsName="recreationalDrugsDetails"
-        detailsValue={data.recreationalDrugsDetails}
-        detailsPlaceholder="Please provide details..."
-        errors={errors}
-        onRadioChange={onRadioChange!}
-        onChange={onChange}
-      />
       <div className="space-y-3">
         <p className="text-sm text-[#1A1A1A] font-light">
-          Do you drink alcohol? <span className="text-[#C9A96E]">*</span>
+          Have you been diagnosed with any of the following? <span className="text-[#C9A96E]">*</span>
+        </p>
+        <p className="text-xs text-gray-400 font-light">Select all that apply</p>
+        <CheckboxGroup
+          name="diagnosedConditions"
+          values={data.diagnosedConditions}
+          options={DIAGNOSED_CONDITIONS_OPTIONS}
+          onChange={onCheckboxChange!}
+          error={errors.diagnosedConditions}
+        />
+      </div>
+      <div className="space-y-3">
+        <p className="text-sm text-[#1A1A1A] font-light">
+          Are you currently taking prescription medication? <span className="text-[#C9A96E]">*</span>
         </p>
         <RadioCards
-          name="alcoholConsumption"
-          value={data.alcoholConsumption}
+          name="prescriptionMedication"
+          value={data.prescriptionMedication}
           options={[{ label: "Yes", value: "Yes" }, { label: "No", value: "No" }]}
           onChange={onRadioChange!}
-          error={errors.alcoholConsumption}
+          error={errors.prescriptionMedication}
         />
-        <ConditionalField show={data.alcoholConsumption === "Yes"}>
-          <TextInput
-            label="Approximately how many units per week?"
-            name="alcoholUnits"
-            value={data.alcoholUnits}
-            onChange={onChange}
-            error={errors.alcoholUnits}
-            placeholder="e.g. 10"
+        <ConditionalField show={data.prescriptionMedication === "Yes"}>
+          <TextArea
+            label="Please list the main medications"
+            name="medicationsList"
+            value={data.medicationsList}
+            onChange={onChange!}
+            error={errors.medicationsList}
+            placeholder="List your current medications..."
           />
         </ConditionalField>
       </div>
@@ -838,184 +748,84 @@ function StepSubstanceUse({ data, errors, onChange, onRadioChange }: StepProps) 
   );
 }
 
-function StepAdditionalQuestions({ data, errors, onChange, onRadioChange }: StepProps) {
-  return (
-    <div className="space-y-10">
-      <TextArea
-        label="What are your main health and wellness goals?"
-        name="healthGoals"
-        value={data.healthGoals}
-        onChange={onChange}
-        error={errors.healthGoals}
-        placeholder="e.g. Improve energy levels, optimise sleep, prevent chronic disease..."
-      />
-      <TextArea
-        label="Have you participated in any health or wellness programmes before?"
-        name="pastProgrammes"
-        value={data.pastProgrammes}
-        onChange={onChange}
-        error={errors.pastProgrammes}
-        placeholder="e.g. Weight management programme, meditation retreat..."
-      />
-      <div className="space-y-3">
-        <p className="text-sm text-[#1A1A1A] font-light">
-          On a scale of 1 to 5, how satisfied are you with your current health? <span className="text-[#C9A96E]">*</span>
-        </p>
-        <SatisfactionScale value={data.healthSatisfaction} onChange={onRadioChange!} error={errors.healthSatisfaction} />
-      </div>
-    </div>
-  );
-}
-
-function StepConsent({ data, errors, onChange, onRadioChange }: StepProps) {
+function StepLifestyle({ data, errors, onRadioChange }: StepProps) {
   return (
     <div className="space-y-10">
       <div className="space-y-3">
         <p className="text-sm text-[#1A1A1A] font-light">
-          I consent to Thrive Doctor storing and processing my health data in accordance with GDPR regulations for the purpose of providing personalised health recommendations. <span className="text-[#C9A96E]">*</span>
+          Which statement best describes your current lifestyle? <span className="text-[#C9A96E]">*</span>
         </p>
-        <RadioCards
-          name="gdprConsent"
-          value={data.gdprConsent}
-          options={[
-            { label: "I consent", value: "Yes" },
-            { label: "I do not consent", value: "No" },
-          ]}
+        <SingleChoiceList
+          name="lifestyleStatement"
+          value={data.lifestyleStatement}
+          options={LIFESTYLE_OPTIONS}
           onChange={onRadioChange!}
-          error={errors.gdprConsent}
+          error={errors.lifestyleStatement}
         />
       </div>
-      <YesNoQuestion
-        label="Do you have any accessibility needs we should be aware of?"
-        name="accessibilityNeeds"
-        value={data.accessibilityNeeds}
-        detailsName="accessibilityNeedsDetails"
-        detailsValue={data.accessibilityNeedsDetails}
-        detailsPlaceholder="Please describe your accessibility requirements..."
-        errors={errors}
-        onRadioChange={onRadioChange!}
-        onChange={onChange}
-      />
-      <TextArea
-        label="Is there anything else you'd like us to know?"
-        name="additionalComments"
-        value={data.additionalComments}
-        onChange={onChange}
-        placeholder="Any additional information, concerns, or questions..."
-        required={false}
-      />
+      <div className="space-y-3">
+        <p className="text-sm text-[#1A1A1A] font-light">
+          How would you describe your sleep at the moment? <span className="text-[#C9A96E]">*</span>
+        </p>
+        <RadioCards
+          name="sleepQuality"
+          value={data.sleepQuality}
+          options={SLEEP_OPTIONS}
+          onChange={onRadioChange!}
+          error={errors.sleepQuality}
+        />
+      </div>
+      <div className="space-y-3">
+        <p className="text-sm text-[#1A1A1A] font-light">
+          On average, how active are you each week? <span className="text-[#C9A96E]">*</span>
+        </p>
+        <SingleChoiceList
+          name="weeklyActivity"
+          value={data.weeklyActivity}
+          options={ACTIVITY_OPTIONS}
+          onChange={onRadioChange!}
+          error={errors.weeklyActivity}
+        />
+      </div>
     </div>
   );
 }
 
-function ReviewStep({ data, onEditStep }: { data: FormData; onEditStep: (step: number) => void }) {
-  const satisfactionLabels: Record<string, string> = {
-    "1": "Not at all satisfied",
-    "2": "Slightly satisfied",
-    "3": "Moderately satisfied",
-    "4": "Very satisfied",
-    "5": "Extremely satisfied",
-  };
-
-  const sections = [
-    {
-      title: "Personal Details",
-      step: 0,
-      items: [
-        { label: "Full Name", value: data.fullName },
-        { label: "Phone", value: data.phone },
-        { label: "Date of Birth", value: data.dateOfBirth },
-      ],
-    },
-    {
-      title: "Medical History",
-      step: 1,
-      items: [
-        { label: "Diagnosed conditions", value: data.diagnosedConditions, details: data.diagnosedConditions === "Yes" ? data.diagnosedConditionsDetails : undefined },
-        { label: "Current medications", value: data.currentMedications, details: data.currentMedications === "Yes" ? data.currentMedicationsDetails : undefined },
-        { label: "Previous surgeries", value: data.previousSurgeries, details: data.previousSurgeries === "Yes" ? data.previousSurgeriesDetails : undefined },
-        { label: "Family history", value: data.familyHistory, details: data.familyHistory === "Yes" ? data.familyHistoryDetails : undefined },
-        { label: "Allergies", value: data.allergies, details: data.allergies === "Yes" ? data.allergiesDetails : undefined },
-      ],
-    },
-    {
-      title: "Lifestyle & Routine",
-      step: 2,
-      items: [
-        { label: "Exercise routine", value: data.exerciseRoutine },
-        { label: "Daily diet", value: data.dietDescription },
-        { label: "Stress management", value: data.stressManagement },
-        { label: "Sleep hours", value: data.sleepHours },
-      ],
-    },
-    {
-      title: "Mental Fitness",
-      step: 3,
-      items: [
-        { label: "Stress frequency", value: data.stressFrequency },
-        { label: "Anxiety frequency", value: data.anxietyFrequency },
-        { label: "Mental health support", value: data.mentalHealthSupport, details: data.mentalHealthSupport === "Yes" ? data.mentalHealthSupportDetails : undefined },
-      ],
-    },
-    {
-      title: "Substance Use",
-      step: 4,
-      items: [
-        { label: "Smoking", value: data.smokingStatus, details: data.smokingStatus === "Yes" ? data.smokingDetails : undefined },
-        { label: "Recreational drugs", value: data.recreationalDrugs, details: data.recreationalDrugs === "Yes" ? data.recreationalDrugsDetails : undefined },
-        { label: "Alcohol", value: data.alcoholConsumption, details: data.alcoholConsumption === "Yes" ? `${data.alcoholUnits || "—"} units/week` : undefined },
-      ],
-    },
-    {
-      title: "Additional Questions",
-      step: 5,
-      items: [
-        { label: "Health goals", value: data.healthGoals },
-        { label: "Past programmes", value: data.pastProgrammes },
-        { label: "Health satisfaction", value: data.healthSatisfaction ? `${data.healthSatisfaction}/5 — ${satisfactionLabels[data.healthSatisfaction] || ""}` : "" },
-      ],
-    },
-    {
-      title: "Consent & Preferences",
-      step: 6,
-      items: [
-        { label: "GDPR consent", value: data.gdprConsent === "Yes" ? "Consented" : "Not consented" },
-        { label: "Accessibility needs", value: data.accessibilityNeeds, details: data.accessibilityNeeds === "Yes" ? data.accessibilityNeedsDetails : undefined },
-        { label: "Additional comments", value: data.additionalComments || "—" },
-      ],
-    },
-  ];
-
+function StepReadiness({ data, errors, onChange, onRadioChange }: StepProps) {
   return (
-    <div className="space-y-8" data-testid="review-step">
-      {sections.map((section) => (
-        <div key={section.step} className="border border-gray-100 bg-white">
-          <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-            <h3 className="font-serif text-lg text-[#1A1A1A]">{section.title}</h3>
-            <button
-              type="button"
-              onClick={() => onEditStep(section.step)}
-              className="text-[#C9A96E] hover:text-[#1D5536] font-heading text-[10px] uppercase tracking-[0.15em] transition-colors"
-              data-testid={`button-edit-step-${section.step}`}
-            >
-              Edit
-            </button>
-          </div>
-          <div className="px-6 py-4 space-y-3">
-            {section.items.map((item, i) => (
-              <div key={i} className="flex flex-col sm:flex-row sm:gap-4">
-                <span className="text-xs uppercase tracking-wide text-gray-400 font-heading sm:w-40 shrink-0">{item.label}</span>
-                <div className="text-sm text-[#1A1A1A] font-light">
-                  <span>{item.value}</span>
-                  {item.details && (
-                    <span className="block text-gray-500 text-xs mt-1">{item.details}</span>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
+    <div className="space-y-10">
+      <div className="space-y-3">
+        <p className="text-sm text-[#1A1A1A] font-light">
+          What kind of support are you most open to right now? <span className="text-[#C9A96E]">*</span>
+        </p>
+        <SingleChoiceList
+          name="supportType"
+          value={data.supportType}
+          options={SUPPORT_TYPE_OPTIONS}
+          onChange={onRadioChange!}
+          error={errors.supportType}
+        />
+      </div>
+      <div className="space-y-3">
+        <p className="text-sm text-[#1A1A1A] font-light">
+          How ready are you to take action on your health right now? <span className="text-[#C9A96E]">*</span>
+        </p>
+        <SingleChoiceList
+          name="readiness"
+          value={data.readiness}
+          options={READINESS_OPTIONS}
+          onChange={onRadioChange!}
+          error={errors.readiness}
+        />
+      </div>
+      <TextArea
+        label="Is there anything important you would like your doctor to know before reviewing your answers?"
+        name="doctorNotes"
+        value={data.doctorNotes}
+        onChange={onChange!}
+        placeholder="Optional — share anything else you think is relevant..."
+        required={false}
+      />
     </div>
   );
 }

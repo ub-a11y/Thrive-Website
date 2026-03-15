@@ -1273,7 +1273,7 @@ export default function Home() {
             <div className="bg-gray-100 p-8 md:p-10 text-center flex flex-col border border-gray-200" data-testid="card-cta-assessment">
               <h3 className="font-serif text-2xl text-[#1A1A1A] mb-3">Longevity Assessment</h3>
               <p className="font-light text-gray-600 mb-6 max-w-md mx-auto text-sm">
-                Complete a short health questionnaire in around 10 minutes. A longevity doctor will review your assessment, provide personalised feedback, and advise whether an initial consultation is the right next step.
+                Your answers will be reviewed by a doctor, not support staff. This assessment takes 2–3 minutes and helps us understand your priorities and recommend the most appropriate next step.
               </p>
               <Link
                 href="/assessment"

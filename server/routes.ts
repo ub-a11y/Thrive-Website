@@ -138,6 +138,12 @@ export async function registerRoutes(
   app.post("/api/assessments", strictLimiter, async (req, res) => {
     try {
       const validatedData = insertAssessmentSchema.parse(req.body);
+      if (validatedData.prescriptionMedication === "Yes" && (!validatedData.medicationsList || validatedData.medicationsList.trim() === "")) {
+        return res.status(400).json({
+          success: false,
+          message: "Please list your main medications when prescription medication is selected.",
+        });
+      }
       const submission = await storage.createAssessmentSubmission(validatedData);
       
       res.status(201).json({
