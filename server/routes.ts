@@ -1,5 +1,6 @@
-import type { Express } from "express";
+import type { Express, Request, Response, NextFunction } from "express";
 import { type Server } from "http";
+import { timingSafeEqual } from "crypto";
 import rateLimit from "express-rate-limit";
 import { storage } from "./storage";
 import { insertConsultationRequestSchema, insertNewsletterSchema, insertAssessmentSchema } from "@shared/schema";
@@ -27,32 +28,27 @@ const strictLimiter = rateLimit({
   },
 });
 
-function timingSafeEqual(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  const bufA = Buffer.from(a);
-  const bufB = Buffer.from(b);
-  let result = 0;
-  for (let i = 0; i < bufA.length; i++) {
-    result |= bufA[i] ^ bufB[i];
-  }
-  return result === 0;
-}
-
-function requireAdminKey(req: any, res: any, next: any) {
+function requireAdminKey(req: Request, res: Response, next: NextFunction) {
   const adminKey = process.env.ADMIN_API_KEY;
   if (!adminKey) {
-    return res.status(503).json({
+    res.status(503).json({
       success: false,
       message: "Admin access is not configured.",
     });
+    return;
   }
 
   const providedKey = req.headers["x-admin-key"] as string | undefined;
-  if (!providedKey || !timingSafeEqual(providedKey, adminKey)) {
-    return res.status(401).json({
+  if (
+    !providedKey ||
+    providedKey.length !== adminKey.length ||
+    !timingSafeEqual(Buffer.from(providedKey), Buffer.from(adminKey))
+  ) {
+    res.status(401).json({
       success: false,
       message: "Unauthorized. Valid admin credentials required.",
     });
+    return;
   }
 
   next();
