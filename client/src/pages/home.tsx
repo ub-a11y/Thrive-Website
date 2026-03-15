@@ -13,6 +13,9 @@ import {
   Dumbbell,
   ChevronLeft,
   ChevronRight,
+  Shield,
+  HeartPulse,
+  Search,
 } from "lucide-react";
 import {
   Accordion,
@@ -49,20 +52,24 @@ const stagger = {
 
 const whoWeWorkWith = [
   {
-    title: "High Achievers & Executives",
-    description: "You're successful — but your health hasn't kept pace. You want a proactive, structured plan to protect what you've built.",
+    title: "You're busy and want to protect your long-term health",
+    description: "Without compromising your performance, time or lifestyle.",
+    icon: "Shield",
   },
   {
-    title: "Health-Conscious Optimisers",
-    description: "You already train and eat well, but want clinical-grade insight to go further — smarter, not just harder.",
+    title: "Your weight, blood pressure, or blood sugar is rising",
+    description: "Address cardiometabolic risk before it becomes harder to reverse.",
+    icon: "Activity",
   },
   {
-    title: "Those With Early Warning Signs",
-    description: "Pre-diabetes, poor sleep, weight creep, fatigue — you've noticed changes and want to reverse them before they become serious.",
+    title: "You have a family history you want to act on",
+    description: "Manage inherited risks such as heart disease or diabetes early.",
+    icon: "HeartPulse",
   },
   {
-    title: "People Ready to Invest in Themselves",
-    description: "You understand that health is your most valuable asset and are ready to work with a doctor who treats it that way.",
+    title: "You want clear insight into your health",
+    description: "With objective data and personalised medical guidance.",
+    icon: "Search",
   },
 ];
 
@@ -736,7 +743,7 @@ export default function Home() {
       </section>
 
       {/* WHO WE WORK BEST WITH */}
-      <section className="py-24 md:py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="Who we work best with" data-testid="section-who-we-work-with">
+      <section className="py-20 md:py-24 bg-[#F9F8F6] px-6 md:px-12" aria-label="Who we work best with" data-testid="section-who-we-work-with">
         <div className="container mx-auto max-w-5xl">
           <motion.div
             initial="hidden"
@@ -745,33 +752,33 @@ export default function Home() {
             variants={stagger}
             className="text-center mb-16"
           >
-            <motion.span variants={fadeIn} className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">
-              Our Patients
-            </motion.span>
             <motion.h2 variants={fadeIn} className="font-serif text-4xl md:text-5xl text-[#1D5536] mb-4">
               Who We Work Best With
             </motion.h2>
-            <motion.p variants={fadeIn} className="text-gray-500 font-light max-w-lg mx-auto">
-              We're not for everyone — and that's by design. Our programmes are built for people who are serious about their health.
+            <motion.p variants={fadeIn} className="text-[#6B7280] font-light max-w-lg mx-auto">
+              Many of the people we work with recognise themselves in one or more of the profiles below.
             </motion.p>
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 md:gap-8 max-w-4xl mx-auto">
-            {whoWeWorkWith.map((card, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.7 }}
-                className="bg-white border border-gray-100 rounded-sm p-8 md:p-10 shadow-sm hover:shadow-md transition-shadow duration-300"
-                data-testid={`card-who-${i}`}
-              >
-                <span className="text-[#C9A96E] text-xl mb-6 block" aria-hidden="true">&#10022;</span>
-                <h3 className="font-serif text-xl text-[#1A1A1A] mb-3">{card.title}</h3>
-                <p className="font-light text-gray-600 leading-relaxed text-sm">{card.description}</p>
-              </motion.div>
-            ))}
+            {whoWeWorkWith.map((card, i) => {
+              const IconComponent = { Shield, Activity, HeartPulse, Search }[card.icon];
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1, duration: 0.7 }}
+                  className="bg-white border border-[#E5E7EB] rounded-xl p-8 md:p-10"
+                  data-testid={`card-who-${i}`}
+                >
+                  {IconComponent && <IconComponent className="text-[#C9A96E] mb-3 stroke-[1.5]" size={30} aria-hidden="true" />}
+                  <h3 className="text-lg font-semibold text-[#1A1A1A] mb-2.5">{card.title}</h3>
+                  <p className="text-[#6B7280] text-sm leading-[1.45]">{card.description}</p>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
