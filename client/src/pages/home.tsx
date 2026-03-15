@@ -5,7 +5,6 @@ import { CalendlyButton, CalendlyEmbed } from "@/components/calendly-embed";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
-  Star,
   Activity,
   Heart,
   Brain,
@@ -159,6 +158,14 @@ const homepageFaqs = [
     a: "No. While our clinic is based in London, the majority of our programme is delivered via video consultations. We work with patients across the UK and internationally. Diagnostic kits are posted directly to you, and all consultations, reviews, and ongoing support happen remotely. If you're local, in-person sessions are available but not required.",
   },
 ];
+
+function SharpStar({ size = 18, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12 1.5l3.09 6.26L22 8.93l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 1.5z" />
+    </svg>
+  );
+}
 
 function VideoCard({ video, index }: { video: typeof videoTestimonials[number]; index: number }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -495,9 +502,9 @@ function GoogleReviewsCarousel() {
                 style={{ width: "calc(33.333% - 16px)" }}
                 data-testid={`card-review-${i}`}
               >
-                <div className="flex gap-1 mb-4">
+                <div className="flex gap-1.5 mb-4">
                   {[...Array(5)].map((_, j) => (
-                    <Star key={j} size={18} fill="#C8A96A" className="text-[#C8A96A]" />
+                    <SharpStar key={j} size={18} className="text-[#C8A96A]" />
                   ))}
                 </div>
                 <p className="text-[16px] font-light text-[#F9F8F6]/85 leading-relaxed mb-4">
@@ -567,9 +574,9 @@ function GoogleReviewsCarousel() {
             dragElastic={0.3}
             onDragEnd={handleMobileSwipeEnd}
           >
-            <div className="flex gap-1 mb-4">
+            <div className="flex gap-1.5 mb-4">
               {[...Array(5)].map((_, j) => (
-                <Star key={j} size={18} fill="#C8A96A" className="text-[#C8A96A]" />
+                <SharpStar key={j} size={18} className="text-[#C8A96A]" />
               ))}
             </div>
             <p className="text-[16px] font-light text-[#F9F8F6]/85 leading-relaxed mb-4 select-none">
@@ -699,8 +706,8 @@ export default function Home() {
                 transition={{ delay: 1, duration: 0.8 }}
                 className="absolute -bottom-6 -left-4 md:-left-12 bg-white p-6 md:p-8 shadow-[0_20px_40px_rgba(0,0,0,0.08)] max-w-[280px] border border-gray-100"
               >
-                <div className="flex gap-1 mb-3 text-[#C9A96E]">
-                  {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
+                <div className="flex gap-1.5 mb-3 text-[#C9A96E]">
+                  {[...Array(5)].map((_, i) => <SharpStar key={i} size={14} className="text-[#C9A96E]" />)}
                 </div>
                 <p className="font-serif italic text-xl text-[#1A1A1A] mb-4 leading-snug" data-testid="text-hero-quote">
                   "It's completely different when a doctor takes you through your charts."
