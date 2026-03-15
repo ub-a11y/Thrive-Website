@@ -75,16 +75,16 @@ const whoWeWorkWith = [
 
 const videoTestimonials = [
   {
-    title: "Jack O, Olympic Athlete",
-    description: "Identified several simple changes that improved performance and recovery.",
-    video: "/OLYMPIAN_TESTIMONIAL.mp4",
-    poster: olympianThumb,
-  },
-  {
     title: "Russell C, 58",
     description: "Reduced his blood sugar by 25% and was able to stop two medications within 30 days.",
     video: "/RUSSELL_TESTIMONIAL.mp4",
     poster: russellThumb,
+  },
+  {
+    title: "Jack O, Olympic Athlete",
+    description: "Identified several simple changes that improved performance and recovery.",
+    video: "/OLYMPIAN_TESTIMONIAL.mp4",
+    poster: olympianThumb,
   },
   {
     title: "Jackie C, 78",
@@ -254,7 +254,7 @@ function VideoTestimonialsSection() {
 }
 
 function MobileVideoCarousel() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(1);
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
