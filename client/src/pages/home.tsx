@@ -20,12 +20,14 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
+
+interface DragInfo {
+  offset: { x: number };
+  velocity: { x: number };
+}
 import heroImg from "@assets/editorial-hero.webp";
 import doctorImg from "@assets/Medical_Director_Picture_1773496064943.png";
-import russellVideo from "@assets/RUSSELL_TETSIMONIAL_1773496064933.mp4";
-import jackieVideo from "@assets/JACKIE_TESTIMONIAL_1773496064939.mp4";
-import olympianVideo from "@assets/OLYMPIAN_TESTIMONIAL__1773496064940.mp4";
 import russellThumb from "@assets/Russell_thumbnail_1773496064940.jpg";
 import jackieThumb from "@assets/JACKIE_THUMBNAIL_1773496064943.jpg";
 import olympianThumb from "@assets/OLYMPIAN_THUMBNAIL_1773496064943.jpg";
@@ -66,21 +68,21 @@ const whoWeWorkWith = [
 
 const videoTestimonials = [
   {
-    title: "Russell C, 58",
-    description: "Reduced his blood sugar by 25% and was able to stop two medications within 30 days.",
-    video: russellVideo,
-    poster: russellThumb,
-  },
-  {
     title: "Jack O, Olympic Athlete",
     description: "Identified several simple changes that improved performance and recovery.",
-    video: olympianVideo,
+    video: "/OLYMPIAN_TESTIMONIAL.mp4",
     poster: olympianThumb,
+  },
+  {
+    title: "Russell C, 58",
+    description: "Reduced his blood sugar by 25% and was able to stop two medications within 30 days.",
+    video: "/RUSSELL_TESTIMONIAL.mp4",
+    poster: russellThumb,
   },
   {
     title: "Jackie C, 78",
     description: "Now walking 9 miles regularly, including hills.",
-    video: jackieVideo,
+    video: "/JACKIE_TESTIMONIAL.mp4",
     poster: jackieThumb,
   },
 ];
@@ -245,17 +247,68 @@ function VideoTestimonialsSection() {
 }
 
 function MobileVideoCarousel() {
-  const [currentIndex, setCurrentIndex] = useState(1);
+  const [currentIndex, setCurrentIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
+  const isUserPausedRef = useRef(false);
+  const isInViewRef = useRef(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
 
-  const goTo = (index: number) => {
+  const hasUserInteractedRef = useRef(false);
+
+  const pendingAutoPlayRef = useRef<number | null>(null);
+
+  const autoPlayVideo = useCallback((index: number) => {
+    const vid = videoRefs.current[index];
+    if (!vid) return;
+    vid.muted = !hasUserInteractedRef.current;
+    vid.play().then(() => setPlayingIndex(index)).catch(() => {
+      vid.muted = true;
+      vid.play().then(() => setPlayingIndex(index)).catch(() => {});
+    });
+  }, []);
+
+  const goTo = useCallback((index: number) => {
     const clamped = Math.max(0, Math.min(index, videoTestimonials.length - 1));
+    videoRefs.current.forEach((v, i) => {
+      if (v && i !== clamped) v.pause();
+    });
+    setPlayingIndex(null);
+    isUserPausedRef.current = false;
+    pendingAutoPlayRef.current = isInViewRef.current ? clamped : null;
     setCurrentIndex(clamped);
-  };
+  }, []);
+
+  useEffect(() => {
+    if (pendingAutoPlayRef.current !== null && pendingAutoPlayRef.current === currentIndex) {
+      const idx = pendingAutoPlayRef.current;
+      pendingAutoPlayRef.current = null;
+      autoPlayVideo(idx);
+    }
+  }, [currentIndex, autoPlayVideo]);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isInViewRef.current = entry.isIntersecting;
+        if (entry.isIntersecting && !isUserPausedRef.current) {
+          autoPlayVideo(currentIndex);
+        } else if (!entry.isIntersecting) {
+          videoRefs.current.forEach((v) => v?.pause());
+          setPlayingIndex(null);
+        }
+      },
+      { threshold: 0.4 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [currentIndex, autoPlayVideo]);
 
   const handleCardTap = (index: number) => {
+    hasUserInteractedRef.current = true;
     if (index !== currentIndex) {
       goTo(index);
       return;
@@ -265,21 +318,39 @@ function MobileVideoCarousel() {
       if (playingIndex === index) {
         vid.pause();
         setPlayingIndex(null);
+        isUserPausedRef.current = true;
       } else {
+        isUserPausedRef.current = false;
+        vid.muted = false;
         vid.play().catch(() => {});
         setPlayingIndex(index);
       }
     }
   };
 
+  const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: DragInfo) => {
+    hasUserInteractedRef.current = true;
+    const swipe = info.offset.x + info.velocity.x * 0.5;
+    if (swipe < -50 && currentIndex < videoTestimonials.length - 1) {
+      goTo(currentIndex + 1);
+    } else if (swipe > 50 && currentIndex > 0) {
+      goTo(currentIndex - 1);
+    }
+  };
+
   return (
-    <div className="relative">
+    <div className="relative" ref={sectionRef}>
       <div className="overflow-hidden" ref={containerRef}>
-        <div
-          className="flex transition-transform duration-500 ease-out"
-          style={{
-            transform: `translateX(calc(-${currentIndex * 60}% + 20%))`,
+        <motion.div
+          className="flex"
+          animate={{
+            x: `calc(-${currentIndex * 60}% + 20%)`,
           }}
+          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.2}
+          onDragEnd={handleDragEnd}
         >
           {videoTestimonials.map((video, i) => (
             <div
@@ -293,6 +364,7 @@ function MobileVideoCarousel() {
                 <video
                   ref={(el) => { videoRefs.current[i] = el; }}
                   playsInline
+                  muted
                   poster={video.poster}
                   className="w-full h-full object-cover"
                   data-testid={`video-player-mobile-${i}`}
@@ -316,14 +388,14 @@ function MobileVideoCarousel() {
               </div>
             </div>
           ))}
-        </div>
+        </motion.div>
       </div>
 
       <div className="flex justify-center gap-1 mt-6">
         {videoTestimonials.map((_, i) => (
           <button
             key={i}
-            onClick={() => goTo(i)}
+            onClick={() => { hasUserInteractedRef.current = true; goTo(i); }}
             className="p-2 flex items-center justify-center"
             aria-label={`Go to video ${i + 1}`}
             data-testid={`button-video-dot-${i}`}
@@ -345,18 +417,18 @@ function GoogleReviewsCarousel() {
   const [direction, setDirection] = useState(1);
   const desktopVisible = 3;
   const maxDesktopIndex = googleReviews.length - desktopVisible;
-  const maxMobileIndex = googleReviews.length - 1;
   const desktopDots = Array.from({ length: maxDesktopIndex + 1 });
+  const reviewCount = googleReviews.length;
 
   useEffect(() => {
     if (!isAutoPlaying) return;
     const interval = setInterval(() => {
       setDirection(1);
       setDesktopIndex((prev) => (prev >= maxDesktopIndex ? 0 : prev + 1));
-      setMobileIndex((prev) => (prev >= maxMobileIndex ? 0 : prev + 1));
+      setMobileIndex((prev) => (prev + 1) % reviewCount);
     }, 5000);
     return () => clearInterval(interval);
-  }, [isAutoPlaying, maxDesktopIndex, maxMobileIndex]);
+  }, [isAutoPlaying, maxDesktopIndex, reviewCount]);
 
   const goToDesktop = (index: number) => {
     setIsAutoPlaying(false);
@@ -369,6 +441,18 @@ function GoogleReviewsCarousel() {
     setMobileIndex(index);
   };
 
+  const nextMobile = () => {
+    setIsAutoPlaying(false);
+    setDirection(1);
+    setMobileIndex((prev) => (prev + 1) % reviewCount);
+  };
+
+  const prevMobile = () => {
+    setIsAutoPlaying(false);
+    setDirection(-1);
+    setMobileIndex((prev) => (prev - 1 + reviewCount) % reviewCount);
+  };
+
   const nextDesktop = () => {
     setIsAutoPlaying(false);
     setDesktopIndex((prev) => Math.min(prev + 1, maxDesktopIndex));
@@ -379,16 +463,13 @@ function GoogleReviewsCarousel() {
     setDesktopIndex((prev) => Math.max(prev - 1, 0));
   };
 
-  const nextMobile = () => {
-    setIsAutoPlaying(false);
-    setDirection(1);
-    setMobileIndex((prev) => Math.min(prev + 1, maxMobileIndex));
-  };
-
-  const prevMobile = () => {
-    setIsAutoPlaying(false);
-    setDirection(-1);
-    setMobileIndex((prev) => Math.max(prev - 1, 0));
+  const handleMobileSwipeEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: DragInfo) => {
+    const swipe = info.offset.x + info.velocity.x * 0.5;
+    if (swipe < -50) {
+      nextMobile();
+    } else if (swipe > 50) {
+      prevMobile();
+    }
   };
 
   return (
@@ -463,7 +544,7 @@ function GoogleReviewsCarousel() {
         </div>
       </div>
 
-      <div className="md:hidden">
+      <div className="md:hidden overflow-hidden">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
             key={mobileIndex}
@@ -474,16 +555,20 @@ function GoogleReviewsCarousel() {
             transition={{ duration: 0.35, ease: "easeInOut" }}
             className="bg-black/20 p-6 rounded-sm"
             data-testid={`card-review-mobile-${mobileIndex}`}
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.3}
+            onDragEnd={handleMobileSwipeEnd}
           >
             <div className="flex gap-1 mb-4">
               {[...Array(5)].map((_, j) => (
                 <Star key={j} size={18} fill="#C8A96A" className="text-[#C8A96A]" />
               ))}
             </div>
-            <p className="text-[16px] font-light text-[#F9F8F6]/85 leading-relaxed mb-4">
+            <p className="text-[16px] font-light text-[#F9F8F6]/85 leading-relaxed mb-4 select-none">
               "{googleReviews[mobileIndex].quote}"
             </p>
-            <p className="text-[13px] font-heading uppercase tracking-widest text-[#C9A96E]">
+            <p className="text-[13px] font-heading uppercase tracking-widest text-[#C9A96E] select-none">
               {googleReviews[mobileIndex].name}
             </p>
           </motion.div>
@@ -491,12 +576,9 @@ function GoogleReviewsCarousel() {
         <div className="flex justify-center items-center gap-4 mt-6">
           <button
             onClick={prevMobile}
-            className={`w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors ${
-              mobileIndex === 0 ? "text-[#F9F8F6]/20 cursor-default" : "text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
-            }`}
+            className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
             aria-label="Previous review"
             data-testid="button-review-prev-mobile"
-            disabled={mobileIndex === 0}
           >
             <ChevronLeft size={18} />
           </button>
@@ -517,12 +599,9 @@ function GoogleReviewsCarousel() {
           </div>
           <button
             onClick={nextMobile}
-            className={`w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors ${
-              mobileIndex >= maxMobileIndex ? "text-[#F9F8F6]/20 cursor-default" : "text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
-            }`}
+            className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
             aria-label="Next review"
             data-testid="button-review-next-mobile"
-            disabled={mobileIndex >= maxMobileIndex}
           >
             <ChevronRight size={18} />
           </button>
