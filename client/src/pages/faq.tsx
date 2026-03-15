@@ -1,7 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Layout } from "@/components/layout";
 import { Link } from "wouter";
 import { CalendlyButton } from "@/components/calendly-embed";
+import { ContactFormModal } from "@/components/consultation-form";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
 import {
@@ -59,6 +60,8 @@ const allFaqs = [
 ];
 
 export default function FAQ() {
+  const [contactOpen, setContactOpen] = useState(false);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -125,7 +128,14 @@ export default function FAQ() {
             className="mt-20 text-center"
           >
             <p className="text-gray-500 font-light mb-8">
-              Still have questions? Get in touch with our team.
+              Still have questions?{" "}
+              <button
+                onClick={() => setContactOpen(true)}
+                className="text-[#1D5536] underline underline-offset-4 decoration-[#C9A96E] hover:text-[#C9A96E] transition-colors cursor-pointer"
+                data-testid="button-get-in-touch"
+              >
+                Get in touch with our team.
+              </button>
             </p>
             <CalendlyButton
               className="inline-flex items-center gap-3 px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#163f28] focus:outline-none focus:ring-2 focus:ring-[#C9A96E] transition-all duration-300"
@@ -136,6 +146,7 @@ export default function FAQ() {
           </motion.div>
         </div>
       </section>
+      <ContactFormModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </Layout>
   );
 }

@@ -4,12 +4,14 @@ import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { CalendlyButton } from "@/components/calendly-embed";
+import { ContactFormModal } from "@/components/consultation-form";
 import logoImg from "@assets/naked_logo_-_Edited_1773590989299.png";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const [location] = useLocation();
 
   useEffect(() => {
@@ -216,7 +218,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
             <div className="flex flex-col md:flex-row gap-12">
               <div>
-                <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-4">Contact</h4>
+                <button
+                  onClick={() => setContactOpen(true)}
+                  className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-4 hover:text-[#F9F8F6] transition-colors cursor-pointer block"
+                  data-testid="button-footer-contact"
+                >
+                  Contact
+                </button>
                 <ul className="space-y-3 text-sm text-[#F9F8F6]/70 font-light">
                   <li>
                     <a
@@ -262,6 +270,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
+      <ContactFormModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </div>
   );
 }

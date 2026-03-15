@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { z } from "zod";
 import { insertConsultationRequestSchema, type InsertConsultationRequest } from "@shared/schema";
-import { ArrowRight, Loader2, CheckCircle } from "lucide-react";
+import { ArrowRight, Loader2, CheckCircle, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 async function submitConsultationRequest(data: InsertConsultationRequest) {
   const response = await fetch("/api/consultation-requests", {
@@ -269,5 +270,63 @@ export function ConsultationForm() {
         We respect your privacy. Your information is secure.
       </p>
     </form>
+  );
+}
+
+export function ContactFormModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    if (open) window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, [open, onClose]);
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+          onClick={onClose}
+          data-testid="contact-modal-overlay"
+        >
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.97 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#1D5536] rounded-lg shadow-2xl p-8 md:p-10"
+            onClick={(e) => e.stopPropagation()}
+            data-testid="contact-modal"
+          >
+            <button
+              onClick={onClose}
+              className="absolute top-4 right-4 text-[#F9F8F6]/60 hover:text-[#F9F8F6] transition-colors focus:outline-none focus:ring-2 focus:ring-[#C9A96E] rounded p-1"
+              aria-label="Close contact form"
+              data-testid="button-close-contact-modal"
+            >
+              <X size={20} />
+            </button>
+            <h3 className="font-serif text-2xl text-[#F9F8F6] mb-2">Send Us a Message</h3>
+            <p className="text-sm text-[#F9F8F6]/60 mb-8">We'll get back to you within 24 hours.</p>
+            <ConsultationForm />
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
