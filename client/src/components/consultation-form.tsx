@@ -161,7 +161,6 @@ export function ConsultationForm() {
           {errors.lastName && <p id="error-lastName" className="text-xs text-red-400 mt-1" role="alert" data-testid="error-last-name">{errors.lastName}</p>}
         </div>
       </div>
-
       <div className="space-y-2">
         <label htmlFor="email" className="text-xs font-heading font-bold uppercase tracking-widest text-[#F9F8F6]/60">
           Email Address <span className="text-red-400" aria-hidden="true">*</span>
@@ -181,7 +180,6 @@ export function ConsultationForm() {
         />
         {errors.email && <p id="error-email" className="text-xs text-red-400 mt-1" role="alert" data-testid="error-email">{errors.email}</p>}
       </div>
-
       <div className="space-y-2">
         <label htmlFor="phone" className="text-xs font-heading font-bold uppercase tracking-widest text-[#F9F8F6]/60">
           Phone Number (Optional)
@@ -199,7 +197,6 @@ export function ConsultationForm() {
         />
         <p id="phone-helper" className="text-xs text-[#F9F8F6]/60 mt-1">In case we need to contact you about your appointment</p>
       </div>
-
       <div className="space-y-2">
         <label htmlFor="interest" className="text-xs font-heading font-bold uppercase tracking-widest text-[#F9F8F6]/60">
           Area of Interest <span className="text-red-400" aria-hidden="true">*</span>
@@ -223,11 +220,8 @@ export function ConsultationForm() {
         </select>
         {errors.interest && <p id="error-interest" className="text-xs text-red-400 mt-1" role="alert" data-testid="error-interest">{errors.interest}</p>}
       </div>
-
       <div className="space-y-2">
-        <label htmlFor="message" className="text-xs font-heading font-bold uppercase tracking-widest text-[#F9F8F6]/60">
-          Message (Optional)
-        </label>
+        <label htmlFor="message" className="text-xs font-heading font-bold uppercase tracking-widest text-[#F9F8F6]/60">Message</label>
         <textarea
           id="message"
           name="message"
@@ -239,13 +233,11 @@ export function ConsultationForm() {
           data-testid="textarea-message"
         />
       </div>
-
       {mutation.isError && (
         <div className="p-4 bg-red-900/30 border border-red-400/30 text-red-300 text-sm" role="alert" data-testid="consultation-error">
           {mutation.error instanceof Error ? mutation.error.message : "Something went wrong. Please try again."}
         </div>
       )}
-
       <div className="pt-6">
         <button
           type="submit"
@@ -265,7 +257,6 @@ export function ConsultationForm() {
           )}
         </button>
       </div>
-
       <p className="text-xs text-center text-[#F9F8F6]/60">
         We respect your privacy. Your information is secure.
       </p>
