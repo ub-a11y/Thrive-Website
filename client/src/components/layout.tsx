@@ -10,6 +10,7 @@ import logoImg from "@assets/naked_logo_-_Edited_1773590989299.png";
 export function Layout({ children }: { children: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
   const [pastHero, setPastHero] = useState(false);
+  const [ctaGold, setCtaGold] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [location] = useLocation();
@@ -18,6 +19,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
       setPastHero(window.scrollY > 500);
+      setCtaGold(window.scrollY > 800);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -70,8 +72,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           >
             <img src={logoImg} alt="" className="h-11 w-11 object-contain" aria-hidden="true" />
             <span className={cn(
-              "font-serif text-2xl tracking-widest uppercase transition-colors duration-700 md:inline",
-              pastHero ? "hidden min-[480px]:inline" : "inline",
+              "font-serif tracking-widest uppercase transition-all duration-700 md:inline md:text-2xl",
+              pastHero ? "text-base min-[480px]:text-2xl" : "text-2xl",
               scrolled ? "text-[#1D5536]" : "text-[#1A1A1A]"
             )}>
               Thrive Doctor
@@ -111,7 +113,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   transition={{ duration: 0.35, ease: "easeOut" }}
                 >
                   <CalendlyButton
-                    className="px-6 py-3 bg-[#1D5536] text-[#F9F8F6] hover:bg-[#C9A96E] hover:text-[#1D5536] transition-colors duration-500 font-heading text-[10px] uppercase tracking-[0.2em] font-medium focus:outline-none focus:ring-2 focus:ring-[#C9A96E] whitespace-nowrap"
+                    className={cn(
+                      "px-6 py-3 transition-colors duration-500 font-heading text-[10px] uppercase tracking-[0.2em] font-medium focus:outline-none focus:ring-2 focus:ring-[#C9A96E] whitespace-nowrap",
+                      ctaGold
+                        ? "bg-[#C9A96E] text-[#1D5536] hover:bg-[#1D5536] hover:text-[#F9F8F6]"
+                        : "bg-[#1D5536] text-[#F9F8F6] hover:bg-[#C9A96E] hover:text-[#1D5536]"
+                    )}
                     data-testid="link-nav-consultation-sticky"
                   >
                     Initial Consultation
@@ -131,10 +138,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   transition={{ duration: 0.3, ease: "easeOut" }}
                 >
                   <CalendlyButton
-                    className="px-4 py-2.5 bg-[#1D5536] text-[#F9F8F6] font-heading text-[9px] uppercase tracking-[0.15em] hover:bg-[#C9A96E] hover:text-[#1D5536] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] whitespace-nowrap"
+                    className={cn(
+                      "px-4 py-2.5 font-heading text-[9px] uppercase tracking-[0.15em] transition-colors duration-500 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] whitespace-nowrap",
+                      ctaGold
+                        ? "bg-[#C9A96E] text-[#1D5536] hover:bg-[#1D5536] hover:text-[#F9F8F6]"
+                        : "bg-[#1D5536] text-[#F9F8F6] hover:bg-[#C9A96E] hover:text-[#1D5536]"
+                    )}
                     data-testid="link-nav-consultation-sticky-mobile"
                   >
-                    Consultation
+                    Initial Consultation
                   </CalendlyButton>
                 </motion.div>
               )}
