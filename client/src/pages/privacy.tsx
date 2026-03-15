@@ -53,125 +53,97 @@ export default function Privacy() {
           >
             <div className="space-y-10">
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">1. Introduction</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">1. Who we are</h2>
                 <p className="text-gray-600">
-                  Thrive Doctor ("we", "us", or "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your personal information when you visit our website, use our services, or engage with us in any way. We operate in compliance with the UK General Data Protection Regulation (UK GDPR), the Data Protection Act 2018, and all applicable data protection legislation.
+                  This website is operated by Thrive Doctor Limited. Company number: 15725921 Registered office: Collingham House, 6-12 Gladstone Road, Wimbledon, London, United Kingdom, SW19 1QT Email:{" "}
+                  <a href="mailto:team@thrivedoctor.health" className="text-[#1D5536] underline hover:text-[#C9A96E] transition-colors" data-testid="link-privacy-email-who">team@thrivedoctor.health</a>.
+                  {" "}For the purposes of data protection law, Thrive Doctor Limited is the controller of your personal data.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">2. Data Controller</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">2. What this policy covers</h2>
                 <p className="text-gray-600">
-                  The data controller responsible for your personal data is Thrive Doctor, based in London, United Kingdom. For any data protection queries, please contact us at{" "}
-                  <a href="mailto:team@thrivedoctor.health" className="text-[#1D5536] underline hover:text-[#C9A96E] transition-colors" data-testid="link-privacy-email-controller">team@thrivedoctor.health</a>.
+                  This Privacy Policy explains what personal data we collect, how we use it, who we share it with, how long we keep it, and your rights.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">3. Information We Collect</h2>
-                <p className="text-gray-600 mb-4">We may collect the following categories of personal data:</p>
-                <ul className="list-disc pl-6 space-y-2 text-gray-600">
-                  <li><strong className="font-medium">Identity Data:</strong> Full name, title, date of birth, and gender.</li>
-                  <li><strong className="font-medium">Contact Data:</strong> Email address, telephone number, and postal address.</li>
-                  <li><strong className="font-medium">Health Data:</strong> Medical history, diagnostic results, biomarker data, lifestyle information, and any other health-related information you share with us during consultations or assessments.</li>
-                  <li><strong className="font-medium">Technical Data:</strong> IP address, browser type, operating system, and browsing behaviour on our website.</li>
-                  <li><strong className="font-medium">Usage Data:</strong> Information about how you use our website and services.</li>
-                  <li><strong className="font-medium">Financial Data:</strong> Payment card details and billing information (processed securely through third-party payment providers).</li>
-                </ul>
-              </div>
-
-              <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">4. How We Use Your Information</h2>
-                <p className="text-gray-600 mb-4">We use your personal data for the following purposes:</p>
-                <ul className="list-disc pl-6 space-y-2 text-gray-600">
-                  <li>To provide and manage our medical and longevity services.</li>
-                  <li>To conduct health assessments and create personalised health programmes.</li>
-                  <li>To communicate with you regarding appointments, results, and programme updates.</li>
-                  <li>To process payments and manage your account.</li>
-                  <li>To comply with legal and regulatory obligations, including medical record-keeping requirements.</li>
-                  <li>To improve our website, services, and patient experience.</li>
-                  <li>To send you marketing communications where you have given consent.</li>
-                </ul>
-              </div>
-
-              <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">5. Legal Basis for Processing</h2>
-                <p className="text-gray-600 mb-4">We process your personal data on the following legal bases:</p>
-                <ul className="list-disc pl-6 space-y-2 text-gray-600">
-                  <li><strong className="font-medium">Contract:</strong> Processing necessary for the performance of our contract with you to deliver medical services.</li>
-                  <li><strong className="font-medium">Consent:</strong> Where you have given explicit consent, particularly for processing special category (health) data and marketing communications.</li>
-                  <li><strong className="font-medium">Legal Obligation:</strong> Processing necessary to comply with our legal obligations, including medical regulation and tax requirements.</li>
-                  <li><strong className="font-medium">Legitimate Interests:</strong> Processing necessary for our legitimate business interests, such as improving services and fraud prevention.</li>
-                </ul>
-              </div>
-
-              <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">6. Data Sharing and Disclosure</h2>
-                <p className="text-gray-600 mb-4">We may share your personal data with:</p>
-                <ul className="list-disc pl-6 space-y-2 text-gray-600">
-                  <li>Healthcare professionals involved in your care, including your GP where clinically appropriate and with your consent.</li>
-                  <li>Laboratory and diagnostic service providers for the purpose of conducting health assessments.</li>
-                  <li>Payment processors for secure transaction handling.</li>
-                  <li>IT service providers who support our systems, under strict data processing agreements.</li>
-                  <li>Regulatory bodies and law enforcement agencies where required by law.</li>
-                </ul>
-                <p className="text-gray-600 mt-4">We will never sell your personal data to third parties.</p>
-              </div>
-
-              <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">7. Data Retention</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">3. The information we collect</h2>
                 <p className="text-gray-600">
-                  We retain your personal data only for as long as necessary to fulfil the purposes for which it was collected. Medical records are retained in accordance with NHS and regulatory guidelines, typically for a minimum of 10 years from the date of last treatment. Non-medical data is retained for up to 3 years after your last interaction with us, unless a longer retention period is required by law.
+                  Depending on how you use the website or our services, we may collect: your name, email address, telephone number and contact details; booking information submitted through our scheduling provider; information you enter into contact forms or questionnaires; health information you choose to provide, including symptoms, medical history, medication history, lifestyle information and other health-related details; communications you send to us by email or through the website; technical website information, including cookies and similar technologies where applicable.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">8. Your Rights</h2>
-                <p className="text-gray-600 mb-4">Under UK data protection law, you have the right to:</p>
-                <ul className="list-disc pl-6 space-y-2 text-gray-600">
-                  <li>Access the personal data we hold about you.</li>
-                  <li>Request correction of inaccurate or incomplete data.</li>
-                  <li>Request erasure of your data (subject to legal and regulatory retention requirements).</li>
-                  <li>Object to or restrict the processing of your data.</li>
-                  <li>Data portability — receive your data in a structured, commonly used format.</li>
-                  <li>Withdraw consent at any time where processing is based on consent.</li>
-                  <li>Lodge a complaint with the Information Commissioner's Office (ICO).</li>
-                </ul>
-              </div>
-
-              <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">9. Data Security</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">4. How we collect your information</h2>
                 <p className="text-gray-600">
-                  We implement appropriate technical and organisational measures to protect your personal data against unauthorised access, alteration, disclosure, or destruction. This includes encrypted communications, secure data storage, access controls, and regular security assessments. All health data is processed and stored in compliance with NHS information governance standards.
+                  We collect personal data when you: complete a website form; complete a health questionnaire; book an appointment through our website; contact us by email; use the website.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">10. International Transfers</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">5. How we use your information</h2>
                 <p className="text-gray-600">
-                  Your personal data is primarily stored and processed within the United Kingdom. If any data is transferred outside the UK, we ensure appropriate safeguards are in place, such as standard contractual clauses or adequacy decisions, in accordance with UK GDPR requirements.
+                  We may use your personal data to: respond to enquiries; arrange and manage consultations; review completed questionnaires; assess whether our services may be appropriate for you; provide services where you become a client; maintain records of communications and bookings; operate, secure and improve the website; comply with legal, regulatory and professional obligations.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">11. Cookies and Tracking</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">6. Lawful basis for processing</h2>
                 <p className="text-gray-600">
-                  Our website may use cookies and similar tracking technologies to enhance your browsing experience and analyse website usage. You can manage your cookie preferences through your browser settings. For more information about the cookies we use, please contact us.
+                  We process personal data where this is necessary: to take steps at your request before entering into a contract; to perform a contract with you; to comply with legal obligations; where we otherwise have a valid lawful basis under applicable data protection law. Where we process health information, we do so only where an additional condition for processing special category data applies.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">12. Changes to This Policy</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">7. Special category health data</h2>
                 <p className="text-gray-600">
-                  We may update this Privacy Policy from time to time to reflect changes in our practices or legal requirements. Any changes will be posted on this page with an updated revision date. We encourage you to review this policy periodically.
+                  Some of the information you provide to us, including medication history and other health information, is special category data. We only process this information where it is necessary and lawful to do so in connection with your enquiry, consultation, potential care, or related administration.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">13. Contact Us</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">8. Who we share your information with</h2>
                 <p className="text-gray-600">
-                  If you have any questions about this Privacy Policy or wish to exercise your data protection rights, please contact us at{" "}
-                  <a href="mailto:team@thrivedoctor.health" className="text-[#1D5536] underline hover:text-[#C9A96E] transition-colors" data-testid="link-privacy-email-contact">team@thrivedoctor.health</a>.
+                  We only share personal data where necessary and appropriate. This may include: providers who support our website, forms, communications and scheduling, including Calendly for appointment booking; IT, hosting and email service providers; professional advisers where necessary; regulators, authorities or law enforcement where required by law. We do not sell your personal data.
+                </p>
+              </div>
+
+              <div>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">9. International transfers</h2>
+                <p className="text-gray-600">
+                  Our services are offered on a UK-only basis unless we expressly agree otherwise in writing. Where any service provider processes data outside the UK, we will take reasonable steps to ensure appropriate safeguards are in place.
+                </p>
+              </div>
+
+              <div>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">10. Data retention</h2>
+                <p className="text-gray-600">
+                  We keep personal data only for as long as reasonably necessary for the purposes set out in this policy, including to respond to enquiries, manage bookings, provide services, comply with legal obligations, and deal with complaints or claims.
+                </p>
+              </div>
+
+              <div>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">11. Your rights</h2>
+                <p className="text-gray-600">
+                  Depending on the circumstances, you may have the right to: request access to your personal data; request correction of inaccurate personal data; request erasure of your personal data; request restriction of processing; object to processing; request transfer of certain personal data; withdraw consent where consent is relied upon. To exercise any of these rights, please email{" "}
+                  <a href="mailto:team@thrivedoctor.health" className="text-[#1D5536] underline hover:text-[#C9A96E] transition-colors" data-testid="link-privacy-email-rights">team@thrivedoctor.health</a>.
+                  {" "}You also have the right to complain to the Information Commissioner's Office.
+                </p>
+              </div>
+
+              <div>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">12. Cookies</h2>
+                <p className="text-gray-600">
+                  This website may use cookies and similar technologies. Essential cookies may be used to make the website function properly. Non-essential cookies, where used, should only be set with your consent.
+                </p>
+              </div>
+
+              <div>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">13. Changes to this policy</h2>
+                <p className="text-gray-600">
+                  We may update this Privacy Policy from time to time. The latest version will always appear on this website.
                 </p>
               </div>
             </div>

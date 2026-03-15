@@ -53,113 +53,80 @@ export default function Terms() {
           >
             <div className="space-y-10">
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">1. Acceptance of Terms</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">1. About us</h2>
                 <p className="text-gray-600">
-                  By accessing and using the Thrive Doctor website and services, you agree to be bound by these Terms of Use. If you do not agree with any part of these terms, you must not use our website or services. These terms constitute a legally binding agreement between you and Thrive Doctor.
+                  This website is operated by Thrive Doctor Limited. Company number: 15725921 Registered office: Collingham House, 6-12 Gladstone Road, Wimbledon, London, United Kingdom, SW19 1QT Email:{" "}
+                  <a href="mailto:team@thrivedoctor.health" className="text-[#1D5536] underline hover:text-[#C9A96E] transition-colors" data-testid="link-terms-email-about">team@thrivedoctor.health</a>
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">2. About Our Services</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">2. Acceptance of these terms</h2>
                 <p className="text-gray-600">
-                  Thrive Doctor provides doctor-led longevity medicine services, including health assessments, personalised health programmes, consultations, and ongoing support. Our services are delivered by registered medical professionals and are subject to the clinical judgement of our practitioners. Our services are not a substitute for emergency medical care.
+                  By using this website, you agree to these Terms of Use.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">3. Eligibility</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">3. Permitted use</h2>
                 <p className="text-gray-600">
-                  Our services are available to individuals aged 18 and over. By using our services, you confirm that you are at least 18 years of age and are legally capable of entering into binding contracts. We reserve the right to refuse service to anyone at our discretion, particularly where we believe our services may not be clinically appropriate.
+                  You may use this website only for lawful purposes. You must not misuse the website, attempt to gain unauthorised access, interfere with the operation of the site, or introduce malicious material.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">4. Registration and Accounts</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">4. Website content</h2>
                 <p className="text-gray-600">
-                  To access certain services, you may be required to provide personal and health information. You agree to provide accurate, current, and complete information and to update it as necessary. You are responsible for maintaining the confidentiality of any account credentials and for all activities that occur under your account.
+                  The content on this website is provided for general information only. It is not a substitute for personalised medical advice, diagnosis or treatment. Using this website, completing a form or questionnaire, or making a booking request does not guarantee suitability for treatment or the provision of ongoing services.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">5. Medical Disclaimer</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">5. No emergency service</h2>
                 <p className="text-gray-600">
-                  The information provided on our website is for general informational purposes only and does not constitute medical advice. While our clinical services are delivered by qualified medical professionals, the content on this website should not be used as a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.
+                  Thrive Doctor does not provide emergency medical services through this website. If you think you may be experiencing a medical emergency, seek urgent medical attention immediately or contact the appropriate emergency service.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">6. Fees and Payment</h2>
-                <p className="text-gray-600 mb-4">
-                  All fees for our services are communicated to you before the commencement of any programme. Payment terms are as follows:
-                </p>
-                <ul className="list-disc pl-6 space-y-2 text-gray-600">
-                  <li>Fees are due as specified in your service agreement or at the time of booking.</li>
-                  <li>All prices are quoted in GBP and are inclusive of VAT where applicable.</li>
-                  <li>We accept payment via the methods specified on our website or in your service agreement.</li>
-                  <li>Late payments may incur additional charges as outlined in your service agreement.</li>
-                </ul>
-              </div>
-
-              <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">7. Cancellations and Refunds</h2>
-                <p className="text-gray-600 mb-4">
-                  Cancellation and refund terms are as follows:
-                </p>
-                <ul className="list-disc pl-6 space-y-2 text-gray-600">
-                  <li>Individual consultations may be cancelled or rescheduled with at least 24 hours' notice without charge.</li>
-                  <li>Cancellations with less than 24 hours' notice may be subject to the full consultation fee.</li>
-                  <li>Programme fees are subject to the specific cancellation terms outlined in your service agreement.</li>
-                  <li>Refunds for diagnostic kits and laboratory tests that have already been dispatched or processed cannot be provided.</li>
-                </ul>
-              </div>
-
-              <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">8. Intellectual Property</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">6. UK-only basis</h2>
                 <p className="text-gray-600">
-                  All content on this website, including text, graphics, logos, images, and software, is the property of Thrive Doctor or its content suppliers and is protected by UK and international intellectual property laws. You may not reproduce, distribute, modify, or create derivative works from any content without our prior written consent.
+                  Services promoted through this website are offered on a UK-only basis unless we expressly agree otherwise in writing.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">9. Limitation of Liability</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">7. Booking and consultation services</h2>
                 <p className="text-gray-600">
-                  To the fullest extent permitted by law, Thrive Doctor shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or related to your use of our website or services. Nothing in these terms excludes or limits our liability for death or personal injury caused by our negligence, fraud, or any other liability that cannot be excluded or limited by English law.
+                  Any consultation or paid service booked through this website is subject to separate consultation or booking terms.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">10. Confidentiality</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">8. Intellectual property</h2>
                 <p className="text-gray-600">
-                  We treat all patient information with the utmost confidentiality in accordance with medical ethics, the UK GDPR, and the Data Protection Act 2018. Details of how we handle your personal data are set out in our Privacy Policy.
+                  Unless otherwise stated, all website content, branding, copy, images, design elements and materials on this website belong to Thrive Doctor Limited or are used with permission. You may not copy, reproduce or use them without prior written consent.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">11. Third-Party Links</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">9. Third-party services and links</h2>
                 <p className="text-gray-600">
-                  Our website may contain links to third-party websites or services. We are not responsible for the content, accuracy, or practices of any third-party sites and do not endorse them. Your use of third-party websites is at your own risk and subject to their respective terms and conditions.
+                  This website may contain links to third-party websites or use third-party tools, including booking tools. We are not responsible for the content, security or privacy practices of third-party websites or services.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">12. Modifications to Terms</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">10. Liability</h2>
                 <p className="text-gray-600">
-                  We reserve the right to modify these Terms of Use at any time. Changes will be effective immediately upon posting to this page. Your continued use of our website or services after any changes constitutes your acceptance of the revised terms. We encourage you to review these terms periodically.
+                  We aim to keep this website accurate and available, but we do not guarantee that it will always be error-free, uninterrupted or suitable for your needs. Nothing in these terms excludes liability that cannot lawfully be excluded.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">13. Governing Law</h2>
+                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">11. Governing law</h2>
                 <p className="text-gray-600">
-                  These Terms of Use are governed by and construed in accordance with the laws of England and Wales. Any disputes arising from or in connection with these terms shall be subject to the exclusive jurisdiction of the courts of England and Wales.
-                </p>
-              </div>
-
-              <div>
-                <h2 className="font-serif text-2xl text-[#1D5536] mb-4">14. Contact Us</h2>
-                <p className="text-gray-600">
-                  If you have any questions about these Terms of Use, please contact us at{" "}
-                  <a href="mailto:team@thrivedoctor.health" className="text-[#1D5536] underline hover:text-[#C9A96E] transition-colors" data-testid="link-terms-email-contact">team@thrivedoctor.health</a>.
+                  These terms are governed by the law of England and Wales, and any disputes will be subject to the jurisdiction of the courts of England and Wales.
                 </p>
               </div>
             </div>
