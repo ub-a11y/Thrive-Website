@@ -33,7 +33,7 @@ import doctorImg from "@assets/Medical_Director_Picture_1773496064943.png";
 import russellThumb from "@assets/Russell_thumbnail_1773496064940.jpg";
 import jackieThumb from "@assets/JACKIE_THUMBNAIL_1773496064943.jpg";
 import olympianThumb from "@assets/OLYMPIAN_THUMBNAIL_1773496064943.jpg";
-import vivoLogo from "@assets/vivobarefoot_logo_1773496064944.png";
+import vivoLogo from "@assets/vivobarefoot_horizontal_logo_1773588259973.png";
 import sunlightenLogo from "@assets/Sunlighten_1773496064944.png";
 import eleyLogo from "@assets/Eley_Fitness_1773496064944.png";
 import exclusiveLogo from "@assets/exclusive_fitness_1773496064944.png";
@@ -94,7 +94,7 @@ const videoTestimonials = [
 ];
 
 const partnerLogos = [
-  { name: "Vivobarefoot", src: vivoLogo, imgClass: "sm:scale-[1.35]" },
+  { name: "Vivobarefoot", src: vivoLogo },
   { name: "Sunlighten", src: sunlightenLogo },
   { name: "Club Kingswood", src: clubKingswoodLogo },
   { name: "Exclusive Fitness", src: exclusiveLogo },
@@ -733,7 +733,7 @@ export default function Home() {
               {partnerLogos.map((partner, i) => (
                 <div
                   key={i}
-                  className="h-6 sm:h-9 md:h-14 min-w-[40px] sm:min-w-0 flex items-center justify-center grayscale opacity-55 hover:opacity-75 transition-all cursor-default"
+                  className="h-9 sm:h-11 md:h-14 min-w-[40px] sm:min-w-0 flex items-center justify-center grayscale opacity-55 hover:opacity-75 transition-all cursor-default"
                   data-testid={`img-partner-logo-${i}`}
                 >
                   <img
