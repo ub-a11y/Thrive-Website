@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { CalendlyButton } from "@/components/calendly-embed";
 import { ContactFormModal } from "@/components/consultation-form";
-import logoImg from "@assets/naked_logo_-_Edited_1773590989299.png";
+import logoImg from "@assets/naked_logo_optimized.webp";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false);

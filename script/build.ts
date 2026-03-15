@@ -1,10 +1,12 @@
 import { build as esbuild, type Plugin } from "esbuild";
 import { build as viteBuild } from "vite";
-import { rm, readFile } from "fs/promises";
+import { rm, readFile, access, constants, rename, unlink } from "fs/promises";
+import { execSync } from "child_process";
 
 const allowlist = [
   "@google/generative-ai",
   "axios",
+  "compression",
   "connect-pg-simple",
   "cors",
   "date-fns",
@@ -47,11 +49,45 @@ const pgNativePlugin: Plugin = {
   },
 };
 
+async function compressVideos() {
+  const videos = [
+    "dist/public/RUSSELL_TESTIMONIAL.mp4",
+    "dist/public/JACKIE_TESTIMONIAL.mp4",
+    "dist/public/OLYMPIAN_TESTIMONIAL.mp4",
+  ];
+
+  for (const video of videos) {
+    try {
+      await access(video, constants.F_OK);
+    } catch {
+      console.log(`skipping ${video} (not found)`);
+      continue;
+    }
+
+    const tmp = video.replace(".mp4", "_compressed.mp4");
+    console.log(`compressing ${video}...`);
+    try {
+      execSync(
+        `ffmpeg -y -i "${video}" -vf "scale='min(720,iw)':-2" -c:v libx264 -crf 28 -preset medium -c:a aac -b:a 128k -movflags +faststart "${tmp}"`,
+        { stdio: "inherit" },
+      );
+      await rename(tmp, video);
+      console.log(`compressed ${video}`);
+    } catch (err) {
+      console.warn(`warning: failed to compress ${video}:`, err);
+      try { await unlink(tmp); } catch {}
+    }
+  }
+}
+
 async function buildAll() {
   await rm("dist", { recursive: true, force: true });
 
   console.log("building client...");
   await viteBuild();
+
+  console.log("compressing videos...");
+  await compressVideos();
 
   console.log("building server...");
   const pkg = JSON.parse(await readFile("package.json", "utf-8"));

@@ -31,7 +31,7 @@ interface DragInfo {
   velocity: { x: number };
 }
 import heroImg from "@assets/editorial-hero.webp";
-import doctorImg from "@assets/Medical_Director_Picture_1773496064943.png";
+import doctorImg from "@assets/Medical_Director_Picture_optimized.webp";
 import russellThumb from "@assets/Russell_thumbnail_1773496064940.jpg";
 import jackieThumb from "@assets/JACKIE_THUMBNAIL_1773496064943.jpg";
 import olympianThumb from "@assets/OLYMPIAN_THUMBNAIL_1773496064943.jpg";
@@ -218,6 +218,7 @@ function VideoCard({ video, index }: { video: typeof videoTestimonials[number]; 
         <video
           ref={videoRef}
           playsInline
+          preload={index === 0 ? "metadata" : "none"}
           poster={video.poster}
           className="w-full h-full object-cover"
           data-testid={`video-player-${index}`}
@@ -404,6 +405,7 @@ function MobileVideoCarousel() {
                   ref={(el) => { videoRefs.current[i] = el; }}
                   playsInline
                   muted
+                  preload={i === 0 ? "metadata" : "none"}
                   poster={video.poster}
                   className="w-full h-full object-cover"
                   data-testid={`video-player-mobile-${i}`}

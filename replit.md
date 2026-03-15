@@ -116,6 +116,16 @@ The frontend follows a component-based architecture with pages in `client/src/pa
 - **Replit Plugins**: Cartographer, dev banner, and runtime error overlay
 - **Custom Vite Plugin**: Meta images plugin for OpenGraph tag management
 
+### Performance Optimizations
+- **Gzip/Brotli compression**: `compression` middleware in `server/index.ts` compresses all text responses
+- **Static asset caching**: Hashed assets (`/assets/*`) get 1-year immutable cache; `index.html` uses `no-cache`
+- **Route code splitting**: Secondary pages (Assessment, FAQ, Privacy, Terms, Complaints, Events) use `React.lazy()` with `Suspense` in `App.tsx`
+- **Vendor chunk splitting**: `vite.config.ts` splits framer-motion, recharts, radix-ui, and embla-carousel into separate cached chunks
+- **Image optimization**: Large PNGs (logo 3.8MB, doctor 4.7MB) converted to WebP (21KB, 28KB) with appropriate max dimensions
+- **Video optimization**: `preload="none"` on all testimonial videos; ffmpeg compression step in build script compresses MP4s to ~720p CRF 28
+- **Optimized images**: `attached_assets/naked_logo_optimized.webp` (logo), `attached_assets/Medical_Director_Picture_optimized.webp` (doctor photo)
+
 ### Production Build Notes
 - **esbuild pg-native shim**: The build script (`script/build.ts`) includes a plugin that shims `pg-native` to `null`. Without this, esbuild mangles `pg`'s try/catch around `require("pg-native")` into `catch(t){throw t}`, causing a crash in deployment when `pg-native` isn't installed. This is a known esbuild bundling issue with the `pg` package.
 - **rollup**: Must stay in `devDependencies` — it's a build tool used by Vite, not needed at runtime
+- **Video compression**: Build script (`script/build.ts`) runs ffmpeg to compress testimonial MP4s after Vite build. Requires ffmpeg on the build system; gracefully degrades if unavailable.

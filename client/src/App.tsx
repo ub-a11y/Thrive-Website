@@ -3,27 +3,31 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Suspense, lazy } from "react";
 import Home from "@/pages/home";
-import Assessment from "@/pages/assessment";
-import FAQ from "@/pages/faq";
-import Privacy from "@/pages/privacy";
-import Terms from "@/pages/terms";
-import Complaints from "@/pages/complaints";
-import Events from "@/pages/events";
-import NotFound from "@/pages/not-found";
+
+const Assessment = lazy(() => import("@/pages/assessment"));
+const FAQ = lazy(() => import("@/pages/faq"));
+const Privacy = lazy(() => import("@/pages/privacy"));
+const Terms = lazy(() => import("@/pages/terms"));
+const Complaints = lazy(() => import("@/pages/complaints"));
+const Events = lazy(() => import("@/pages/events"));
+const NotFound = lazy(() => import("@/pages/not-found"));
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/assessment" component={Assessment} />
-      <Route path="/faq" component={FAQ} />
-      <Route path="/privacy" component={Privacy} />
-      <Route path="/terms" component={Terms} />
-      <Route path="/complaints" component={Complaints} />
-      <Route path="/events" component={Events} />
-      <Route component={NotFound} />
-    </Switch>
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/assessment" component={Assessment} />
+        <Route path="/faq" component={FAQ} />
+        <Route path="/privacy" component={Privacy} />
+        <Route path="/terms" component={Terms} />
+        <Route path="/complaints" component={Complaints} />
+        <Route path="/events" component={Events} />
+        <Route component={NotFound} />
+      </Switch>
+    </Suspense>
   );
 }
 
