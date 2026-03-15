@@ -31,7 +31,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   const navItems = [
     { label: "The Pillars", href: "#pillars" },
-    { label: "Programme", href: "#doctor" },
+    { label: "How It Works", href: "#how-it-works" },
+    { label: "Events", href: "#events" },
     { label: "Testimonials", href: "#testimonials" },
     { label: "FAQ", href: "/faq" },
   ];

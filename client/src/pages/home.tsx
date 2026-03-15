@@ -1048,7 +1048,7 @@ export default function Home() {
       </section>
 
       {/* EVENTS & SPEAKING */}
-      <section className="py-24 md:py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="Events and speaking" data-testid="section-events">
+      <section id="events" className="py-24 md:py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="Events and speaking" data-testid="section-events">
         <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-16">
             <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">Events & Speaking</span>
@@ -1123,7 +1123,7 @@ export default function Home() {
       </section>
 
       {/* WHAT WORKING TOGETHER LOOKS LIKE */}
-      <section className="py-24 bg-[#F9F8F6] px-6 md:px-12" aria-label="What working together looks like" data-testid="section-how-it-works">
+      <section id="how-it-works" className="py-24 bg-[#F9F8F6] px-6 md:px-12" aria-label="What working together looks like" data-testid="section-how-it-works">
         <div className="container mx-auto">
           <div className="text-center mb-20">
             <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">The Process</span>
