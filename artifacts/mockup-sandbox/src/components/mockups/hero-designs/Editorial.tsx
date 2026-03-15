@@ -156,8 +156,8 @@ export default function Editorial() {
               
               {/* Floating Element */}
               <div className="absolute -bottom-10 -left-10 md:left-10 bg-white p-8 shadow-2xl max-w-xs border border-gray-100">
-                <p className="font-['Cormorant_Garamond'] italic text-2xl text-[#1D5536] mb-2">"The gold standard"</p>
-                <p className="font-['Montserrat'] text-[9px] uppercase tracking-widest text-gray-400">Evening Standard</p>
+                <p className="font-['Cormorant_Garamond'] italic text-2xl text-[#1D5536] mb-2">"It's completely different when a doctor takes you through your charts."</p>
+                <p className="font-['Montserrat'] text-[9px] uppercase tracking-widest text-gray-400">Jack, London 2012 Olympian</p>
               </div>
             </motion.div>
 

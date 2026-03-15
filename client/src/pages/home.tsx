@@ -617,11 +617,11 @@ export default function Home() {
                   {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
                 </div>
                 <p className="font-serif italic text-xl text-[#1A1A1A] mb-4 leading-snug" data-testid="text-hero-quote">
-                  "The level of detail is unmatched."
+                  "It's completely different when a doctor takes you through your charts."
                 </p>
                 <div className="flex items-center gap-3">
                   <div className="w-6 h-[1px] bg-[#1D5536]"></div>
-                  <p className="font-heading text-[9px] uppercase tracking-widest text-gray-500">CEO, London</p>
+                  <p className="font-heading text-[9px] uppercase tracking-widest text-gray-500">Jack, London 2012 Olympian</p>
                 </div>
               </motion.div>
             </motion.div>
