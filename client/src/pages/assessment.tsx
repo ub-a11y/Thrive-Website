@@ -471,15 +471,17 @@ export default function AssessmentPage() {
         title="Longevity Health Assessment"
         description="Complete your confidential health assessment for Thrive Doctor. Covers medical history, lifestyle, mental fitness, and health goals to build your personalised longevity plan."
       />
-      <div className="sticky top-[72px] z-40 bg-[#F9F8F6]/95 backdrop-blur-md">
-        <div className="container mx-auto px-6 md:px-12">
-          <div className="h-[2px] bg-gray-100">
-            <motion.div
-              className="h-full bg-[#1D5536]"
-              initial={false}
-              animate={{ width: `${progressPercent}%` }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
-            />
+      <div className="pt-28">
+        <div className="sticky top-[72px] z-40 bg-[#F9F8F6]/95 backdrop-blur-md">
+          <div className="container mx-auto px-6 md:px-12">
+            <div className="h-[2px] bg-gray-100">
+              <motion.div
+                className="h-full bg-[#1D5536]"
+                initial={false}
+                animate={{ width: `${progressPercent}%` }}
+                transition={{ duration: 0.5, ease: "easeInOut" }}
+              />
+            </div>
           </div>
         </div>
       </div>
