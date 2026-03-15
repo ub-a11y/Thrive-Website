@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Layout } from "@/components/layout";
 import { Link } from "wouter";
 import { CalendlyButton } from "@/components/calendly-embed";
@@ -58,6 +59,10 @@ const allFaqs = [
 ];
 
 export default function FAQ() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <Layout>
       <section className="pt-40 pb-32 px-6 md:px-12 bg-[#F9F8F6]" data-testid="section-faq-page">
@@ -84,7 +89,7 @@ export default function FAQ() {
             className="mb-20 text-center"
           >
             <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">
-              Inquiries
+              Enquiries
             </span>
             <h1 className="font-serif text-5xl md:text-6xl text-[#1D5536] mb-6">
               Frequently Asked Questions

@@ -859,7 +859,7 @@ export default function Home() {
       <section className="py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="Frequently asked questions" data-testid="section-faq">
         <div className="container mx-auto max-w-3xl">
           <div className="mb-20 text-center">
-            <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">Inquiries</span>
+            <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">Enquiries</span>
             <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536]">Frequently Asked Questions</h2>
             <div className="mt-6">
               <Link
