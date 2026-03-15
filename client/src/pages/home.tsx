@@ -658,18 +658,28 @@ function GoogleReviewsCarousel() {
 }
 
 function EventsCarousel() {
-  const [index, setIndex] = useState(0);
+  const [deskIndex, setDeskIndex] = useState(0);
+  const [mobIndex, setMobIndex] = useState(0);
   const eventCount = homepageEvents.length;
   const desktopVisible = 2;
   const maxDesktopIndex = eventCount - desktopVisible;
+  const maxMobileIndex = eventCount - 1;
 
-  const next = () => setIndex((prev) => (prev >= maxDesktopIndex ? 0 : prev + 1));
-  const prev = () => setIndex((prev) => (prev <= 0 ? maxDesktopIndex : prev - 1));
+  const nextDesk = () => setDeskIndex((prev) => (prev >= maxDesktopIndex ? 0 : prev + 1));
+  const prevDesk = () => setDeskIndex((prev) => (prev <= 0 ? maxDesktopIndex : prev - 1));
+  const nextMob = () => setMobIndex((prev) => (prev >= maxMobileIndex ? 0 : prev + 1));
+  const prevMob = () => setMobIndex((prev) => (prev <= 0 ? maxMobileIndex : prev - 1));
 
-  const handleSwipeEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: DragInfo) => {
+  const handleDesktopSwipe = (_event: MouseEvent | TouchEvent | PointerEvent, info: DragInfo) => {
     const swipe = info.offset.x + info.velocity.x * 0.5;
-    if (swipe < -50) next();
-    else if (swipe > 50) prev();
+    if (swipe < -50) nextDesk();
+    else if (swipe > 50) prevDesk();
+  };
+
+  const handleMobileSwipe = (_event: MouseEvent | TouchEvent | PointerEvent, info: DragInfo) => {
+    const swipe = info.offset.x + info.velocity.x * 0.5;
+    if (swipe < -50) nextMob();
+    else if (swipe > 50) prevMob();
   };
 
   return (
@@ -678,12 +688,12 @@ function EventsCarousel() {
         <div className="overflow-hidden">
           <motion.div
             className="flex gap-6 cursor-grab active:cursor-grabbing select-none"
-            animate={{ x: `calc(-${index} * (50% + 12px))` }}
+            animate={{ x: `calc(-${deskIndex} * (50% + 12px))` }}
             transition={{ type: "spring", stiffness: 200, damping: 30 }}
             drag="x"
             dragConstraints={{ left: 0, right: 0 }}
             dragElastic={0.2}
-            onDragEnd={handleSwipeEnd}
+            onDragEnd={handleDesktopSwipe}
           >
             {homepageEvents.map((event, i) => (
               <div
@@ -705,7 +715,7 @@ function EventsCarousel() {
         </div>
         <div className="flex justify-center items-center gap-4 mt-8">
           <button
-            onClick={prev}
+            onClick={prevDesk}
             className="w-11 h-11 rounded-full border border-gray-300 flex items-center justify-center transition-colors text-gray-500 hover:text-[#C9A96E] hover:border-[#C9A96E]"
             aria-label="Previous events"
             data-testid="button-event-prev"
@@ -716,19 +726,19 @@ function EventsCarousel() {
             {Array.from({ length: maxDesktopIndex + 1 }).map((_, i) => (
               <button
                 key={i}
-                onClick={() => setIndex(i)}
+                onClick={() => setDeskIndex(i)}
                 className="p-2 flex items-center justify-center"
                 aria-label={`Go to event set ${i + 1}`}
                 data-testid={`button-event-dot-${i}`}
               >
                 <span className={`block w-2 h-2 rounded-full transition-all duration-300 ${
-                  i === index ? "bg-[#C9A96E] w-6" : "bg-gray-300"
+                  i === deskIndex ? "bg-[#C9A96E] w-6" : "bg-gray-300"
                 }`} />
               </button>
             ))}
           </div>
           <button
-            onClick={next}
+            onClick={nextDesk}
             className="w-11 h-11 rounded-full border border-gray-300 flex items-center justify-center transition-colors text-gray-500 hover:text-[#C9A96E] hover:border-[#C9A96E]"
             aria-label="Next events"
             data-testid="button-event-next"
@@ -741,12 +751,12 @@ function EventsCarousel() {
       <div className="md:hidden overflow-hidden">
         <motion.div
           className="flex gap-4 cursor-grab active:cursor-grabbing select-none"
-          animate={{ x: `calc(-${index} * (100% + 16px))` }}
+          animate={{ x: `calc(-${mobIndex} * (100% + 16px))` }}
           transition={{ type: "spring", stiffness: 200, damping: 30 }}
           drag="x"
           dragConstraints={{ left: 0, right: 0 }}
           dragElastic={0.2}
-          onDragEnd={handleSwipeEnd}
+          onDragEnd={handleMobileSwipe}
         >
           {homepageEvents.map((event, i) => (
             <div
@@ -766,7 +776,7 @@ function EventsCarousel() {
         </motion.div>
         <div className="flex justify-center items-center gap-4 mt-6">
           <button
-            onClick={prev}
+            onClick={prevMob}
             className="w-11 h-11 rounded-full border border-gray-300 flex items-center justify-center transition-colors text-gray-500 hover:text-[#C9A96E] hover:border-[#C9A96E]"
             aria-label="Previous event"
             data-testid="button-event-prev-mobile"
@@ -777,19 +787,19 @@ function EventsCarousel() {
             {homepageEvents.map((_, i) => (
               <button
                 key={i}
-                onClick={() => setIndex(i)}
+                onClick={() => setMobIndex(i)}
                 className="p-2 flex items-center justify-center"
                 aria-label={`Go to event ${i + 1}`}
                 data-testid={`button-event-dot-mobile-${i}`}
               >
                 <span className={`block w-2 h-2 rounded-full transition-all duration-300 ${
-                  i === index ? "bg-[#C9A96E] w-6" : "bg-gray-300"
+                  i === mobIndex ? "bg-[#C9A96E] w-6" : "bg-gray-300"
                 }`} />
               </button>
             ))}
           </div>
           <button
-            onClick={next}
+            onClick={nextMob}
             className="w-11 h-11 rounded-full border border-gray-300 flex items-center justify-center transition-colors text-gray-500 hover:text-[#C9A96E] hover:border-[#C9A96E]"
             aria-label="Next event"
             data-testid="button-event-next-mobile"
