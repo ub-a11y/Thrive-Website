@@ -9,6 +9,7 @@ import FAQ from "@/pages/faq";
 import Privacy from "@/pages/privacy";
 import Terms from "@/pages/terms";
 import Complaints from "@/pages/complaints";
+import Events from "@/pages/events";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
       <Route path="/complaints" component={Complaints} />
+      <Route path="/events" component={Events} />
       <Route component={NotFound} />
     </Switch>
   );
