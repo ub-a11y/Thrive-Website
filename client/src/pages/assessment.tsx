@@ -1,15 +1,14 @@
 import { useState, useCallback, useEffect } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ArrowLeft, CheckCircle, Loader2 } from "lucide-react";
+import { ArrowRight, ArrowLeft, CheckCircle, Loader2, Shield } from "lucide-react";
 import { Link } from "wouter";
 import { Layout } from "@/components/layout";
 import { PageHead } from "@/components/page-head";
 import type { InsertAssessment } from "@shared/schema";
-import logoImg from "@assets/naked_logo_optimized.webp";
 
 const SECTIONS = [
-  { title: "Contact Details", subtitle: "Let's start with the basics" },
+  { title: "Contact Details", subtitle: "" },
   { title: "Main Reason for Enquiring", subtitle: "Tell us what matters most to you" },
   { title: "Basic Medical Context", subtitle: "Help us understand your health background" },
   { title: "Lifestyle Snapshot", subtitle: "A quick look at your daily habits" },
@@ -542,26 +541,44 @@ export default function AssessmentPage() {
 
       <div className="pt-8 pb-16 px-6">
         <div className="container mx-auto max-w-2xl">
-          <div className="mb-6">
-            <Link href="/" className="inline-block mb-6" data-testid="link-assessment-logo">
-              <img src={logoImg} alt="Thrive Doctor" className="h-12 w-12 object-contain" />
-            </Link>
+          {currentStep > 0 && (
+            <button
+              type="button"
+              onClick={goBack}
+              className="flex items-center gap-2 text-gray-400 hover:text-[#1A1A1A] transition-colors font-heading text-[11px] uppercase tracking-[0.15em] mb-8"
+              data-testid="button-prev-step"
+            >
+              <ArrowLeft size={14} /> Back
+            </button>
+          )}
+
+          <div className="mb-8">
             <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] mb-2" data-testid="text-step-indicator">
               Step {currentStep + 1} of {TOTAL_STEPS}
             </p>
             <h1 className="font-serif text-3xl md:text-4xl text-[#1A1A1A]" data-testid="text-section-title">
               {SECTIONS[currentStep].title}
             </h1>
-            <p className="text-gray-500 font-light mt-2" data-testid="text-section-subtitle">
-              {SECTIONS[currentStep].subtitle}
-            </p>
+            {SECTIONS[currentStep].subtitle && (
+              <p className="text-gray-500 font-light mt-2" data-testid="text-section-subtitle">
+                {SECTIONS[currentStep].subtitle}
+              </p>
+            )}
           </div>
 
           {currentStep === 0 && (
-            <div className="mb-10 p-6 bg-[#1D5536]/5 border border-[#1D5536]/10">
-              <p className="text-sm text-[#1A1A1A] font-light leading-relaxed" data-testid="text-intro-message">
-                {INTRO_TEXT}
-              </p>
+            <div className="mb-10 flex gap-4 items-start" data-testid="intro-message-block">
+              <div className="flex-shrink-0 mt-0.5">
+                <div className="w-9 h-9 rounded-full bg-[#1D5536]/8 flex items-center justify-center">
+                  <Shield size={16} className="text-[#1D5536]" aria-hidden="true" />
+                </div>
+              </div>
+              <div>
+                <p className="font-serif text-base text-[#1D5536] mb-1">Reviewed by a Doctor</p>
+                <p className="text-sm text-gray-500 font-light leading-relaxed" data-testid="text-intro-message">
+                  {INTRO_TEXT}
+                </p>
+              </div>
             </div>
           )}
 
@@ -599,20 +616,7 @@ export default function AssessmentPage() {
             </div>
           )}
 
-          <div className="flex justify-between items-center mt-12 pt-8 border-t border-gray-100">
-            {currentStep > 0 ? (
-              <button
-                type="button"
-                onClick={goBack}
-                className="flex items-center gap-2 text-gray-500 hover:text-[#1A1A1A] transition-colors font-heading text-[11px] uppercase tracking-[0.15em]"
-                data-testid="button-prev-step"
-              >
-                <ArrowLeft size={14} /> Back
-              </button>
-            ) : (
-              <div />
-            )}
-
+          <div className="flex justify-end mt-12 pt-8 border-t border-gray-100">
             {isLastStep ? (
               <button
                 type="button"
