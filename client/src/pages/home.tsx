@@ -1051,10 +1051,10 @@ export default function Home() {
       <section id="events" className="py-24 md:py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="Events and speaking" data-testid="section-events">
         <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-16">
-            <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">Events & Speaking</span>
-            <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536] mb-4">Recent Appearances</h2>
+            <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">Recent Appearances</span>
+            <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536] mb-4">Events and Speaking</h2>
             <p className="text-gray-500 font-light max-w-lg mx-auto">
-              Keynotes, panels, and conversations on longevity medicine and elite performance.
+              Selected talks, events and industry conversations
             </p>
           </div>
 
