@@ -1,41 +1,57 @@
 import { useEffect } from "react";
 import { Layout } from "@/components/layout";
 import { Link } from "wouter";
-import { ArrowLeft, Calendar } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
+import evtCoachesCongress from "@assets/Coaches_Congress_1773595464446.jpg";
+import evtSolCampbell from "@assets/Sol_Campbell_1773595464447.jpg";
+import evtJonnyWilkinson from "@assets/Jonny_Wilkinson_1773595464446.jpg";
+import evtIndustryInterview from "@assets/Industry_Interview_1773595464446.jpg";
+import evtCWagett from "@assets/C.Wagett_1773595464444.jpg";
+import evtCanterbury from "@assets/Canterbury_1773595464445.jpg";
+import evtOmLife from "@assets/OmLife_1773595464447.jpg";
+import evtChislehurst from "@assets/Chislehurst_1773595464445.jpg";
 
 const events = [
   {
     title: "Coaches Congress at Twickenham Stadium",
     description: "A keynote on the rise of the Longevity Hub and the growing role of doctor-led care in elite fitness environments.",
+    image: evtCoachesCongress,
   },
   {
     title: "In Conversation with Sol Campbell",
     description: "A long-form discussion on longevity, resilience, and sustaining high performance over time.",
+    image: evtSolCampbell,
   },
   {
     title: "A Conversation with Jonny Wilkinson",
     description: "A discussion on sustaining elite performance over time without sacrificing long-term health.",
+    image: evtJonnyWilkinson,
   },
   {
     title: "Industry Interview: The Future of Gym-Based Healthcare",
     description: "Exploring how fitness environments can evolve into more complete, prevention-led health settings.",
+    image: evtIndustryInterview,
   },
   {
     title: "In Conversation with Third Space CEO C. Waggett",
     description: "Discussing the growing relationship between premium fitness, prevention, and doctor-led longevity care.",
+    image: evtCWagett,
   },
   {
     title: "Exclusive Fitness Masterclass, Canterbury",
     description: "A live session on the 5 Pillars of Longevity for a boutique studio audience in Canterbury.",
+    image: evtCanterbury,
   },
   {
     title: "OmLife Longevity Event, Islington",
     description: "A private event for professionals, centred on longevity, prevention, and time-efficient health strategies.",
+    image: evtOmLife,
   },
   {
     title: "Chislehurst Society: Longevity & Ageing Well",
     description: "A live masterclass for Chislehurst Society members on ageing well and how to add quality years.",
+    image: evtChislehurst,
   },
 ];
 
@@ -90,9 +106,13 @@ export default function Events() {
                 className="bg-white border border-gray-200 rounded-xl overflow-hidden group"
                 data-testid={`card-event-${i}`}
               >
-                <div className="aspect-[16/9] bg-gradient-to-br from-[#1D5536] to-[#163f28] flex items-center justify-center relative overflow-hidden">
-                  <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTAgMGg2MHY2MEgweiIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz48L3N2Zz4=')] opacity-50" />
-                  <Calendar className="text-[#C9A96E]/30 group-hover:text-[#C9A96E]/50 transition-colors duration-500" size={48} strokeWidth={1} />
+                <div className="aspect-[16/9] overflow-hidden">
+                  <img
+                    src={event.image}
+                    alt={event.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
                 </div>
                 <div className="p-6 md:p-8">
                   <h3 className="font-serif text-xl md:text-2xl text-[#1D5536] mb-3 leading-tight">

@@ -16,7 +16,6 @@ import {
   HeartPulse,
   Search,
   TrendingUp,
-  Calendar,
 } from "lucide-react";
 import {
   Accordion,
@@ -40,6 +39,10 @@ import sunlightenLogo from "@assets/Sunlighten_1773588979381.png";
 import eleyLogo from "@assets/Eley_Fitness_1773496064944.png";
 import exclusiveLogo from "@assets/exclusive_fitness_1773496064944.png";
 import clubKingswoodLogo from "@assets/club_kingswood_logo_1773496064944.png";
+import evtCoachesCongress from "@assets/Coaches_Congress_1773595464446.jpg";
+import evtSolCampbell from "@assets/Sol_Campbell_1773595464447.jpg";
+import evtJonnyWilkinson from "@assets/Jonny_Wilkinson_1773595464446.jpg";
+import evtChislehurst from "@assets/Chislehurst_1773595464445.jpg";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 40 },
@@ -169,18 +172,22 @@ const homepageEvents = [
   {
     title: "Coaches Congress at Twickenham Stadium",
     description: "A keynote on the rise of the Longevity Hub and doctor-led care in elite fitness.",
+    image: evtCoachesCongress,
   },
   {
     title: "In Conversation with Sol Campbell",
     description: "A discussion on longevity, resilience, and sustaining high performance over time.",
+    image: evtSolCampbell,
   },
   {
     title: "A Conversation with Jonny Wilkinson",
     description: "Discussing how to sustain elite performance without sacrificing long-term health.",
+    image: evtJonnyWilkinson,
   },
   {
     title: "Chislehurst Society: Longevity & Ageing Well",
     description: "A live masterclass on ageing well and how to add quality years.",
+    image: evtChislehurst,
   },
 ];
 
@@ -704,8 +711,8 @@ function EventsCarousel() {
                 style={{ width: "calc(50% - 12px)" }}
                 data-testid={`card-event-home-${i}`}
               >
-                <div className="aspect-[16/9] bg-[#1D5536]/5 flex items-center justify-center">
-                  <Calendar className="w-10 h-10 text-[#1D5536]/30" strokeWidth={1} />
+                <div className="aspect-[16/9] overflow-hidden">
+                  <img src={event.image} alt={event.title} className="w-full h-full object-cover" loading="lazy" />
                 </div>
                 <div className="p-6">
                   <h3 className="font-serif text-xl text-[#1A1A1A] mb-2">{event.title}</h3>
@@ -766,8 +773,8 @@ function EventsCarousel() {
               className="flex-shrink-0 w-full bg-white border border-gray-200 rounded-sm overflow-hidden"
               data-testid={`card-event-home-mobile-${i}`}
             >
-              <div className="aspect-[16/9] bg-[#1D5536]/5 flex items-center justify-center">
-                <Calendar className="w-10 h-10 text-[#1D5536]/30" strokeWidth={1} />
+              <div className="aspect-[16/9] overflow-hidden">
+                <img src={event.image} alt={event.title} className="w-full h-full object-cover" loading="lazy" />
               </div>
               <div className="p-6">
                 <h3 className="font-serif text-xl text-[#1A1A1A] mb-2">{event.title}</h3>
