@@ -45,7 +45,7 @@ function getAdaptiveError(field: string, zodMessage: string): string {
   }
 }
 
-export function ConsultationForm() {
+export function ConsultationForm({ onSuccess }: { onSuccess?: () => void } = {}) {
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -69,6 +69,7 @@ export function ConsultationForm() {
         message: "",
       });
       setErrors({});
+      onSuccess?.();
     },
   });
 
@@ -323,7 +324,7 @@ export function ContactFormModal({ open, onClose }: { open: boolean; onClose: ()
             </button>
             <h3 className="font-serif text-2xl text-[#F9F8F6] mb-2">Send Us a Message</h3>
             <p className="text-sm text-[#F9F8F6]/60 mb-8">We'll get back to you within 24 hours.</p>
-            <ConsultationForm />
+            <ConsultationForm onSuccess={onClose} />
           </motion.div>
         </motion.div>
       )}
