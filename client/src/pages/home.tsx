@@ -739,7 +739,7 @@ export default function Home() {
                   <img
                     src={partner.src}
                     alt={partner.name}
-                    className="w-full h-auto object-contain max-h-10 sm:max-h-12 md:max-h-14"
+                    className="w-full h-auto object-contain max-h-14"
                     loading="lazy"
                   />
                 </div>
