@@ -12,50 +12,58 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const allFaqs = [
+const allFaqs: { q: string; a: string | React.ReactNode }[] = [
   {
     q: "Do I need to live in London?",
-    a: "No. While our clinic is based in London, the majority of our programme is delivered via video consultations. We work with patients across the UK and internationally. Diagnostic kits are posted directly to you, and all consultations, reviews, and ongoing support happen remotely. If you're local, in-person sessions are available but not required.",
-  },
-  {
-    q: "Who is this programme designed for?",
-    a: "High-performing individuals, executives, and professionals who are proactive about their health span, want to reverse early signs of metabolic decline, or are looking to optimise their physical and cognitive performance.",
+    a: "No. While Thrive Doctor is based in London, the programme is delivered remotely across the UK through video consultations, doctor support, and home-delivered testing where appropriate. Living in London is not necessary.",
   },
   {
     q: "What does a longevity doctor do?",
-    a: "We focus on preventative and highly-personalised medicine. Rather than just treating symptoms, we use advanced diagnostics to identify the root causes of ageing and disease, providing actionable protocols to optimise your baseline.",
+    a: "A longevity doctor specialises in preventative and performance medicine. We use glucose data, VO\u2082 max testing, biomarkers, sleep analysis, and clinical review to identify your biggest levers, improve long-term health, and support you between consultations.",
   },
   {
     q: "What does a programme include?",
-    a: "A typical three-month programme includes weekly or fortnightly video consultations, direct doctor support between sessions, a comprehensive longevity assessment, a personalised plan covering all Five Pillars, a diagnostic kit with live glucose monitors, VO\u2082 max assessments, sleep and recovery analysis, and optional biomarkers and genetic testing.",
-  },
-  {
-    q: "What results can I expect?",
-    a: "While individual results vary, clients typically see improved energy levels, better sleep quality, metabolic reversal (such as pre-diabetes), improved cardiovascular markers, and enhanced cognitive focus within the first three months.",
+    a: "This is a bespoke service. A typical three-month programme includes weekly or fortnightly video consultations, direct doctor support between sessions, a comprehensive longevity assessment, a personalised plan covering all Five Pillars, continuous glucose monitoring, VO\u2082 max assessments, sleep and recovery analysis, and optional biomarkers or genetic testing.",
   },
   {
     q: "Is this safe if I have existing health conditions?",
-    a: "Yes. As a medically-led practice, all protocols are designed around your specific health history, current medications, and unique physiology. We ensure all interventions are medically sound.",
+    a: "Yes. We routinely support individuals managing diabetes, hypertension, high cholesterol, and mood-related conditions. All recommendations are personalised, clinically monitored, and designed around your health history, current medication, and wider medical context.",
   },
   {
     q: "Can you work with my GP or other doctors?",
-    a: "Absolutely. We view ourselves as a complementary layer to your existing healthcare team, and we can liaise directly with your GP or specialists when required.",
-  },
-  {
-    q: "What is the time commitment?",
-    a: "The protocols are designed to integrate seamlessly into busy lives. The initial assessment requires a few hours over a couple of weeks, followed by bi-weekly check-ins and the implementation of daily habits.",
-  },
-  {
-    q: "Why is the programme three months?",
-    a: "Three months is the minimum time required to establish new physiological baselines, see measurable changes in biomarkers like HbA1c, and embed lasting behavioral changes.",
-  },
-  {
-    q: "What happens after the three-month programme?",
-    a: "Most clients graduate to a maintenance phase, involving quarterly reviews and continued direct access to ensure long-term adherence and to adjust protocols as their health improves.",
+    a: "Yes. With your consent, we can work alongside your GP, specialist, or wider healthcare team to create a more unified plan for your long-term health. We do not replace them. We focus on proactive, preventative, and performance medicine.",
   },
   {
     q: "How is this different from wellness coaching?",
-    a: "We are a clinical medical practice. Every recommendation is rooted in peer-reviewed science, driven by clinical diagnostics, and overseen by a registered medical doctor.",
+    a: "This is medical, not cosmetic. All consultations are with doctors using diagnostics, biomarkers, metabolic data, sleep analysis, and VO\u2082 max assessments. Everything is measurable, evidence-based, and designed to produce meaningful improvements in healthspan.",
+  },
+  {
+    q: "What happens after the three-month programme?",
+    a: "Most clients move into an ongoing review phase with fortnightly, monthly, or quarterly follow-up. This helps maintain progress, refine the plan, and strengthen long-term results.",
+  },
+  {
+    q: "Who is this programme designed for?",
+    a: "This programme is designed for founders, executives, professionals, and high-performing individuals who want measurable improvement in long-term health, energy, performance, and disease risk. It is best suited to people who value precision, structured medical guidance, and a highly personalised approach.",
+  },
+  {
+    q: "What results can I expect?",
+    a: "Results vary depending on your starting point, consistency, and goals, but clients commonly see improvements in energy, sleep, metabolic control, cardiovascular markers, body composition, fitness, and cognitive clarity. For those with early metabolic dysfunction, it is also possible to see meaningful improvement in markers such as blood pressure, HbA1c, and medication reliance under medical guidance.",
+  },
+  {
+    q: "What is the time commitment?",
+    a: "The programme is designed to fit around demanding lives. Consultations are usually one hour each week or fortnight, with the wider plan built to run quietly in the background of your work, travel, and family life. Most clients are not asked to overhaul everything at once, but to implement targeted changes that deliver the greatest return.",
+  },
+  {
+    q: "Why is the programme three months?",
+    a: "Three months is the minimum period that allows us to collect meaningful data, identify patterns, implement precise interventions, and assess whether the changes are working. It also gives enough time for improvements in areas such as glucose control, sleep, recovery, fitness, and behaviour to become measurable and more sustainable.",
+  },
+  {
+    q: "Do you replace my GP?",
+    a: "No. Your GP remains responsible for acute issues, established medical conditions, and general primary care. Thrive Doctor focuses on optimisation, prevention, and long-term performance, and where appropriate we can work alongside your GP or wider healthcare team.",
+  },
+  {
+    q: "Do you offer one-off consultations?",
+    a: "calendly-special",
   },
 ];
 
@@ -114,7 +122,20 @@ export default function FAQ() {
                     {faq.q}
                   </AccordionTrigger>
                   <AccordionContent className="text-base font-light text-gray-600 leading-relaxed pb-6">
-                    {faq.a}
+                    {faq.a === "calendly-special" ? (
+                      <span>
+                        We do not usually offer traditional one-off appointments as a standalone service. Most people begin with an{" "}
+                        <CalendlyButton
+                          className="inline text-[#1D5536] underline underline-offset-4 decoration-[#C9A96E] hover:text-[#C9A96E] transition-colors cursor-pointer font-normal"
+                          data-testid="button-faq-initial-consultation"
+                        >
+                          Initial Consultation
+                        </CalendlyButton>
+                        {" "}or a <strong className="font-semibold text-[#1A1A1A]">2-Week Metabolic Assessment</strong> so we can understand your health priorities and recommend the most appropriate next step. This typically includes two weeks of continuous glucose monitoring, VO₂ max testing, doctor review, and a consultation to clarify the best next step.
+                      </span>
+                    ) : (
+                      faq.a
+                    )}
                   </AccordionContent>
                 </AccordionItem>
               ))}
