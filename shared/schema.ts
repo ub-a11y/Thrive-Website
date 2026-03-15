@@ -24,7 +24,7 @@ export const consultationRequests = pgTable("consultation_requests", {
   email: text("email").notNull(),
   phone: text("phone"),
   interest: text("interest").notNull(),
-  message: text("message"),
+  message: text("message").notNull(),
   status: text("status").notNull().default("new"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
@@ -34,6 +34,7 @@ export const insertConsultationRequestSchema = createInsertSchema(consultationRe
   firstName: z.string().min(1, "First name is required"),
   lastName: z.string().min(1, "Last name is required"),
   interest: z.string().min(1, "Please select your area of interest"),
+  message: z.string().min(1, "Message is required"),
 }).omit({
   id: true,
   createdAt: true,

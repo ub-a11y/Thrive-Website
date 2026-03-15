@@ -37,6 +37,8 @@ function getAdaptiveError(field: string, zodMessage: string): string {
       return zodMessage;
     case "interest":
       return "Please select what you're interested in";
+    case "message":
+      return "Please tell us about your health goals or concerns";
     default:
       return zodMessage;
   }
@@ -221,17 +223,23 @@ export function ConsultationForm() {
         {errors.interest && <p id="error-interest" className="text-xs text-red-400 mt-1" role="alert" data-testid="error-interest">{errors.interest}</p>}
       </div>
       <div className="space-y-2">
-        <label htmlFor="message" className="text-xs font-heading font-bold uppercase tracking-widest text-[#F9F8F6]/60">Message</label>
+        <label htmlFor="message" className="text-xs font-heading font-bold uppercase tracking-widest text-[#F9F8F6]/60">
+          Message <span className="text-red-400" aria-hidden="true">*</span>
+        </label>
         <textarea
           id="message"
           name="message"
           value={formData.message}
           onChange={handleChange}
           rows={4}
-          className="w-full border border-[#F9F8F6]/20 p-3 focus:outline-none focus:border-[#C9A96E] focus:ring-0 transition-colors bg-transparent text-[#F9F8F6] placeholder:text-[#F9F8F6]/30 resize-none"
+          className={`w-full border ${errors.message ? 'border-red-400' : 'border-[#F9F8F6]/20'} p-3 focus:outline-none focus:border-[#C9A96E] focus:ring-0 transition-colors bg-transparent text-[#F9F8F6] placeholder:text-[#F9F8F6]/30 resize-none`}
           placeholder="Tell us about your health goals or any specific concerns..."
+          aria-required="true"
+          aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? "error-message" : undefined}
           data-testid="textarea-message"
         />
+        {errors.message && <p id="error-message" className="text-xs text-red-400 mt-1" role="alert" data-testid="error-message">{errors.message}</p>}
       </div>
       {mutation.isError && (
         <div className="p-4 bg-red-900/30 border border-red-400/30 text-red-300 text-sm" role="alert" data-testid="consultation-error">
