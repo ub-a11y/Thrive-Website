@@ -31,18 +31,18 @@ interface DragInfo {
 }
 import heroImg from "@assets/editorial-hero.webp";
 import doctorImg from "@assets/Medical_Director_Picture_optimized.webp";
-import russellThumb from "@assets/Russell_thumbnail_1773496064940.jpg";
-import jackieThumb from "@assets/JACKIE_THUMBNAIL_1773496064943.jpg";
-import olympianThumb from "@assets/OLYMPIAN_THUMBNAIL_1773496064943.jpg";
-import vivoLogo from "@assets/vivobarefoot_horizontal_logo_1773588259973.png";
-import sunlightenLogo from "@assets/Sunlighten_1773588979381.png";
-import eleyLogo from "@assets/Eley_Fitness_1773496064944.png";
-import exclusiveLogo from "@assets/exclusive_fitness_1773496064944.png";
-import clubKingswoodLogo from "@assets/club_kingswood_logo_1773496064944.png";
-import evtCoachesCongress from "@assets/Coaches_Congress_1773595464446.jpg";
-import evtSolCampbell from "@assets/Sol_Campbell_1773595464447.jpg";
-import evtJonnyWilkinson from "@assets/Jonny_Wilkinson_1773595464446.jpg";
-import evtChislehurst from "@assets/Chislehurst_1773595464445.jpg";
+import russellThumb from "@assets/Russell_thumbnail_optimized.webp";
+import jackieThumb from "@assets/JACKIE_THUMBNAIL_optimized.webp";
+import olympianThumb from "@assets/OLYMPIAN_THUMBNAIL_optimized.webp";
+import vivoLogo from "@assets/vivobarefoot_optimized.webp";
+import sunlightenLogo from "@assets/Sunlighten_optimized.webp";
+import eleyLogo from "@assets/Eley_Fitness_optimized.webp";
+import exclusiveLogo from "@assets/exclusive_fitness_optimized.webp";
+import clubKingswoodLogo from "@assets/club_kingswood_optimized.webp";
+import evtCoachesCongress from "@assets/Coaches_Congress_optimized.webp";
+import evtSolCampbell from "@assets/Sol_Campbell_optimized.webp";
+import evtJonnyWilkinson from "@assets/Jonny_Wilkinson_optimized.webp";
+import evtChislehurst from "@assets/Chislehurst_optimized.webp";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 40 },

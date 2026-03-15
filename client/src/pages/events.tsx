@@ -3,14 +3,14 @@ import { Layout } from "@/components/layout";
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
-import evtCoachesCongress from "@assets/Coaches_Congress_1773595464446.jpg";
-import evtSolCampbell from "@assets/Sol_Campbell_1773595464447.jpg";
-import evtJonnyWilkinson from "@assets/Jonny_Wilkinson_1773595464446.jpg";
-import evtIndustryInterview from "@assets/Industry_Interview_1773595464446.jpg";
-import evtCWagett from "@assets/C.Wagett_1773595464444.jpg";
-import evtCanterbury from "@assets/Canterbury_1773595464445.jpg";
-import evtOmLife from "@assets/OmLife_1773595464447.jpg";
-import evtChislehurst from "@assets/Chislehurst_1773595464445.jpg";
+import evtCoachesCongress from "@assets/Coaches_Congress_optimized.webp";
+import evtSolCampbell from "@assets/Sol_Campbell_optimized.webp";
+import evtJonnyWilkinson from "@assets/Jonny_Wilkinson_optimized.webp";
+import evtIndustryInterview from "@assets/Industry_Interview_optimized.webp";
+import evtCWagett from "@assets/C_Wagett_optimized.webp";
+import evtCanterbury from "@assets/Canterbury_optimized.webp";
+import evtOmLife from "@assets/OmLife_optimized.webp";
+import evtChislehurst from "@assets/Chislehurst_optimized.webp";
 
 const events = [
   {
