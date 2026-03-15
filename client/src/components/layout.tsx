@@ -19,7 +19,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
       setPastHero(window.scrollY > 500);
-      setCtaGold(window.scrollY > 800);
+      setCtaGold(window.scrollY > 2000);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
