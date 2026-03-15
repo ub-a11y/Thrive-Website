@@ -262,7 +262,7 @@ export function ConsultationForm({ onSuccess }: { onSuccess?: () => void } = {})
             </>
           ) : (
             <>
-              Request Consultation <ArrowRight size={16} aria-hidden="true" />
+              Send Message <ArrowRight size={16} aria-hidden="true" />
             </>
           )}
         </button>
