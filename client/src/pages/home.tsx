@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout";
 import { PageHead } from "@/components/page-head";
 import { ConsultationForm } from "@/components/consultation-form";
 import { CalendlyButton } from "@/components/calendly-embed";
+import { NewsletterForm } from "@/components/newsletter-form";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -17,6 +18,7 @@ import {
   HeartPulse,
   Search,
   TrendingUp,
+  Mail,
 } from "lucide-react";
 import {
   Accordion,
@@ -1247,6 +1249,17 @@ export default function Home() {
         </div>
       </section>
 
+      {/* THE LONGEVITY BRIEFING — Newsletter */}
+      <section id="longevity-briefing" className="py-20 bg-[#F9F8F6] px-6 md:px-12 border-t border-[#1D5536]/15" aria-label="Newsletter signup" data-testid="section-longevity-briefing">
+        <div className="container mx-auto max-w-xl text-center">
+          <Mail size={28} className="text-[#C9A96E] mx-auto mb-6" aria-hidden="true" />
+          <h2 className="font-serif text-3xl md:text-4xl text-[#1D5536] mb-4">The Longevity Briefing</h2>
+          <p className="font-sans font-light text-base text-gray-600 mb-8 leading-relaxed">
+            Curated medical insights and performance strategies, delivered directly to your inbox.
+          </p>
+          <NewsletterForm variant="light" />
+        </div>
+      </section>
 
       {/* FINAL CTA - Vertically Stacked */}
       <section id="contact" className="py-24 bg-[#F9F8F6] px-6 md:px-12" aria-label="Start your longevity journey" data-testid="section-final-cta">
