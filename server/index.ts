@@ -1,12 +1,31 @@
 import express, { type Request, Response, NextFunction } from "express";
 import compression from "compression";
+import helmet from "helmet";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
 
 const app = express();
+app.set("trust proxy", 1);
 const httpServer = createServer(app);
 
+const isDev = process.env.NODE_ENV !== "production";
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: isDev
+        ? ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://assets.calendly.com"]
+        : ["'self'", "'unsafe-inline'", "https://assets.calendly.com"],
+      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://assets.calendly.com"],
+      fontSrc: ["'self'", "https://fonts.gstatic.com"],
+      imgSrc: ["'self'", "data:", "blob:"],
+      connectSrc: ["'self'", "https://*.calendly.com", "https://calendly.com", ...(isDev ? ["ws:", "wss:"] : [])],
+      frameSrc: ["'self'", "https://calendly.com", "https://*.calendly.com"],
+    },
+  },
+  crossOriginEmbedderPolicy: false,
+}));
 app.use(compression());
 
 declare module "http" {

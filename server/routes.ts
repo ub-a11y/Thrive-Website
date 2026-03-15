@@ -1,15 +1,68 @@
 import type { Express } from "express";
-import { createServer, type Server } from "http";
+import { type Server } from "http";
+import rateLimit from "express-rate-limit";
 import { storage } from "./storage";
 import { insertConsultationRequestSchema, insertNewsletterSchema, insertAssessmentSchema } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
+
+const formLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many submissions. Please try again in a few minutes.",
+  },
+});
+
+const strictLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 3,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many submissions. Please try again later.",
+  },
+});
+
+function timingSafeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  let result = 0;
+  for (let i = 0; i < bufA.length; i++) {
+    result |= bufA[i] ^ bufB[i];
+  }
+  return result === 0;
+}
+
+function requireAdminKey(req: any, res: any, next: any) {
+  const adminKey = process.env.ADMIN_API_KEY;
+  if (!adminKey) {
+    return res.status(503).json({
+      success: false,
+      message: "Admin access is not configured.",
+    });
+  }
+
+  const providedKey = req.headers["x-admin-key"] as string | undefined;
+  if (!providedKey || !timingSafeEqual(providedKey, adminKey)) {
+    return res.status(401).json({
+      success: false,
+      message: "Unauthorized. Valid admin credentials required.",
+    });
+  }
+
+  next();
+}
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // Submit consultation request
-  app.post("/api/consultation-requests", async (req, res) => {
+  app.post("/api/consultation-requests", formLimiter, async (req, res) => {
     try {
       const validatedData = insertConsultationRequestSchema.parse(req.body);
       const request = await storage.createConsultationRequest(validatedData);
@@ -36,8 +89,7 @@ export async function registerRoutes(
     }
   });
 
-  // Get all consultation requests (admin endpoint - would need auth in production)
-  app.get("/api/consultation-requests", async (req, res) => {
+  app.get("/api/consultation-requests", requireAdminKey, async (_req, res) => {
     try {
       const requests = await storage.getAllConsultationRequests();
       res.json({
@@ -53,8 +105,7 @@ export async function registerRoutes(
     }
   });
 
-  // Newsletter subscription
-  app.post("/api/newsletter", async (req, res) => {
+  app.post("/api/newsletter", formLimiter, async (req, res) => {
     try {
       const validatedData = insertNewsletterSchema.parse(req.body);
       const subscriber = await storage.createNewsletterSubscriber(validatedData);
@@ -88,7 +139,7 @@ export async function registerRoutes(
     }
   });
 
-  app.post("/api/assessments", async (req, res) => {
+  app.post("/api/assessments", strictLimiter, async (req, res) => {
     try {
       const validatedData = insertAssessmentSchema.parse(req.body);
       const submission = await storage.createAssessmentSubmission(validatedData);

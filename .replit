@@ -72,3 +72,8 @@ mockupState = "FULLSTACK"
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 120000
+
+[userenv]
+
+[userenv.shared]
+ADMIN_API_KEY = "f22be2ba7e12ccc341085bf89b0d745c2279c32c897c4c34a34e373c27cdb033"
