@@ -227,91 +227,86 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <p className="font-sans font-light text-sm text-[#F9F8F6]/70">
                 Doctor-led longevity medicine, based in London.
               </p>
+              <button
+                onClick={() => setContactOpen(true)}
+                className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mt-2 hover:text-[#F9F8F6] transition-colors cursor-pointer text-left"
+                data-testid="button-footer-contact"
+              >
+                Contact
+              </button>
+              <ul className="space-y-3 text-sm text-[#F9F8F6]/70 font-light">
+                <li>
+                  <a
+                    href="#message-form"
+                    onClick={(e) => {
+                      if (location !== "/") {
+                        e.preventDefault();
+                        window.location.href = "/#message-form";
+                      } else {
+                        e.preventDefault();
+                        const el = document.querySelector("#message-form");
+                        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }
+                    }}
+                    className="hover:text-[#C9A96E] transition-colors cursor-pointer"
+                    data-testid="link-footer-london"
+                  >
+                    London, UK
+                  </a>
+                </li>
+                <li>Video consultations available</li>
+                <li>
+                  <a
+                    href="mailto:team@thrivedoctor.health"
+                    className="hover:text-[#C9A96E] transition-colors"
+                    data-testid="link-footer-email"
+                  >
+                    team@thrivedoctor.health
+                  </a>
+                </li>
+              </ul>
             </div>
 
-            <div className="flex flex-col md:flex-row gap-12">
-              <div>
-                <button
-                  onClick={() => setContactOpen(true)}
-                  className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-4 hover:text-[#F9F8F6] transition-colors cursor-pointer block"
-                  data-testid="button-footer-contact"
-                >
-                  Contact
-                </button>
-                <ul className="space-y-3 text-sm text-[#F9F8F6]/70 font-light">
-                  <li>
-                    <a
-                      href="#message-form"
-                      onClick={(e) => {
-                        if (location !== "/") {
-                          e.preventDefault();
-                          window.location.href = "/#message-form";
-                        } else {
-                          e.preventDefault();
-                          const el = document.querySelector("#message-form");
-                          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-                        }
-                      }}
-                      className="hover:text-[#C9A96E] transition-colors cursor-pointer"
-                      data-testid="link-footer-london"
-                    >
-                      London, UK
-                    </a>
-                  </li>
-                  <li>Video consultations available</li>
-                  <li>
-                    <a
-                      href="mailto:team@thrivedoctor.health"
-                      className="hover:text-[#C9A96E] transition-colors"
-                      data-testid="link-footer-email"
-                    >
-                      team@thrivedoctor.health
-                    </a>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-4">
-                  Quick Links
-                </h4>
-                <ul className="space-y-3 text-sm text-[#F9F8F6]/70 font-light">
-                  <li>
-                    <Link href="/faq" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-faq">
-                      Frequently Asked Questions
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/events" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-events">
-                      Events & Speaking
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/assessment" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-assessment">
-                      Health Assessment
-                    </Link>
-                  </li>
-                  <li>
-                    <a
-                      href="#longevity-briefing"
-                      onClick={(e) => {
-                        if (location !== "/") {
-                          e.preventDefault();
-                          window.location.href = "/#longevity-briefing";
-                        } else {
-                          e.preventDefault();
-                          const el = document.querySelector("#longevity-briefing");
-                          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-                        }
-                      }}
-                      className="hover:text-[#C9A96E] transition-colors cursor-pointer"
-                      data-testid="link-footer-subscribe"
-                    >
-                      Subscribe
-                    </a>
-                  </li>
-                </ul>
-              </div>
+            <div>
+              <h4 className="font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-4">
+                Quick Links
+              </h4>
+              <ul className="space-y-3 text-sm text-[#F9F8F6]/70 font-light">
+                <li>
+                  <Link href="/faq" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-faq">
+                    Frequently Asked Questions
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/events" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-events">
+                    Events & Speaking
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/assessment" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-assessment">
+                    Health Assessment
+                  </Link>
+                </li>
+                <li>
+                  <a
+                    href="#longevity-briefing"
+                    onClick={(e) => {
+                      if (location !== "/") {
+                        e.preventDefault();
+                        window.location.href = "/#longevity-briefing";
+                      } else {
+                        e.preventDefault();
+                        const el = document.querySelector("#longevity-briefing");
+                        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }
+                    }}
+                    className="hover:text-[#C9A96E] transition-colors cursor-pointer"
+                    data-testid="link-footer-subscribe"
+                  >
+                    Subscribe
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
 
