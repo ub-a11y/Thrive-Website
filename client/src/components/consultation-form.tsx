@@ -45,7 +45,7 @@ function getAdaptiveError(field: string, zodMessage: string): string {
   }
 }
 
-export function ConsultationForm({ onSuccess }: { onSuccess?: () => void } = {}) {
+export function ConsultationForm({ onSuccess, onReset }: { onSuccess?: () => void; onReset?: () => void } = {}) {
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -113,7 +113,7 @@ export function ConsultationForm({ onSuccess }: { onSuccess?: () => void } = {})
           Thank you for your interest in Thrive Doctor. A member of our team will respond to you within 24 hours.
         </p>
         <button
-          onClick={() => mutation.reset()}
+          onClick={() => { mutation.reset(); onReset?.(); }}
           className="text-xs font-heading uppercase tracking-widest text-[#C9A96E] hover:text-[#F9F8F6] focus:outline-none focus:ring-2 focus:ring-[#C9A96E] rounded transition-colors border-b border-[#C9A96E] pb-1"
           data-testid="button-submit-another"
         >
@@ -275,6 +275,8 @@ export function ConsultationForm({ onSuccess }: { onSuccess?: () => void } = {})
 }
 
 export function ContactFormModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [submitted, setSubmitted] = useState(false);
+
   useEffect(() => {
     if (open) {
       document.body.style.overflow = "hidden";
@@ -283,6 +285,21 @@ export function ContactFormModal({ open, onClose }: { open: boolean; onClose: ()
     }
     return () => { document.body.style.overflow = ""; };
   }, [open]);
+
+  useEffect(() => {
+    if (!open) {
+      setSubmitted(false);
+    }
+  }, [open]);
+
+  useEffect(() => {
+    if (submitted) {
+      const timer = setTimeout(() => {
+        onClose();
+      }, 4000);
+      return () => clearTimeout(timer);
+    }
+  }, [submitted, onClose]);
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
@@ -322,9 +339,13 @@ export function ContactFormModal({ open, onClose }: { open: boolean; onClose: ()
             >
               <X size={20} />
             </button>
-            <h3 className="font-serif text-2xl text-[#F9F8F6] mb-2">Send Us a Message</h3>
-            <p className="text-sm text-[#F9F8F6]/60 mb-8">We'll get back to you within 24 hours.</p>
-            <ConsultationForm onSuccess={onClose} />
+            {!submitted && (
+              <>
+                <h3 className="font-serif text-2xl text-[#F9F8F6] mb-2">Send Us a Message</h3>
+                <p className="text-sm text-[#F9F8F6]/60 mb-8">We'll get back to you within 24 hours.</p>
+              </>
+            )}
+            <ConsultationForm onSuccess={() => setSubmitted(true)} onReset={() => setSubmitted(false)} />
           </motion.div>
         </motion.div>
       )}
