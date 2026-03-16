@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback } from "react";
 import { Layout } from "@/components/layout";
 import { PageHead } from "@/components/page-head";
 import { CalendlyEmbed } from "@/components/calendly-embed";
-import { CheckCircle2 } from "lucide-react";
+import { Stethoscope } from "lucide-react";
 import { motion } from "framer-motion";
 
 function CalendarSkeleton() {
@@ -50,11 +50,11 @@ function CalendarSkeleton() {
   );
 }
 
-const youWillItems = [
-  "discuss your concerns and any relevant results (blood tests or wearables)",
-  "identify the key drivers limiting progress",
-  "understand reversible risks and optimisation opportunities",
-  "receive a clear, prioritised action plan",
+const whatToExpectItems = [
+  "Discuss your concerns and any relevant results (blood tests or wearables)",
+  "Identify the key drivers limiting your progress",
+  "Understand reversible risks and optimisation opportunities",
+  "Receive a clear, prioritised action plan",
 ];
 
 export default function Book() {
@@ -102,51 +102,53 @@ export default function Book() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.15 }}
-              className="w-full lg:w-[340px] lg:flex-shrink-0 order-1 lg:order-1 lg:sticky lg:top-28"
+              className="w-full lg:w-[360px] lg:flex-shrink-0 order-1 lg:order-1"
             >
-              <div className="bg-white border border-gray-100 shadow-sm p-8">
-                <h2 className="font-serif text-2xl text-[#1A1A1A] mb-4" data-testid="text-book-consultation-title">
-                  Private Consultation 30‑Minute Video
+              <div className="bg-white border border-gray-100 shadow-sm p-8 md:p-10">
+                <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] mb-3" data-testid="text-book-consultation-label">
+                  30-Minute Video Consultation
+                </p>
+                <h2 className="font-serif text-2xl md:text-[28px] text-[#1A1A1A] leading-tight mb-5" data-testid="text-book-consultation-title">
+                  Initial Consultation
                 </h2>
 
-                <div className="w-10 h-px bg-[#C9A96E] mb-5" />
+                <div className="w-10 h-px bg-[#C9A96E] mb-6" />
 
-                <p className="text-gray-600 text-sm font-light leading-relaxed mb-5" data-testid="text-book-intro">
-                  A focused consultation to understand your priorities and determine the most effective next steps.
+                <p className="text-gray-600 text-sm font-light leading-relaxed mb-6" data-testid="text-book-intro">
+                  A focused consultation to understand your priorities and determine the most effective next steps for your health.
                 </p>
 
-                <div className="inline-block bg-[#1D5536]/10 text-[#1D5536] font-medium text-sm px-3 py-1 rounded mb-4" data-testid="text-book-price">
-                  £50 credited
+                <div className="inline-flex items-center gap-2 border border-[#C9A96E]/30 bg-[#C9A96E]/5 text-[#1A1A1A] text-sm px-4 py-2 mb-6" data-testid="text-book-price">
+                  <span className="font-serif text-lg text-[#1D5536]">£50</span>
+                  <span className="text-gray-500 font-light">— fully credited towards any programme</span>
                 </div>
 
-                <p className="text-gray-500 text-sm font-light leading-relaxed mb-5" data-testid="text-book-credit-explanation">
-                  Your booking secures the appointment and is fully credited towards any Thrive Doctor assessment or programme if you choose to continue.
-                </p>
-
-                <div className="flex gap-3 mb-5" data-testid="text-book-feature-highlight">
-                  <div className="w-10 h-10 rounded-full bg-[#F9F8F6] flex items-center justify-center flex-shrink-0">
-                    <CheckCircle2 size={18} className="text-[#1D5536]" />
+                <div className="flex gap-4 mb-6 p-4 bg-[#F9F8F6] border border-gray-100" data-testid="text-book-feature-highlight">
+                  <div className="w-10 h-10 rounded-full bg-white border border-gray-100 flex items-center justify-center flex-shrink-0">
+                    <Stethoscope size={17} className="text-[#1D5536]" />
                   </div>
                   <div>
-                    <p className="font-medium text-[#1A1A1A] text-sm">Direct Doctor Access</p>
-                    <p className="text-gray-500 text-sm font-light leading-relaxed">Speak with a UK‑trained doctor specialising in longevity medicine.</p>
+                    <p className="font-medium text-[#1A1A1A] text-sm mb-0.5">Direct Doctor Access</p>
+                    <p className="text-gray-500 text-[13px] font-light leading-relaxed">Speak with a UK‑trained doctor specialising in longevity medicine.</p>
                   </div>
                 </div>
 
-                <p className="font-medium text-[#1A1A1A] text-sm mb-3" data-testid="text-book-you-will-heading">You Will</p>
-                <ul className="space-y-2 mb-5">
-                  {youWillItems.map((item, i) => (
-                    <li key={i} className="flex gap-2 text-gray-600 text-sm font-light leading-relaxed" data-testid={`text-book-you-will-${i}`}>
-                      <span className="text-[#1D5536] mt-0.5 flex-shrink-0">•</span>
+                <div className="w-10 h-px bg-[#C9A96E] mb-6" />
+
+                <p className="font-heading text-[10px] uppercase tracking-[0.2em] text-[#1A1A1A]/50 mb-4" data-testid="text-book-expect-heading">What to Expect</p>
+                <ul className="space-y-3 mb-6">
+                  {whatToExpectItems.map((item, i) => (
+                    <li key={i} className="flex gap-3 text-gray-600 text-sm font-light leading-relaxed" data-testid={`text-book-expect-${i}`}>
+                      <span className="w-1 h-1 rounded-full bg-[#C9A96E] mt-2 flex-shrink-0"></span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="w-10 h-px bg-[#C9A96E] mb-5" />
+                <div className="w-10 h-px bg-[#C9A96E] mb-6" />
 
-                <p className="text-gray-600 text-sm font-light leading-relaxed italic" data-testid="text-book-closing">
-                  You will leave with clarity, a prioritised plan, and the best next step, with or without Thrive Doctor.
+                <p className="font-serif text-sm text-gray-500 leading-relaxed italic" data-testid="text-book-closing">
+                  You will leave with clarity, a prioritised plan, and the best next step — with or without Thrive Doctor.
                 </p>
               </div>
             </motion.div>
@@ -155,7 +157,7 @@ export default function Book() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="w-full lg:flex-1 order-2 lg:order-2"
+              className="w-full lg:flex-1 order-2 lg:order-2 lg:sticky lg:top-28"
             >
               <div
                 className="relative overflow-hidden"
