@@ -81,6 +81,9 @@ async function compressVideos() {
 }
 
 async function buildAll() {
+  console.log("pushing database schema...");
+  execSync("drizzle-kit push --force", { stdio: "inherit" });
+
   await rm("dist", { recursive: true, force: true });
 
   console.log("building client...");
