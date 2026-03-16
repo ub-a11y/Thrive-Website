@@ -472,6 +472,9 @@ function GoogleReviewsCarousel() {
   const isAnimatingArrow = useRef(false);
   const speed = 35;
   const PAUSE_DURATION = 3000;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeIndexRef = useRef(0);
+  const cachedCardWidthRef = useRef(0);
 
   const tripled = [...googleReviews, ...googleReviews, ...googleReviews];
 
@@ -491,7 +494,9 @@ function GoogleReviewsCarousel() {
     if (!scrollRef.current) return 0;
     const firstChild = scrollRef.current.children[0] as HTMLElement;
     if (!firstChild) return 0;
-    return firstChild.getBoundingClientRect().width + 24;
+    const w = firstChild.getBoundingClientRect().width + 24;
+    cachedCardWidthRef.current = w;
+    return w;
   }, []);
 
   const wrapOffset = useCallback((val: number) => {
@@ -527,6 +532,16 @@ function GoogleReviewsCarousel() {
       offsetRef.current -= speed * delta;
       offsetRef.current = wrapOffset(offsetRef.current);
       applyTransform(offsetRef.current);
+    }
+
+    const cardW = cachedCardWidthRef.current;
+    if (cardW > 0) {
+      const idx = Math.round(-offsetRef.current / cardW) % googleReviews.length;
+      const wrapped = ((idx % googleReviews.length) + googleReviews.length) % googleReviews.length;
+      if (activeIndexRef.current !== wrapped) {
+        activeIndexRef.current = wrapped;
+        setActiveIndex(wrapped);
+      }
     }
 
     animFrameRef.current = requestAnimationFrame(tick);
@@ -569,16 +584,18 @@ function GoogleReviewsCarousel() {
 
   useEffect(() => {
     measureSetWidth();
+    getCardWidth();
     offsetRef.current = -setWidthRef.current;
     applyTransform(offsetRef.current);
 
     animFrameRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animFrameRef.current);
-  }, [tick, measureSetWidth, applyTransform]);
+  }, [tick, measureSetWidth, applyTransform, getCardWidth]);
 
   useEffect(() => {
     const handleResize = () => {
       measureSetWidth();
+      getCardWidth();
       offsetRef.current = wrapOffset(offsetRef.current);
       applyTransform(offsetRef.current);
     };
@@ -615,7 +632,7 @@ function GoogleReviewsCarousel() {
 
   return (
     <div className="mt-16 pt-12 border-t border-[#F9F8F6]/10">
-      <div className="relative">
+      <div>
         <div
           ref={containerRef}
           className="overflow-hidden cursor-grab active:cursor-grabbing select-none"
@@ -651,17 +668,30 @@ function GoogleReviewsCarousel() {
             ))}
           </div>
         </div>
+      </div>
+      <div className="flex justify-center items-center gap-4 mt-8">
         <button
           onClick={() => smoothScrollByCard(1)}
-          className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/50 border border-[#C9A96E]/40 flex items-center justify-center text-[#C9A96E] hover:bg-black/70 hover:border-[#C9A96E] transition-all backdrop-blur-sm"
+          className="w-11 h-11 rounded-full border border-[#C9A96E]/40 flex items-center justify-center transition-colors text-[#C9A96E] hover:border-[#C9A96E] hover:bg-[#C9A96E]/10"
           aria-label="Previous review"
           data-testid="button-review-prev"
         >
           <ChevronLeft size={18} />
         </button>
+        <div className="flex items-center gap-2" data-testid="review-dot-indicators">
+          {googleReviews.map((_, i) => (
+            <span
+              key={i}
+              className={`w-2 h-2 rounded-full transition-colors ${
+                i === activeIndex ? "bg-[#C9A96E]" : "bg-[#F9F8F6]/25"
+              }`}
+              data-testid={`dot-review-${i}`}
+            />
+          ))}
+        </div>
         <button
           onClick={() => smoothScrollByCard(-1)}
-          className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/50 border border-[#C9A96E]/40 flex items-center justify-center text-[#C9A96E] hover:bg-black/70 hover:border-[#C9A96E] transition-all backdrop-blur-sm"
+          className="w-11 h-11 rounded-full border border-[#C9A96E]/40 flex items-center justify-center transition-colors text-[#C9A96E] hover:border-[#C9A96E] hover:bg-[#C9A96E]/10"
           aria-label="Next review"
           data-testid="button-review-next"
         >
