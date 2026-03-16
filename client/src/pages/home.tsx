@@ -483,7 +483,10 @@ function GoogleReviewsCarousel() {
   const animFrameRef = useRef<number>(0);
   const lastTimeRef = useRef<number>(0);
   const setWidthRef = useRef(0);
+  const pausedUntilRef = useRef(0);
+  const isAnimatingArrow = useRef(false);
   const speed = 35;
+  const PAUSE_DURATION = 3000;
 
   const tripled = [...googleReviews, ...googleReviews, ...googleReviews];
 
@@ -497,6 +500,13 @@ function GoogleReviewsCarousel() {
     const gap = 24;
     setWidthRef.current = last.right - first.left + gap;
     return setWidthRef.current;
+  }, []);
+
+  const getCardWidth = useCallback(() => {
+    if (!scrollRef.current) return 0;
+    const firstChild = scrollRef.current.children[0] as HTMLElement;
+    if (!firstChild) return 0;
+    return firstChild.getBoundingClientRect().width + 24;
   }, []);
 
   const wrapOffset = useCallback((val: number) => {
@@ -513,17 +523,22 @@ function GoogleReviewsCarousel() {
     }
   }, []);
 
+  const pauseAutoScroll = useCallback(() => {
+    pausedUntilRef.current = Date.now() + PAUSE_DURATION;
+  }, []);
+
   const stopDrag = useCallback(() => {
     isDragging.current = false;
     lastTimeRef.current = 0;
-  }, []);
+    pauseAutoScroll();
+  }, [pauseAutoScroll]);
 
   const tick = useCallback((timestamp: number) => {
     if (!lastTimeRef.current) lastTimeRef.current = timestamp;
     const delta = (timestamp - lastTimeRef.current) / 1000;
     lastTimeRef.current = timestamp;
 
-    if (!isDragging.current) {
+    if (!isDragging.current && !isAnimatingArrow.current && Date.now() >= pausedUntilRef.current) {
       offsetRef.current -= speed * delta;
       offsetRef.current = wrapOffset(offsetRef.current);
       applyTransform(offsetRef.current);
@@ -531,6 +546,41 @@ function GoogleReviewsCarousel() {
 
     animFrameRef.current = requestAnimationFrame(tick);
   }, [wrapOffset, applyTransform]);
+
+  const smoothScrollByCard = useCallback((direction: 1 | -1) => {
+    if (isAnimatingArrow.current) return;
+    const cardW = getCardWidth();
+    if (cardW <= 0) return;
+
+    isAnimatingArrow.current = true;
+    pauseAutoScroll();
+
+    const startOffset = offsetRef.current;
+    const rawTarget = startOffset + cardW * direction;
+    const duration = 400;
+    const startTime = performance.now();
+
+    const animate = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      const currentRaw = startOffset + (rawTarget - startOffset) * eased;
+      offsetRef.current = wrapOffset(currentRaw);
+      applyTransform(offsetRef.current);
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        offsetRef.current = wrapOffset(rawTarget);
+        applyTransform(offsetRef.current);
+        isAnimatingArrow.current = false;
+        lastTimeRef.current = 0;
+      }
+    };
+
+    requestAnimationFrame(animate);
+  }, [getCardWidth, wrapOffset, applyTransform, pauseAutoScroll]);
 
   useEffect(() => {
     measureSetWidth();
@@ -580,40 +630,58 @@ function GoogleReviewsCarousel() {
 
   return (
     <div className="mt-16 pt-12 border-t border-[#F9F8F6]/10">
-      <div
-        ref={containerRef}
-        className="overflow-hidden cursor-grab active:cursor-grabbing select-none"
-        style={{ touchAction: "pan-y" }}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUpOrCancel}
-        onPointerCancel={onPointerUpOrCancel}
-      >
+      <div className="relative">
         <div
-          ref={scrollRef}
-          className="flex gap-6 will-change-transform"
-          style={{ width: "max-content" }}
+          ref={containerRef}
+          className="overflow-hidden cursor-grab active:cursor-grabbing select-none"
+          style={{ touchAction: "pan-y" }}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUpOrCancel}
+          onPointerCancel={onPointerUpOrCancel}
         >
-          {tripled.map((review, i) => (
-            <div
-              key={i}
-              className="bg-black/20 p-6 rounded-sm flex-shrink-0 w-[85vw] sm:w-[60vw] md:w-[calc(33.333vw-48px)] lg:w-[380px]"
-              data-testid={`card-review-${i % googleReviews.length}`}
-            >
-              <div className="flex gap-1.5 mb-4">
-                {[...Array(5)].map((_, j) => (
-                  <SharpStar key={j} size={18} className="text-[#C8A96A]" />
-                ))}
+          <div
+            ref={scrollRef}
+            className="flex gap-6 will-change-transform"
+            style={{ width: "max-content" }}
+          >
+            {tripled.map((review, i) => (
+              <div
+                key={i}
+                className="bg-black/20 p-6 rounded-sm flex-shrink-0 w-[85vw] sm:w-[60vw] md:w-[calc(33.333vw-48px)] lg:w-[380px]"
+                data-testid={`card-review-${i % googleReviews.length}`}
+              >
+                <div className="flex gap-1.5 mb-4">
+                  {[...Array(5)].map((_, j) => (
+                    <SharpStar key={j} size={18} className="text-[#C8A96A]" />
+                  ))}
+                </div>
+                <p className="text-[16px] font-light text-[#F9F8F6]/85 leading-relaxed mb-4">
+                  "{review.quote}"
+                </p>
+                <p className="text-[13px] font-heading uppercase tracking-widest text-[#C9A96E]">
+                  {review.name}
+                </p>
               </div>
-              <p className="text-[16px] font-light text-[#F9F8F6]/85 leading-relaxed mb-4">
-                "{review.quote}"
-              </p>
-              <p className="text-[13px] font-heading uppercase tracking-widest text-[#C9A96E]">
-                {review.name}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
+        <button
+          onClick={() => smoothScrollByCard(1)}
+          className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/50 border border-[#C9A96E]/40 flex items-center justify-center text-[#C9A96E] hover:bg-black/70 hover:border-[#C9A96E] transition-all backdrop-blur-sm"
+          aria-label="Previous review"
+          data-testid="button-review-prev"
+        >
+          <ChevronLeft size={18} />
+        </button>
+        <button
+          onClick={() => smoothScrollByCard(-1)}
+          className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/50 border border-[#C9A96E]/40 flex items-center justify-center text-[#C9A96E] hover:bg-black/70 hover:border-[#C9A96E] transition-all backdrop-blur-sm"
+          aria-label="Next review"
+          data-testid="button-review-next"
+        >
+          <ChevronRight size={18} />
+        </button>
       </div>
     </div>
   );
