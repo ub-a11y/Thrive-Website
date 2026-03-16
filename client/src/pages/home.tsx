@@ -1186,17 +1186,17 @@ export default function Home() {
             <p className="font-heading text-[11px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] text-gray-500 text-center">
               Trusted by leading fitness and wellness partners
             </p>
-            <div className="flex flex-nowrap justify-center items-center gap-2 sm:gap-6 md:gap-10 max-w-3xl mx-auto">
+            <div className="flex flex-nowrap items-center max-w-xl w-full mx-auto">
               {partnerLogos.map((partner, i) => (
                 <div
                   key={i}
-                  className="h-11 sm:h-12 md:h-14 min-w-0 flex items-center justify-center grayscale opacity-55 hover:opacity-75 transition-all cursor-default"
+                  className="flex-1 flex items-center justify-center px-2 sm:px-3 grayscale opacity-55 hover:opacity-75 transition-all cursor-default"
                   data-testid={`img-partner-logo-${i}`}
                 >
                   <img
                     src={partner.src}
                     alt={partner.name}
-                    className="w-full h-auto object-contain max-h-14"
+                    className="h-8 sm:h-10 md:h-11 w-auto object-contain"
                     loading="lazy"
                   />
                 </div>
