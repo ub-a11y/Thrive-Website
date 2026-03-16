@@ -137,6 +137,64 @@ h1, h2, h3, h4, h5, h6 {
                     linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
 }
 
+/* Who We Work With cards — mobile premium animations */
+@keyframes border-shimmer {
+  0% { transform: translateY(50%); }
+  50% { transform: translateY(-50%); }
+  100% { transform: translateY(50%); }
+}
+
+@keyframes icon-glow {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@media (hover: none) {
+  .who-card {
+    border-left-color: transparent !important;
+  }
+  .who-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -50%;
+    width: 2px;
+    height: 200%;
+    border-radius: 12px 0 0 12px;
+    background: linear-gradient(
+      to bottom,
+      rgba(201, 169, 110, 0) 0%,
+      rgba(201, 169, 110, 0.5) 35%,
+      rgba(201, 169, 110, 1) 50%,
+      rgba(201, 169, 110, 0.5) 65%,
+      rgba(201, 169, 110, 0) 100%
+    );
+    will-change: transform;
+    animation: border-shimmer 4s ease-in-out infinite;
+    animation-delay: var(--shimmer-delay, 0s);
+    animation-play-state: paused;
+  }
+  .who-card.animate-shimmer::before {
+    animation-play-state: running;
+  }
+  .who-card .who-card-icon {
+    will-change: transform, opacity;
+    animation: icon-glow 4s ease-in-out infinite;
+    animation-delay: var(--shimmer-delay, 0s);
+    animation-play-state: paused;
+  }
+  .who-card.animate-shimmer .who-card-icon {
+    animation-play-state: running;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .who-card::before,
+  .who-card .who-card-icon {
+    animation: none !important;
+  }
+}
+
 .calendly-inline-widget {
   border: none !important;
   overflow: hidden;

@@ -27,6 +27,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useState, useRef, useEffect, useCallback } from "react";
+import { useInView } from "framer-motion";
 
 interface DragInfo {
   offset: { x: number };
@@ -813,6 +814,31 @@ const medicalBusinessJsonLd = {
   "priceRange": "From £50"
 };
 
+const iconMap = { Briefcase, TrendingUp, HeartPulse, Search } as const;
+
+function WhoWeWorkWithCard({ card, index }: { card: typeof whoWeWorkWith[number]; index: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const IconComponent = iconMap[card.icon as keyof typeof iconMap];
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 30, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1, duration: 0.7 }}
+      className={`who-card relative overflow-hidden bg-white border border-[#E5E7EB] rounded-xl p-8 md:p-10 border-l-2 border-l-transparent hover:border-l-[#C9A96E] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300 ${isInView ? "animate-shimmer" : ""}`}
+      style={{ "--shimmer-delay": `${index * 0.6}s` } as React.CSSProperties}
+      data-testid={`card-who-${index}`}
+    >
+      {IconComponent && <IconComponent className="who-card-icon text-[#C9A96E] mb-3 stroke-[1.5]" size={30} aria-hidden="true" />}
+      <h3 className="text-lg font-semibold text-[#1A1A1A] mb-2.5">{card.title}</h3>
+      <p className="text-gray-500 text-sm leading-[1.45]">{card.description}</p>
+    </motion.div>
+  );
+}
+
 export default function Home() {
   useEffect(() => {
     const hash = window.location.hash;
@@ -974,24 +1000,9 @@ export default function Home() {
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 md:gap-8 max-w-4xl mx-auto">
-            {whoWeWorkWith.map((card, i) => {
-              const IconComponent = { Briefcase, TrendingUp, HeartPulse, Search }[card.icon];
-              return (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 30, scale: 0.97 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, duration: 0.7 }}
-                  className="bg-white border border-[#E5E7EB] rounded-xl p-8 md:p-10 border-l-2 border-l-transparent hover:border-l-[#C9A96E] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300"
-                  data-testid={`card-who-${i}`}
-                >
-                  {IconComponent && <IconComponent className="text-[#C9A96E] mb-3 stroke-[1.5]" size={30} aria-hidden="true" />}
-                  <h3 className="text-lg font-semibold text-[#1A1A1A] mb-2.5">{card.title}</h3>
-                  <p className="text-gray-500 text-sm leading-[1.45]">{card.description}</p>
-                </motion.div>
-              );
-            })}
+            {whoWeWorkWith.map((card, i) => (
+              <WhoWeWorkWithCard key={i} card={card} index={i} />
+            ))}
           </div>
         </div>
       </section>
