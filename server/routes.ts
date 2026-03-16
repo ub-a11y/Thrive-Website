@@ -5,6 +5,7 @@ import rateLimit from "express-rate-limit";
 import { storage } from "./storage";
 import { insertConsultationRequestSchema, insertNewsletterSchema, insertAssessmentSchema } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
+import { createConsultationPage, createAssessmentPage, createNewsletterPage } from "./notion";
 
 const formLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -62,7 +63,9 @@ export async function registerRoutes(
     try {
       const validatedData = insertConsultationRequestSchema.parse(req.body);
       const request = await storage.createConsultationRequest(validatedData);
-      
+
+      createConsultationPage(request).catch(err => console.error('Notion sync error (consultation):', err));
+
       res.status(201).json({
         success: true,
         message: "Consultation request submitted successfully. We'll contact you within 24 hours.",
@@ -105,7 +108,9 @@ export async function registerRoutes(
     try {
       const validatedData = insertNewsletterSchema.parse(req.body);
       const subscriber = await storage.createNewsletterSubscriber(validatedData);
-      
+
+      createNewsletterPage(subscriber).catch(err => console.error('Notion sync error (newsletter):', err));
+
       res.status(201).json({
         success: true,
         message: "Successfully subscribed to the newsletter.",
@@ -145,7 +150,9 @@ export async function registerRoutes(
         });
       }
       const submission = await storage.createAssessmentSubmission(validatedData);
-      
+
+      createAssessmentPage(submission).catch(err => console.error('Notion sync error (assessment):', err));
+
       res.status(201).json({
         success: true,
         message: "Assessment submitted successfully.",

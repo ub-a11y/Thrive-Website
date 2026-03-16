@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import Layout from "@/components/layout";
-import PageHead from "@/components/page-head";
+import { Layout } from "@/components/layout";
+import { PageHead } from "@/components/page-head";
 import { CalendlyEmbed } from "@/components/calendly-embed";
 
 export default function Book() {

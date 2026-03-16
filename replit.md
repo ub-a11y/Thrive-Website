@@ -105,6 +105,41 @@ The frontend follows a component-based architecture with pages in `client/src/pa
 ### Third-Party Services
 - **Calendly**: Popup widget (CalendlyButton) + inline widget (CalendlyEmbed) for appointment booking
 - **PostgreSQL**: Database provisioned via `DATABASE_URL` environment variable
+- **Notion**: Form submissions sync to three Notion databases via Replit connector proxy (`@replit/connectors-sdk`). Database IDs stored in env vars: `NOTION_CONSULTATION_DB_ID`, `NOTION_ASSESSMENT_DB_ID`, `NOTION_NEWSLETTER_DB_ID`. Integration file: `server/notion.ts`. The Notion connector must be authorized with the client's own Notion workspace account (not a developer/test account)
+
+### Notion Database Structure
+Each database was created with specific property names and types that match the code in `server/notion.ts`:
+
+**Consultation Requests** (`NOTION_CONSULTATION_DB_ID`):
+- Name (title) — first + last name combined
+- Email (email)
+- Phone (phone_number)
+- Interest (select: Weight Loss, Muscle Building, General Health, Nutrition, Other)
+- Message (rich text)
+- Status (select: New, Contacted, Booked, Converted)
+- Submitted (date)
+
+**Health Assessments** (`NOTION_ASSESSMENT_DB_ID`):
+- Name (title) — full name
+- Email (email)
+- Phone (phone_number)
+- Age Range (select: 18-24, 25-34, 35-44, 45-54, 55-64, 65+)
+- Help With (multi_select: Weight Loss, Muscle Building, Energy, Sleep, Stress, Nutrition, Pain Management, General Wellness)
+- Success Outcome (rich text)
+- Diagnosed Conditions (multi_select: None, Diabetes, Heart Disease, High Blood Pressure, Thyroid, Arthritis, Autoimmune, Other)
+- Prescription Medication (select: Yes, No)
+- Medications List (rich text, optional)
+- Lifestyle (select: Sedentary, Lightly Active, Moderately Active, Very Active)
+- Sleep Quality (select: Poor, Fair, Good, Excellent)
+- Weekly Activity (select: None, 1-2 days, 3-4 days, 5+ days)
+- Support Type (select: 1-on-1 Coaching, Group Program, Online Course, Not Sure)
+- Readiness (select: Ready Now, Within a Month, Just Exploring, Not Sure)
+- Doctor Notes (rich text, optional)
+- Submitted (date)
+
+**Newsletter Subscribers** (`NOTION_NEWSLETTER_DB_ID`):
+- Email (title)
+- Subscribed (date)
 
 ### Key Libraries
 - **Radix UI**: Accessible component primitives for shadcn/ui
