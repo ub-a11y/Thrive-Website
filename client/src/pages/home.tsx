@@ -510,8 +510,6 @@ function GoogleReviewsCarousel() {
   const isAnimatingArrow = useRef(false);
   const speed = 35;
   const PAUSE_DURATION = 3000;
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activeIndexRef = useRef(0);
   const cachedCardWidthRef = useRef(0);
 
   const tripled = [...googleReviews, ...googleReviews, ...googleReviews];
@@ -572,15 +570,6 @@ function GoogleReviewsCarousel() {
       applyTransform(offsetRef.current);
     }
 
-    const cardW = cachedCardWidthRef.current;
-    if (cardW > 0) {
-      const idx = Math.round(-offsetRef.current / cardW) % googleReviews.length;
-      const wrapped = ((idx % googleReviews.length) + googleReviews.length) % googleReviews.length;
-      if (activeIndexRef.current !== wrapped) {
-        activeIndexRef.current = wrapped;
-        setActiveIndex(wrapped);
-      }
-    }
 
     animFrameRef.current = requestAnimationFrame(tick);
   }, [wrapOffset, applyTransform]);
@@ -716,17 +705,6 @@ function GoogleReviewsCarousel() {
         >
           <ChevronLeft size={18} />
         </button>
-        <div className="flex items-center gap-2" data-testid="review-dot-indicators">
-          {googleReviews.map((_, i) => (
-            <span
-              key={i}
-              className={`w-2 h-2 rounded-full transition-colors ${
-                i === activeIndex ? "bg-[#C9A96E]" : "bg-[#F9F8F6]/25"
-              }`}
-              data-testid={`dot-review-${i}`}
-            />
-          ))}
-        </div>
         <button
           onClick={() => smoothScrollByCard(-1)}
           className="w-11 h-11 rounded-full border border-[#C9A96E]/40 flex items-center justify-center transition-colors text-[#C9A96E] hover:border-[#C9A96E] hover:bg-[#C9A96E]/10"
