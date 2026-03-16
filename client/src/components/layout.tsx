@@ -31,7 +31,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const navItems = [
     { label: "The Pillars", href: "#pillars" },
     { label: "How It Works", href: "#how-it-works" },
-    { label: "Events", href: "/events" },
+    { label: "Speaking & Events", href: "/events" },
     { label: "Testimonials", href: "#testimonials" },
     { label: "FAQ", href: "/faq" },
   ];
@@ -281,7 +281,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </li>
                 <li>
                   <Link href="/events" className="hover:text-[#C9A96E] transition-colors" data-testid="link-footer-events">
-                    Events & Speaking
+                    Speaking & Events
                   </Link>
                 </li>
                 <li>

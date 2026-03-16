@@ -8,6 +8,7 @@ import evtCoachesCongress from "@assets/Coaches_Congress_optimized.webp";
 import evtSolCampbell from "@assets/Sol_Campbell_optimized.webp";
 import evtJonnyWilkinson from "@assets/Jonny_Wilkinson_optimized.webp";
 import evtIndustryInterview from "@assets/Industry_Interview_optimized.webp";
+import evtHealthOptSummit from "@assets/Health_Optimisation_Summit_1773674436095.jpg";
 import evtCWagett from "@assets/C_Wagett_optimized.webp";
 import evtCanterbury from "@assets/Canterbury_optimized.webp";
 import evtOmLife from "@assets/OmLife_optimized.webp";
@@ -28,6 +29,11 @@ const events = [
     title: "A Conversation with Jonny Wilkinson",
     description: "A discussion on sustaining elite performance over time without sacrificing long-term health.",
     image: evtJonnyWilkinson,
+  },
+  {
+    title: "Health Optimisation Summit - Thrive Doctor Team",
+    description: "The Thrive Doctor team at the Health Optimisation Summit, London — one of Europe's largest events dedicated to longevity, biohacking and preventative health.",
+    image: evtHealthOptSummit,
   },
   {
     title: "Industry Interview: The Future of Gym-Based Healthcare",
@@ -64,8 +70,8 @@ export default function Events() {
   return (
     <Layout>
       <PageHead
-        title="Events & Speaking"
-        description="Keynotes, panels, and masterclasses by Thrive Doctor on longevity medicine, preventative health, and high-performance living across the UK."
+        title="Speaking & Events"
+        description="Keynotes, panels, and masterclasses by Thrive Doctor on longevity medicine, preventative health, and human performance across the UK."
       />
       <section className="pt-32 pb-32 px-6 md:px-12 bg-[#F9F8F6]" data-testid="section-events-page">
         <div className="container mx-auto max-w-5xl">
@@ -91,13 +97,13 @@ export default function Events() {
             className="mb-20 text-center"
           >
             <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">
-              Events & Speaking
+              Speaking & Events
             </span>
             <h1 className="font-serif text-5xl md:text-6xl text-[#1D5536] mb-6">
               Where We've Spoken
             </h1>
             <p className="text-gray-500 font-light max-w-lg mx-auto">
-              Keynotes, panels, and masterclasses on longevity medicine, preventative health, and high-performance living.
+              Keynotes, panels and masterclasses on longevity medicine, preventative health and human performance.
             </p>
           </motion.div>
 
