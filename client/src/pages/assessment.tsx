@@ -88,10 +88,10 @@ const AGE_RANGE_OPTIONS = [
 ];
 
 const LIFESTYLE_OPTIONS = [
-  "I'm fairly sedentary and my diet could be better",
-  "I'm moderately active and eat reasonably well",
-  "I'm active and health-conscious but want to optimise further",
-  "I already follow a structured health or fitness routine",
+  "I already live quite healthily but want more precision",
+  "I know what I should be doing but struggle with consistency",
+  "I feel I've lost momentum and need structure",
+  "I'm managing health issues and want medical guidance",
 ];
 
 const SLEEP_OPTIONS = [
@@ -101,24 +101,24 @@ const SLEEP_OPTIONS = [
 ];
 
 const ACTIVITY_OPTIONS = [
-  "Mostly sedentary (little or no exercise)",
-  "Light activity (1–2 times per week)",
-  "Moderately active (3–4 times per week)",
-  "Very active (5+ times per week)",
+  "Little or no structured exercise",
+  "1-2 sessions per week",
+  "3-4 sessions per week",
+  "5+ sessions per week",
 ];
 
 const SUPPORT_TYPE_OPTIONS = [
-  "Medical guidance and diagnostics",
-  "Lifestyle and nutrition coaching",
-  "A structured programme with accountability",
-  "I'm not sure yet — I'd like advice",
+  "An initial consultation with a doctor",
+  "A structured assessment to understand what is going on",
+  "Ongoing doctor-led support",
+  "I'm not sure yet",
 ];
 
 const READINESS_OPTIONS = [
-  "I'm ready to start now",
-  "I'm exploring options and want to learn more",
-  "I need convincing — I'm cautious but curious",
-  "I'm enquiring for someone else",
+  "Ready now",
+  "Looking to get started soon",
+  "Exploring options",
+  "Just curious",
 ];
 
 function validateStep(step: number, data: FormData): Record<string, string> {
