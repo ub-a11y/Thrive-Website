@@ -198,8 +198,14 @@ h1, h2, h3, h4, h5, h6 {
 .calendly-inline-widget {
   border: none !important;
   overflow: hidden;
+  background: transparent !important;
 }
 
 .calendly-inline-widget iframe {
   border: none !important;
+}
+
+.calendly-spinner-container,
+.calendly-inline-widget .calendly-spinner {
+  display: none !important;
 }

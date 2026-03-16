@@ -2,18 +2,17 @@ import { useEffect, useState, useCallback } from "react";
 import { Layout } from "@/components/layout";
 import { PageHead } from "@/components/page-head";
 import { CalendlyEmbed } from "@/components/calendly-embed";
-import { Link } from "wouter";
-import { Clock, Video, Stethoscope, ArrowRight } from "lucide-react";
+import { Clock, Video, Stethoscope } from "lucide-react";
 import { motion } from "framer-motion";
 
 function CalendarSkeleton() {
   return (
-    <div className="absolute inset-0 flex flex-col p-6 md:p-8 bg-white" aria-hidden="true">
+    <div className="absolute inset-0 flex flex-col p-6 md:p-8 bg-[#F9F8F6]" aria-hidden="true">
       <div className="flex items-center justify-between mb-6">
-        <div className="h-5 w-32 bg-gray-100 rounded animate-pulse" />
+        <div className="h-5 w-32 bg-gray-200/60 rounded animate-pulse" />
         <div className="flex gap-2">
-          <div className="h-8 w-8 bg-gray-100 rounded animate-pulse" />
-          <div className="h-8 w-8 bg-gray-100 rounded animate-pulse" />
+          <div className="h-8 w-8 bg-gray-200/60 rounded animate-pulse" />
+          <div className="h-8 w-8 bg-gray-200/60 rounded animate-pulse" />
         </div>
       </div>
 
@@ -32,7 +31,7 @@ function CalendarSkeleton() {
               className={`h-9 w-9 rounded-full animate-pulse ${
                 i % 7 === 0 || i === 4 || i === 12 || i === 18 || i === 25
                   ? "bg-[#1D5536]/10"
-                  : "bg-gray-50"
+                  : "bg-gray-200/40"
               }`}
               style={{ animationDelay: `${i * 30}ms` }}
             />
@@ -40,7 +39,7 @@ function CalendarSkeleton() {
         ))}
       </div>
 
-      <div className="mt-6 flex items-center justify-center gap-2 text-gray-300">
+      <div className="mt-6 flex items-center justify-center gap-2 text-gray-400">
         <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
@@ -116,13 +115,10 @@ export default function Book() {
               transition={{ duration: 0.5, delay: 0.15 }}
               className="w-full lg:w-[340px] lg:flex-shrink-0 order-2 lg:order-1"
             >
-              <div className="bg-white border border-gray-100 shadow-sm p-8 mb-6">
-                <h2 className="font-serif text-2xl text-[#1A1A1A] mb-2" data-testid="text-book-consultation-title">
+              <div className="bg-white border border-gray-100 shadow-sm p-8">
+                <h2 className="font-serif text-2xl text-[#1A1A1A] mb-6" data-testid="text-book-consultation-title">
                   Initial Consultation
                 </h2>
-                <div className="flex items-baseline gap-2 mb-6">
-                  <span className="font-serif text-3xl text-[#1D5536]" data-testid="text-book-price">£50</span>
-                </div>
 
                 <div className="w-10 h-px bg-[#C9A96E] mb-6" />
 
@@ -140,19 +136,6 @@ export default function Book() {
                   ))}
                 </div>
               </div>
-
-              <div className="bg-[#1D5536] p-6 text-center">
-                <p className="text-[#F9F8F6]/80 text-sm font-light mb-4">
-                  Not sure where to start? Complete our free assessment first.
-                </p>
-                <Link
-                  href="/assessment"
-                  className="inline-flex items-center gap-2 text-[#C9A96E] font-heading text-[11px] uppercase tracking-[0.15em] hover:text-[#F9F8F6] transition-colors duration-300"
-                  data-testid="link-book-assessment"
-                >
-                  Begin Assessment <ArrowRight size={12} />
-                </Link>
-              </div>
             </motion.div>
 
             <motion.div
@@ -162,7 +145,7 @@ export default function Book() {
               className="w-full lg:flex-1 order-1 lg:order-2"
             >
               <div
-                className="relative bg-white border border-gray-100 shadow-sm overflow-hidden"
+                className="relative overflow-hidden"
                 style={{ minHeight: "700px" }}
                 data-testid="calendly-embed-container"
               >
