@@ -31,8 +31,8 @@ const events = [
     image: evtJonnyWilkinson,
   },
   {
-    title: "Health Optimisation Summit - Thrive Doctor Team",
-    description: "The Thrive Doctor team at the Health Optimisation Summit, London — one of Europe's largest events dedicated to longevity, biohacking and preventative health.",
+    title: "Health Optimisation Summit – London",
+    description: "The Thrive Doctor medical team engaging with leaders in longevity, performance and preventative medicine.",
     image: evtHealthOptSummit,
   },
   {
