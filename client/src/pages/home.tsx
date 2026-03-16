@@ -462,207 +462,145 @@ function MobileVideoCarousel() {
 }
 
 function GoogleReviewsCarousel() {
-  const [desktopIndex, setDesktopIndex] = useState(0);
-  const [mobileIndex, setMobileIndex] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const [direction, setDirection] = useState(1);
-  const desktopVisible = 3;
-  const maxDesktopIndex = googleReviews.length - desktopVisible;
-  const desktopDots = Array.from({ length: maxDesktopIndex + 1 });
-  const reviewCount = googleReviews.length;
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const offsetRef = useRef(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isDragging = useRef(false);
+  const dragStartX = useRef(0);
+  const dragStartOffset = useRef(0);
+  const animFrameRef = useRef<number>(0);
+  const lastTimeRef = useRef<number>(0);
+  const setWidthRef = useRef(0);
+  const speed = 35;
+
+  const tripled = [...googleReviews, ...googleReviews, ...googleReviews];
+
+  const measureSetWidth = useCallback(() => {
+    if (!scrollRef.current) return 0;
+    const children = Array.from(scrollRef.current.children);
+    const count = googleReviews.length;
+    if (children.length < count) return 0;
+    const first = children[0].getBoundingClientRect();
+    const last = children[count - 1].getBoundingClientRect();
+    const gap = 24;
+    setWidthRef.current = last.right - first.left + gap;
+    return setWidthRef.current;
+  }, []);
+
+  const wrapOffset = useCallback((val: number) => {
+    const setW = setWidthRef.current;
+    if (setW <= 0) return val;
+    let wrapped = val % setW;
+    if (wrapped > 0) wrapped -= setW;
+    return wrapped;
+  }, []);
+
+  const applyTransform = useCallback((val: number) => {
+    if (scrollRef.current) {
+      scrollRef.current.style.transform = `translate3d(${val}px, 0, 0)`;
+    }
+  }, []);
+
+  const stopDrag = useCallback(() => {
+    isDragging.current = false;
+    lastTimeRef.current = 0;
+  }, []);
+
+  const tick = useCallback((timestamp: number) => {
+    if (!lastTimeRef.current) lastTimeRef.current = timestamp;
+    const delta = (timestamp - lastTimeRef.current) / 1000;
+    lastTimeRef.current = timestamp;
+
+    if (!isDragging.current) {
+      offsetRef.current -= speed * delta;
+      offsetRef.current = wrapOffset(offsetRef.current);
+      applyTransform(offsetRef.current);
+    }
+
+    animFrameRef.current = requestAnimationFrame(tick);
+  }, [wrapOffset, applyTransform]);
 
   useEffect(() => {
-    if (!isAutoPlaying) return;
-    const interval = setInterval(() => {
-      setDirection(1);
-      setDesktopIndex((prev) => (prev >= maxDesktopIndex ? 0 : prev + 1));
-      setMobileIndex((prev) => (prev + 1) % reviewCount);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [isAutoPlaying, maxDesktopIndex, reviewCount]);
+    measureSetWidth();
+    offsetRef.current = -setWidthRef.current;
+    applyTransform(offsetRef.current);
 
-  const goToDesktop = (index: number) => {
-    setIsAutoPlaying(false);
-    setDesktopIndex(index);
-  };
+    animFrameRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(animFrameRef.current);
+  }, [tick, measureSetWidth, applyTransform]);
 
-  const goToMobile = (index: number) => {
-    setIsAutoPlaying(false);
-    setDirection(index > mobileIndex ? 1 : -1);
-    setMobileIndex(index);
-  };
+  useEffect(() => {
+    const handleResize = () => {
+      measureSetWidth();
+      offsetRef.current = wrapOffset(offsetRef.current);
+      applyTransform(offsetRef.current);
+    };
+    const handleVisChange = () => {
+      if (document.hidden) stopDrag();
+    };
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("blur", stopDrag);
+    document.addEventListener("visibilitychange", handleVisChange);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("blur", stopDrag);
+      document.removeEventListener("visibilitychange", handleVisChange);
+    };
+  }, [measureSetWidth, wrapOffset, applyTransform, stopDrag]);
 
-  const nextMobile = () => {
-    setIsAutoPlaying(false);
-    setDirection(1);
-    setMobileIndex((prev) => (prev + 1) % reviewCount);
-  };
+  const onPointerDown = useCallback((e: React.PointerEvent) => {
+    isDragging.current = true;
+    dragStartX.current = e.clientX;
+    dragStartOffset.current = offsetRef.current;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  }, []);
 
-  const prevMobile = () => {
-    setIsAutoPlaying(false);
-    setDirection(-1);
-    setMobileIndex((prev) => (prev - 1 + reviewCount) % reviewCount);
-  };
+  const onPointerMove = useCallback((e: React.PointerEvent) => {
+    if (!isDragging.current) return;
+    const diff = e.clientX - dragStartX.current;
+    offsetRef.current = wrapOffset(dragStartOffset.current + diff);
+    applyTransform(offsetRef.current);
+  }, [wrapOffset, applyTransform]);
 
-  const nextDesktop = () => {
-    setIsAutoPlaying(false);
-    setDesktopIndex((prev) => (prev >= maxDesktopIndex ? 0 : prev + 1));
-  };
-
-  const prevDesktop = () => {
-    setIsAutoPlaying(false);
-    setDesktopIndex((prev) => (prev <= 0 ? maxDesktopIndex : prev - 1));
-  };
-
-  const handleDesktopSwipeEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: DragInfo) => {
-    const swipe = info.offset.x + info.velocity.x * 0.5;
-    if (swipe < -50) {
-      nextDesktop();
-    } else if (swipe > 50) {
-      prevDesktop();
-    }
-  };
-
-  const handleMobileSwipeEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: DragInfo) => {
-    const swipe = info.offset.x + info.velocity.x * 0.5;
-    if (swipe < -50) {
-      nextMobile();
-    } else if (swipe > 50) {
-      prevMobile();
-    }
-  };
+  const onPointerUpOrCancel = useCallback(() => {
+    stopDrag();
+  }, [stopDrag]);
 
   return (
     <div className="mt-16 pt-12 border-t border-[#F9F8F6]/10">
-      <div className="hidden md:block">
-        <div className="overflow-hidden">
-          <motion.div
-            className="flex gap-6 cursor-grab active:cursor-grabbing select-none"
-            animate={{ x: `calc(-${desktopIndex} * (33.333% + 8px))` }}
-            transition={{ type: "spring", stiffness: 200, damping: 30 }}
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.2}
-            onDragEnd={handleDesktopSwipeEnd}
-          >
-            {googleReviews.map((review, i) => (
-              <motion.div
-                key={i}
-                className="bg-black/20 p-6 rounded-sm flex-shrink-0"
-                style={{ width: "calc(33.333% - 16px)" }}
-                data-testid={`card-review-${i}`}
-              >
-                <div className="flex gap-1.5 mb-4">
-                  {[...Array(5)].map((_, j) => (
-                    <SharpStar key={j} size={18} className="text-[#C8A96A]" />
-                  ))}
-                </div>
-                <p className="text-[16px] font-light text-[#F9F8F6]/85 leading-relaxed mb-4">
-                  "{review.quote}"
-                </p>
-                <p className="text-[13px] font-heading uppercase tracking-widest text-[#C9A96E]">
-                  {review.name}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-        <div className="flex justify-center items-center gap-4 mt-8">
-          <button
-            onClick={prevDesktop}
-            className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
-            aria-label="Previous reviews"
-            data-testid="button-review-prev"
-          >
-            <ChevronLeft size={18} />
-          </button>
-          <div className="flex gap-1">
-            {desktopDots.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => goToDesktop(i)}
-                className="p-2 flex items-center justify-center"
-                aria-label={`Go to review set ${i + 1}`}
-                data-testid={`button-review-dot-${i}`}
-              >
-                <span className={`block w-2 h-2 rounded-full transition-all duration-300 ${
-                  i === desktopIndex ? "bg-[#C9A96E] w-6" : "bg-[#F9F8F6]/30"
-                }`} />
-              </button>
-            ))}
-          </div>
-          <button
-            onClick={nextDesktop}
-            className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
-            aria-label="Next reviews"
-            data-testid="button-review-next"
-          >
-            <ChevronRight size={18} />
-          </button>
-        </div>
-      </div>
-
-      <div className="md:hidden overflow-hidden">
-        <AnimatePresence mode="wait" custom={direction}>
-          <motion.div
-            key={mobileIndex}
-            custom={direction}
-            initial={{ opacity: 0, x: direction * 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: direction * -40 }}
-            transition={{ duration: 0.35, ease: "easeInOut" }}
-            className="bg-black/20 p-6 rounded-sm"
-            data-testid={`card-review-mobile-${mobileIndex}`}
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.3}
-            onDragEnd={handleMobileSwipeEnd}
-          >
-            <div className="flex gap-1.5 mb-4">
-              {[...Array(5)].map((_, j) => (
-                <SharpStar key={j} size={18} className="text-[#C8A96A]" />
-              ))}
+      <div
+        ref={containerRef}
+        className="overflow-hidden cursor-grab active:cursor-grabbing select-none"
+        style={{ touchAction: "pan-y" }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUpOrCancel}
+        onPointerCancel={onPointerUpOrCancel}
+      >
+        <div
+          ref={scrollRef}
+          className="flex gap-6 will-change-transform"
+          style={{ width: "max-content" }}
+        >
+          {tripled.map((review, i) => (
+            <div
+              key={i}
+              className="bg-black/20 p-6 rounded-sm flex-shrink-0 w-[85vw] sm:w-[60vw] md:w-[calc(33.333vw-48px)] lg:w-[380px]"
+              data-testid={`card-review-${i % googleReviews.length}`}
+            >
+              <div className="flex gap-1.5 mb-4">
+                {[...Array(5)].map((_, j) => (
+                  <SharpStar key={j} size={18} className="text-[#C8A96A]" />
+                ))}
+              </div>
+              <p className="text-[16px] font-light text-[#F9F8F6]/85 leading-relaxed mb-4">
+                "{review.quote}"
+              </p>
+              <p className="text-[13px] font-heading uppercase tracking-widest text-[#C9A96E]">
+                {review.name}
+              </p>
             </div>
-            <p className="text-[16px] font-light text-[#F9F8F6]/85 leading-relaxed mb-4 select-none">
-              "{googleReviews[mobileIndex].quote}"
-            </p>
-            <p className="text-[13px] font-heading uppercase tracking-widest text-[#C9A96E] select-none">
-              {googleReviews[mobileIndex].name}
-            </p>
-          </motion.div>
-        </AnimatePresence>
-        <div className="flex justify-center items-center gap-4 mt-6">
-          <button
-            onClick={prevMobile}
-            className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
-            aria-label="Previous review"
-            data-testid="button-review-prev-mobile"
-          >
-            <ChevronLeft size={18} />
-          </button>
-          <div className="flex gap-1">
-            {googleReviews.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => goToMobile(i)}
-                className="p-2 flex items-center justify-center"
-                aria-label={`Go to review ${i + 1}`}
-                data-testid={`button-review-dot-mobile-${i}`}
-              >
-                <span className={`block w-2 h-2 rounded-full transition-all duration-300 ${
-                  i === mobileIndex ? "bg-[#C9A96E] w-6" : "bg-[#F9F8F6]/30"
-                }`} />
-              </button>
-            ))}
-          </div>
-          <button
-            onClick={nextMobile}
-            className="w-11 h-11 rounded-full border border-[#F9F8F6]/20 flex items-center justify-center transition-colors text-[#F9F8F6]/60 hover:text-[#C9A96E] hover:border-[#C9A96E]"
-            aria-label="Next review"
-            data-testid="button-review-next-mobile"
-          >
-            <ChevronRight size={18} />
-          </button>
+          ))}
         </div>
       </div>
     </div>
