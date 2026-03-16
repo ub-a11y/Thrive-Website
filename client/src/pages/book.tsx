@@ -85,7 +85,7 @@ export default function Book() {
         title="Book a Consultation"
         description="Schedule your initial consultation with a Thrive Doctor longevity physician. 30-minute video consultation to discuss your health goals."
       />
-      <section className="pt-28 md:pt-32 pb-16 md:pb-20 px-6 bg-[#F9F8F6] min-h-screen">
+      <section className="pt-28 md:pt-32 pb-16 md:pb-20 px-6 bg-[#F9F8F6]">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-10 md:mb-14">
             <motion.h1
@@ -113,7 +113,7 @@ export default function Book() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.15 }}
-              className="w-full lg:w-[340px] lg:flex-shrink-0 order-2 lg:order-1"
+              className="w-full lg:w-[340px] lg:flex-shrink-0 order-2 lg:order-1 lg:sticky lg:top-28"
             >
               <div className="bg-white border border-gray-100 shadow-sm p-8">
                 <h2 className="font-serif text-2xl text-[#1A1A1A] mb-6" data-testid="text-book-consultation-title">
@@ -146,7 +146,7 @@ export default function Book() {
             >
               <div
                 className="relative overflow-hidden"
-                style={{ minHeight: "700px" }}
+                style={{ minHeight: "660px" }}
                 data-testid="calendly-embed-container"
               >
                 {!calendlyReady && <CalendarSkeleton />}

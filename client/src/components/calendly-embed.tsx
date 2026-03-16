@@ -122,7 +122,7 @@ export function CalendlyEmbed({ url = CALENDLY_BASE_URL, onReady }: CalendlyEmbe
   return (
     <div
       ref={containerRef}
-      style={{ minWidth: "320px", height: "700px", border: "none" }}
+      style={{ minWidth: "320px", height: "660px", border: "none" }}
       aria-label="Book a consultation calendar"
     />
   );
