@@ -166,7 +166,11 @@ export default function Book() {
                 {!calendlyReady && <CalendarSkeleton />}
                 <div
                   className="transition-opacity duration-500"
-                  style={{ opacity: calendlyReady ? 1 : 0 }}
+                  style={{
+                    opacity: calendlyReady ? 1 : 0,
+                    transform: "translateY(-50px)",
+                    marginBottom: "-50px",
+                  }}
                 >
                   <CalendlyEmbed onReady={handleReady} />
                 </div>
