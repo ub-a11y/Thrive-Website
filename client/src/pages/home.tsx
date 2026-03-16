@@ -993,11 +993,11 @@ function WhoWeWorkWithCard({ card, index }: { card: typeof whoWeWorkWith[number]
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 30, scale: 0.97 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.1, duration: 0.7 }}
-      className={`who-card relative overflow-hidden bg-white border border-[#E5E7EB] rounded-xl p-8 md:p-10 border-l-2 border-l-transparent hover:border-l-[#C9A96E] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300 ${isInView ? "animate-shimmer" : ""}`}
+      transition={{ delay: index * 0.1, duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+      className={`who-card relative overflow-hidden bg-white border border-[#E5E7EB] rounded-xl p-8 md:p-10 border-l-2 border-l-transparent hover:border-l-[#C9A96E] hover:-translate-y-0.5 hover:shadow-lg transition-[border-color,box-shadow,transform] duration-300 ${isInView ? "animate-shimmer" : ""}`}
       style={{ "--shimmer-delay": `${index * 0.6}s` } as React.CSSProperties}
       data-testid={`card-who-${index}`}
     >
