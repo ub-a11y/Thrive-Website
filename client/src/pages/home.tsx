@@ -40,7 +40,7 @@ import olympianThumb from "@assets/OLYMPIAN_THUMBNAIL_optimized.webp";
 import vivoLogo from "@assets/vivobarefoot_optimized.webp";
 import sunlightenLogo from "@assets/Sunlighten_optimized.webp";
 import eleyLogo from "@assets/Eley_Fitness_optimized.webp";
-import exclusiveLogo from "@assets/exclusive_fitness_optimized.webp";
+import exclusiveLogo from "@assets/exclusive_naked_1773682995558.png";
 import clubKingswoodLogo from "@assets/club_kingswood_optimized.webp";
 import evtCoachesCongress from "@assets/Coaches_Congress_optimized.webp";
 import evtSolCampbell from "@assets/Sol_Campbell_optimized.webp";
