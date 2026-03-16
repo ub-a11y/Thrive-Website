@@ -29,7 +29,7 @@ function waitForCalendly(): Promise<void> {
   if (window.Calendly) return Promise.resolve();
   if (calendlyReadyPromise) return calendlyReadyPromise;
 
-  calendlyReadyPromise = new Promise((resolve) => {
+  calendlyReadyPromise = new Promise<void>((resolve) => {
     const interval = setInterval(() => {
       if (window.Calendly) {
         clearInterval(interval);
@@ -38,6 +38,7 @@ function waitForCalendly(): Promise<void> {
     }, 100);
     setTimeout(() => {
       clearInterval(interval);
+      calendlyReadyPromise = null;
       resolve();
     }, 15000);
   });
