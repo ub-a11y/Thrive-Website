@@ -1,0 +1,94 @@
+
+Step 1 - Contact Details
+1. Full name *
+Short answer
+2. Email address *
+Short answer
+3. Phone number *
+Short answer
+4. Age range *
+Multiple choice
+• 25-34
+• 35-44
+• 45-54
+• 55-64
+• 65+
+ 
+Step 2 - Main Reason for Enquiring
+5. What would you most like help with? *
+Checkboxes
+• Energy
+• Weight / body composition
+• Blood sugar / metabolic health
+• Sleep
+• Stress / mood
+• Fitness / performance
+• Healthy ageing / longevity
+• Reducing medication reliance
+• General optimisation
+6. What would a successful outcome look like for you over the next 3-6 months? *
+Short answer
+ 
+Step 3 - Basic Medical Context
+7. Have you been diagnosed with any of the following? *
+Checkboxes
+• Prediabetes or type 2 diabetes
+• High blood pressure
+• High cholesterol
+• Heart disease
+• Fatty liver
+• Thyroid issues
+• Anxiety / depression
+• None of these
+• Other
+8. Are you currently taking prescription medication? *
+Multiple choice
+• Yes
+• No
+If yes, please list the main medications you take. *
+Short answer
+Only required if they answered “Yes” above.
+ 
+Step 4 - Lifestyle Snapshot
+9. Which statement best describes your current lifestyle? *
+Multiple choice
+• I already live quite healthily but want more precision
+• I know what I should be doing but struggle with consistency
+• I feel I’ve lost momentum and need structure
+• I’m managing health issues and want medical guidance
+10. How would you describe your sleep at the moment? *
+Multiple choice
+• Poor
+• Average
+• Good
+11. On average, how active are you each week? *
+Multiple choice
+• Little or no structured exercise
+• 1-2 sessions per week
+• 3-4 sessions per week
+• 5+ sessions per week
+ 
+Step 5 - Readiness
+12. What kind of support are you most open to right now? *
+Multiple choice
+• An initial consultation with a doctor
+• A structured assessment to understand what is going on
+• Ongoing doctor-led support
+• I’m not sure yet
+13. How ready are you to take action on your health right now? *
+Multiple choice
+• Ready now
+• Looking to get started soon
+• Exploring options
+• Just curious
+14. Is there anything important you would like your doctor to know before reviewing your answers?
+Optional short answer
+ 
+What should be mandatory?
+Everything marked with * should be mandatory.
+What should be optional?
+Only:
+• 14. Is there anything important you would like your doctor to know before reviewing your answers?
+Conditional mandatory
+• If yes, please list the main medications you take. *
+Only required if they select Yes for prescription medication.
