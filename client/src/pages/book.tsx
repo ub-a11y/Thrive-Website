@@ -95,7 +95,7 @@ export default function Book() {
               className="font-serif text-4xl md:text-5xl text-[#1A1A1A] mb-4"
               data-testid="text-book-title"
             >
-              Book Your Consultation
+              Book Your Longevity Consultation
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 12 }}
@@ -104,7 +104,7 @@ export default function Book() {
               className="text-lg text-gray-600 font-light leading-relaxed max-w-xl mx-auto"
               data-testid="text-book-subtitle"
             >
-              Choose a time that works for you. Your consultation with a longevity doctor starts here.
+              Choose a convenient time for your 30-minute video consultation with a UK-trained longevity doctor.
             </motion.p>
           </div>
 
