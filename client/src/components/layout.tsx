@@ -3,7 +3,6 @@ import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { CalendlyButton } from "@/components/calendly-embed";
 import { ContactFormModal } from "@/components/consultation-form";
 import logoImg from "@assets/naked_logo_optimized.webp";
 
@@ -113,7 +112,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.35, ease: "easeOut" }}
                 >
-                  <CalendlyButton
+                  <Link
+                    href="/book"
                     className={cn(
                       "px-6 py-3 transition-colors duration-500 font-heading text-[10px] uppercase tracking-[0.2em] font-medium focus:outline-none focus:ring-2 focus:ring-[#C9A96E] whitespace-nowrap",
                       ctaGold
@@ -123,7 +123,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     data-testid="link-nav-consultation-sticky"
                   >
                     Initial Consultation
-                  </CalendlyButton>
+                  </Link>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -138,7 +138,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   exit={{ opacity: 0, x: 20 }}
                   transition={{ duration: 0.3, ease: "easeOut" }}
                 >
-                  <CalendlyButton
+                  <Link
+                    href="/book"
                     className={cn(
                       "px-4 py-2.5 font-heading text-[9px] uppercase tracking-[0.15em] transition-colors duration-500 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] whitespace-nowrap",
                       ctaGold
@@ -148,7 +149,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     data-testid="link-nav-consultation-sticky-mobile"
                   >
                     Initial Consultation
-                  </CalendlyButton>
+                  </Link>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -201,13 +202,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </a>
               )
             ))}
-            <CalendlyButton
-              className="mt-8 px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-xs uppercase tracking-widest w-full focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
+            <Link
+              href="/book"
+              className="mt-8 px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-xs uppercase tracking-widest w-full text-center focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
               onClick={() => setMobileMenuOpen(false)}
               data-testid="link-mobile-consultation"
             >
               Initial Consultation
-            </CalendlyButton>
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>

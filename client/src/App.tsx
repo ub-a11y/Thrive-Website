@@ -13,6 +13,7 @@ const Privacy = lazy(() => import("@/pages/privacy"));
 const Terms = lazy(() => import("@/pages/terms"));
 const Complaints = lazy(() => import("@/pages/complaints"));
 const Events = lazy(() => import("@/pages/events"));
+const Book = lazy(() => import("@/pages/book"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 function Router() {
@@ -20,6 +21,7 @@ function Router() {
     <Suspense fallback={<div className="min-h-screen" />}>
       <Switch>
         <Route path="/" component={Home} />
+        <Route path="/book" component={Book} />
         <Route path="/assessment" component={Assessment} />
         <Route path="/faq" component={FAQ} />
         <Route path="/privacy" component={Privacy} />

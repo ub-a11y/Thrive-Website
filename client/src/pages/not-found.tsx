@@ -3,7 +3,6 @@ import { Layout } from "@/components/layout";
 import { PageHead } from "@/components/page-head";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { CalendlyButton } from "@/components/calendly-embed";
 
 export default function NotFound() {
   return (
@@ -43,12 +42,13 @@ export default function NotFound() {
             >
               Return Home <ArrowRight size={14} aria-hidden="true" />
             </Link>
-            <CalendlyButton
+            <Link
+              href="/book"
               className="inline-flex items-center gap-3 px-8 py-4 border border-[#1D5536] text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-colors duration-300"
               data-testid="link-404-consultation"
             >
               Book a Consultation
-            </CalendlyButton>
+            </Link>
           </motion.div>
 
           <motion.div

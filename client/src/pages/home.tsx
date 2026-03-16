@@ -2,7 +2,6 @@ import { Link } from "wouter";
 import { Layout } from "@/components/layout";
 import { PageHead } from "@/components/page-head";
 import { ConsultationForm } from "@/components/consultation-form";
-import { CalendlyButton } from "@/components/calendly-embed";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -1117,12 +1116,13 @@ export default function Home() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start mb-8">
-                  <CalendlyButton
+                  <Link
+                    href="/book"
                     className="group w-full sm:w-auto relative px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] overflow-hidden inline-flex items-center justify-center gap-3 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] hover:bg-[#163f28] transition-colors duration-300"
                     data-testid="button-hero-consultation"
                   >
                     Initial Consultation <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                  </CalendlyButton>
+                  </Link>
                   <Link
                     href="/assessment"
                     className="px-8 py-4 text-[#1D5536] font-heading text-[11px] uppercase tracking-[0.2em] border border-[#1D5536] hover:bg-[#1D5536] hover:text-[#F9F8F6] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A96E] inline-flex items-center justify-center gap-3"
@@ -1473,12 +1473,13 @@ export default function Home() {
               <p className="font-light text-[#F9F8F6]/80 mb-8 max-w-md mx-auto">
                 A 30-minute video consultation with a longevity doctor to discuss your goals, review your health background, and recommend the most appropriate next step.
               </p>
-              <CalendlyButton
+              <Link
+                href="/book"
                 className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-[#C9A96E] text-[#1D5536] font-heading text-[12px] uppercase tracking-[0.2em] hover:bg-[#F9F8F6] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-white"
                 data-testid="button-cta-book-consultation"
               >
                 BOOK INITIAL CONSULTATION <ArrowRight size={14} aria-hidden="true" />
-              </CalendlyButton>
+              </Link>
             </div>
 
             <div className="bg-gray-100 p-8 md:p-10 text-center flex flex-col border border-gray-200" data-testid="card-cta-assessment">

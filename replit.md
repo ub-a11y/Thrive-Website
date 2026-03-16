@@ -34,11 +34,11 @@ The frontend follows a component-based architecture with pages in `client/src/pa
 - **No technical jargon**: CTAs use "Book a Consultation", "Start Assessment" etc.
 - **Visual hierarchy**: Sections alternate between cream (#F9F8F6), white, and dark green (#1D5536) backgrounds for editorial contrast
 - **Accessibility**: WCAG 4.5:1 contrast ratios, keyboard navigable, aria labels, focus indicators (gold ring), POUR compliance
-- **Calendly URL**: `calendly.com/thrivedoctor/longevitymasterplan` (matching live site)
-- **Two conversion paths**: Free assessment and Initial Consultation (Calendly popup + inline widget)
+- **Calendly URL**: `calendly.com/thrivedoctor/initialconsultation` with params `hide_event_type_details=1`, `hide_gdpr_banner=1`, `primary_color=2d5439`
+- **Booking page**: Dedicated `/book` page with inline Calendly embed — all "Initial Consultation" buttons across the site link here instead of opening a popup. This avoids the 2-3s popup load delay.
+- **Two conversion paths**: Free assessment and Initial Consultation (dedicated booking page)
 - **Final CTA**: Vertically stacked — Initial Consultation (dominant, green) above Longevity Assessment (grey)
 - **All interactive elements have `data-testid` attributes** for testing
-- **CalendlyButton** composes onClick handlers so additional callbacks (e.g. close mobile menu) work alongside the Calendly popup
 - **Smooth scroll**: `scroll-behavior: smooth` on html element for nav anchor links
 - **Contrast**: All text meets WCAG AA (4.5:1 normal, 3:1 large) — no text-gray-400 on cream, footer text bumped to /70, dark-on-green text at /85
 - **Button signifiers**: "Consultation — £50" and "View Pricing" use visible bordered button styles (not just underlined text)

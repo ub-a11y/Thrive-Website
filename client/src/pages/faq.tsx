@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Layout } from "@/components/layout";
 import { PageHead } from "@/components/page-head";
 import { Link } from "wouter";
-import { CalendlyButton } from "@/components/calendly-embed";
 import { ContactFormModal } from "@/components/consultation-form";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
@@ -130,12 +129,13 @@ export default function FAQ() {
                     {faq.a === "calendly-special" ? (
                       <span>
                         We do not usually offer traditional one-off appointments as a standalone service. Most people begin with an{" "}
-                        <CalendlyButton
+                        <Link
+                          href="/book"
                           className="inline text-[#1D5536] underline underline-offset-4 decoration-[#C9A96E] hover:text-[#C9A96E] transition-colors cursor-pointer font-normal"
                           data-testid="button-faq-initial-consultation"
                         >
                           Initial Consultation
-                        </CalendlyButton>
+                        </Link>
                         {" "}or a <strong className="font-semibold text-[#1A1A1A]">2-Week Metabolic Assessment</strong> so we can understand your health priorities and recommend the most appropriate next step. This typically includes two weeks of continuous glucose monitoring, VO₂ max testing, doctor review, and a consultation to clarify the best next step.
                       </span>
                     ) : (
@@ -163,12 +163,13 @@ export default function FAQ() {
                 Get in touch with our team.
               </button>
             </p>
-            <CalendlyButton
+            <Link
+              href="/book"
               className="inline-flex items-center gap-3 px-8 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#163f28] focus:outline-none focus:ring-2 focus:ring-[#C9A96E] transition-all duration-300"
               data-testid="button-faq-consultation"
             >
               Book a Consultation <ArrowRight size={14} aria-hidden="true" />
-            </CalendlyButton>
+            </Link>
           </motion.div>
         </div>
       </section>
