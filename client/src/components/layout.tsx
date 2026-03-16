@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { ContactFormModal } from "@/components/consultation-form";
+import { SafeImage } from "@/components/safe-image";
 import logoImg from "@assets/naked_logo_optimized.webp";
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -70,7 +71,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             aria-label="Thrive Doctor - Home"
             data-testid="link-nav-home"
           >
-            <img src={logoImg} alt="" className="h-11 w-11 object-contain" aria-hidden="true" />
+            <SafeImage src={logoImg} alt="" className="h-11 w-11 object-contain" aria-hidden="true" />
             <span className={cn(
               "font-serif text-2xl tracking-widest uppercase transition-colors duration-700 md:inline",
               pastHero ? "hidden" : "inline",
@@ -221,7 +222,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2">
-                <img src={logoImg} alt="" className="h-11 w-11 object-contain" aria-hidden="true" />
+                <SafeImage src={logoImg} alt="" className="h-11 w-11 object-contain" aria-hidden="true" />
                 <span className="font-serif text-2xl uppercase tracking-widest text-[#F9F8F6]">
                   Thrive Doctor
                 </span>

@@ -4,6 +4,7 @@ import { PageHead } from "@/components/page-head";
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
+import { SafeImage } from "@/components/safe-image";
 import evtCoachesCongress from "@assets/Coaches_Congress_optimized.webp";
 import evtSolCampbell from "@assets/Sol_Campbell_optimized.webp";
 import evtJonnyWilkinson from "@assets/Jonny_Wilkinson_optimized.webp";
@@ -117,8 +118,8 @@ export default function Events() {
                 className="bg-white border border-gray-200 rounded-xl overflow-hidden group"
                 data-testid={`card-event-${i}`}
               >
-                <div className="aspect-[16/9] overflow-hidden">
-                  <img
+                <div className="aspect-[16/9] overflow-hidden bg-gray-100">
+                  <SafeImage
                     src={event.image}
                     alt={event.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

@@ -4,6 +4,7 @@ import { PageHead } from "@/components/page-head";
 import { ConsultationForm } from "@/components/consultation-form";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { motion, AnimatePresence } from "framer-motion";
+import { SafeImage } from "@/components/safe-image";
 import {
   ArrowRight,
   Activity,
@@ -883,8 +884,8 @@ function EventsCarousel() {
                 className="flex-shrink-0 bg-white border border-gray-200 rounded-sm overflow-hidden w-[calc(50vw-36px)] lg:w-[500px]"
                 data-testid={`card-event-home-${i % homepageEvents.length}`}
               >
-                <div className="aspect-[16/9] overflow-hidden">
-                  <img src={event.image} alt={event.title} className="w-full h-full object-cover" loading="lazy" />
+                <div className="aspect-[16/9] overflow-hidden bg-gray-100">
+                  <SafeImage src={event.image} alt={event.title} className="w-full h-full object-cover" loading="lazy" />
                 </div>
                 <div className="p-6">
                   <h3 className="font-serif text-xl text-[#1A1A1A] mb-2">{event.title}</h3>
@@ -934,8 +935,8 @@ function EventsCarousel() {
                 className="flex-shrink-0 w-[calc(100vw-48px)] bg-white border border-gray-200 rounded-sm overflow-hidden"
                 data-testid={`card-event-home-mobile-${i % homepageEvents.length}`}
               >
-                <div className="aspect-[16/9] overflow-hidden">
-                  <img src={event.image} alt={event.title} className="w-full h-full object-cover" loading="lazy" />
+                <div className="aspect-[16/9] overflow-hidden bg-gray-100">
+                  <SafeImage src={event.image} alt={event.title} className="w-full h-full object-cover" loading="lazy" />
                 </div>
                 <div className="p-6">
                   <h3 className="font-serif text-xl text-[#1A1A1A] mb-2">{event.title}</h3>
@@ -1114,8 +1115,8 @@ export default function Home() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
             >
-              <div className="relative aspect-[4/5] w-full max-w-md mx-auto lg:ml-auto overflow-hidden shadow-2xl">
-                <img
+              <div className="relative aspect-[4/5] w-full max-w-md mx-auto lg:ml-auto overflow-hidden shadow-2xl bg-gray-100">
+                <SafeImage
                   src={heroImg}
                   alt="Luxury Medical Consultation Space"
                   className="w-full h-full object-cover scale-105 hover:scale-100 transition-transform duration-1000"
@@ -1163,7 +1164,7 @@ export default function Home() {
                   className="flex-1 flex items-center justify-center px-2 sm:px-3 grayscale opacity-55 hover:opacity-75 transition-all cursor-default"
                   data-testid={`img-partner-logo-${i}`}
                 >
-                  <img
+                  <SafeImage
                     src={partner.src}
                     alt={partner.name}
                     className="h-8 sm:h-10 md:h-11 w-auto object-contain"
@@ -1226,8 +1227,8 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 1 }}
             >
-              <div className="aspect-[3/4] overflow-hidden shadow-xl">
-                <img
+              <div className="aspect-[3/4] overflow-hidden shadow-xl bg-gray-100">
+                <SafeImage
                   src={doctorImg}
                   alt="Dr. Gaurav Gupta"
                   className="w-full h-full object-cover object-top hover:scale-[1.02] transition-all duration-700"
