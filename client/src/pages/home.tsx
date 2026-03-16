@@ -206,6 +206,7 @@ function SharpStar({ size = 18, className = "" }: { size?: number; className?: s
 function VideoCard({ video, index }: { video: typeof videoTestimonials[number]; index: number }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   const handlePlay = () => {
     if (videoRef.current) {
@@ -223,6 +224,13 @@ function VideoCard({ video, index }: { video: typeof videoTestimonials[number]; 
     }
   };
 
+  const handleTimeUpdate = () => {
+    const vid = videoRef.current;
+    if (vid && vid.duration) {
+      setProgress((vid.currentTime / vid.duration) * 100);
+    }
+  };
+
   return (
     <div
       className="group cursor-pointer"
@@ -237,7 +245,8 @@ function VideoCard({ video, index }: { video: typeof videoTestimonials[number]; 
           poster={video.poster}
           className="w-full h-full object-cover"
           data-testid={`video-player-${index}`}
-          onEnded={() => setIsPlaying(false)}
+          onEnded={() => { setIsPlaying(false); setProgress(0); }}
+          onTimeUpdate={handleTimeUpdate}
         >
           <source src={video.video} type="video/mp4" />
         </video>
@@ -250,6 +259,16 @@ function VideoCard({ video, index }: { video: typeof videoTestimonials[number]; 
             </div>
           </div>
         )}
+        <div
+          className={`absolute bottom-0 left-0 right-0 h-[3px] bg-black/30 transition-opacity duration-300 ${isPlaying ? "opacity-100" : "opacity-0"}`}
+          data-testid={`video-progress-track-${index}`}
+        >
+          <div
+            className="h-full bg-[#C9A96E] transition-[width] duration-200 ease-linear"
+            style={{ width: `${progress}%` }}
+            data-testid={`video-progress-bar-${index}`}
+          />
+        </div>
       </div>
       <div className="pt-4 pb-2 text-center">
         <p className="font-serif text-xl text-[#F9F8F6]">
@@ -306,6 +325,7 @@ function MobileVideoCarousel() {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
+  const [mobileProgress, setMobileProgress] = useState<number[]>(() => videoTestimonials.map(() => 0));
   const isUserPausedRef = useRef(false);
   const isInViewRef = useRef(false);
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -317,6 +337,7 @@ function MobileVideoCarousel() {
   const autoPlayVideo = useCallback((index: number) => {
     const vid = videoRefs.current[index];
     if (!vid) return;
+    setMobileProgress(prev => { const next = [...prev]; next[index] = 0; return next; });
     vid.currentTime = 0;
     vid.muted = !hasUserInteractedRef.current;
     vid.play().then(() => setPlayingIndex(index)).catch(() => {
@@ -334,6 +355,7 @@ function MobileVideoCarousel() {
       }
     });
     setPlayingIndex(null);
+    setMobileProgress(prev => prev.map((_, i) => i === clamped ? prev[i] : 0));
     isUserPausedRef.current = false;
     pendingAutoPlayRef.current = isInViewRef.current ? clamped : null;
     setCurrentIndex(clamped);
@@ -431,7 +453,13 @@ function MobileVideoCarousel() {
                   poster={video.poster}
                   className="w-full h-full object-cover"
                   data-testid={`video-player-mobile-${i}`}
-                  onEnded={() => setPlayingIndex(null)}
+                  onEnded={() => { setPlayingIndex(null); setMobileProgress(prev => { const next = [...prev]; next[i] = 0; return next; }); }}
+                  onTimeUpdate={() => {
+                    const vid = videoRefs.current[i];
+                    if (vid && vid.duration) {
+                      setMobileProgress(prev => { const next = [...prev]; next[i] = (vid.currentTime / vid.duration) * 100; return next; });
+                    }
+                  }}
                 >
                   <source src={video.video} type="video/mp4" />
                 </video>
@@ -444,6 +472,16 @@ function MobileVideoCarousel() {
                     </div>
                   </div>
                 )}
+                <div
+                  className={`absolute bottom-0 left-0 right-0 h-[3px] bg-black/30 transition-opacity duration-300 ${playingIndex === i ? "opacity-100" : "opacity-0"}`}
+                  data-testid={`video-progress-track-mobile-${i}`}
+                >
+                  <div
+                    className="h-full bg-[#C9A96E] transition-[width] duration-200 ease-linear"
+                    style={{ width: `${mobileProgress[i] || 0}%` }}
+                    data-testid={`video-progress-bar-mobile-${i}`}
+                  />
+                </div>
               </div>
               <div className="pt-3 pb-1 text-center">
                 <p className="font-serif text-lg text-[#F9F8F6]">{video.title}</p>
