@@ -640,8 +640,11 @@ function GoogleReviewsCarousel() {
     applyTransform(offsetRef.current);
 
     animFrameRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animFrameRef.current);
-  }, [tick, measureSetWidth, applyTransform, getCardWidth]);
+    return () => {
+      cancelAnimationFrame(animFrameRef.current);
+      cancelSnapAnimation();
+    };
+  }, [tick, measureSetWidth, applyTransform, getCardWidth, cancelSnapAnimation]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -842,7 +845,10 @@ function useInfiniteCarousel(itemCount: number, gap: number) {
     measureSetWidth();
     offsetRef.current = -setWidthRef.current;
     applyTransform(offsetRef.current);
-  }, [measureSetWidth, applyTransform]);
+    return () => {
+      cancelSnapAnimation();
+    };
+  }, [measureSetWidth, applyTransform, cancelSnapAnimation]);
 
   useEffect(() => {
     const handleResize = () => {
