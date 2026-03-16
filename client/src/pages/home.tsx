@@ -672,50 +672,145 @@ function GoogleReviewsCarousel() {
   );
 }
 
+function useInfiniteCarousel(itemCount: number, gap: number) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const offsetRef = useRef(0);
+  const isDragging = useRef(false);
+  const dragStartX = useRef(0);
+  const dragStartOffset = useRef(0);
+  const setWidthRef = useRef(0);
+  const isAnimatingArrow = useRef(false);
+
+  const measureSetWidth = useCallback(() => {
+    if (!scrollRef.current) return 0;
+    const children = Array.from(scrollRef.current.children);
+    if (children.length < itemCount) return 0;
+    const first = children[0].getBoundingClientRect();
+    const last = children[itemCount - 1].getBoundingClientRect();
+    setWidthRef.current = last.right - first.left + gap;
+    return setWidthRef.current;
+  }, [itemCount, gap]);
+
+  const getCardWidth = useCallback(() => {
+    if (!scrollRef.current) return 0;
+    const firstChild = scrollRef.current.children[0] as HTMLElement;
+    if (!firstChild) return 0;
+    return firstChild.getBoundingClientRect().width + gap;
+  }, [gap]);
+
+  const wrapOffset = useCallback((val: number) => {
+    const setW = setWidthRef.current;
+    if (setW <= 0) return val;
+    let wrapped = val % setW;
+    if (wrapped > 0) wrapped -= setW;
+    return wrapped;
+  }, []);
+
+  const applyTransform = useCallback((val: number) => {
+    if (scrollRef.current) {
+      scrollRef.current.style.transform = `translate3d(${val}px, 0, 0)`;
+    }
+  }, []);
+
+  const smoothScrollByCard = useCallback((direction: 1 | -1) => {
+    if (isAnimatingArrow.current) return;
+    const cardW = getCardWidth();
+    if (cardW <= 0) return;
+
+    isAnimatingArrow.current = true;
+
+    const startOffset = offsetRef.current;
+    const rawTarget = startOffset + cardW * direction;
+    const duration = 400;
+    const startTime = performance.now();
+
+    const animate = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      const currentRaw = startOffset + (rawTarget - startOffset) * eased;
+      offsetRef.current = wrapOffset(currentRaw);
+      applyTransform(offsetRef.current);
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        offsetRef.current = wrapOffset(rawTarget);
+        applyTransform(offsetRef.current);
+        isAnimatingArrow.current = false;
+      }
+    };
+
+    requestAnimationFrame(animate);
+  }, [getCardWidth, wrapOffset, applyTransform]);
+
+  useEffect(() => {
+    measureSetWidth();
+    offsetRef.current = -setWidthRef.current;
+    applyTransform(offsetRef.current);
+  }, [measureSetWidth, applyTransform]);
+
+  useEffect(() => {
+    const handleResize = () => {
+      measureSetWidth();
+      offsetRef.current = wrapOffset(offsetRef.current);
+      applyTransform(offsetRef.current);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [measureSetWidth, wrapOffset, applyTransform]);
+
+  const onPointerDown = useCallback((e: React.PointerEvent) => {
+    isDragging.current = true;
+    dragStartX.current = e.clientX;
+    dragStartOffset.current = offsetRef.current;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  }, []);
+
+  const onPointerMove = useCallback((e: React.PointerEvent) => {
+    if (!isDragging.current) return;
+    const diff = e.clientX - dragStartX.current;
+    offsetRef.current = wrapOffset(dragStartOffset.current + diff);
+    applyTransform(offsetRef.current);
+  }, [wrapOffset, applyTransform]);
+
+  const onPointerUpOrCancel = useCallback(() => {
+    isDragging.current = false;
+  }, []);
+
+  return { scrollRef, smoothScrollByCard, onPointerDown, onPointerMove, onPointerUpOrCancel };
+}
+
 function EventsCarousel() {
-  const [deskIndex, setDeskIndex] = useState(0);
-  const [mobIndex, setMobIndex] = useState(0);
-  const eventCount = homepageEvents.length;
-  const desktopVisible = 2;
-  const maxDesktopIndex = eventCount - desktopVisible;
-  const maxMobileIndex = eventCount - 1;
+  const tripled = [...homepageEvents, ...homepageEvents, ...homepageEvents];
 
-  const nextDesk = () => setDeskIndex((prev) => (prev >= maxDesktopIndex ? 0 : prev + 1));
-  const prevDesk = () => setDeskIndex((prev) => (prev <= 0 ? maxDesktopIndex : prev - 1));
-  const nextMob = () => setMobIndex((prev) => (prev >= maxMobileIndex ? 0 : prev + 1));
-  const prevMob = () => setMobIndex((prev) => (prev <= 0 ? maxMobileIndex : prev - 1));
-
-  const handleDesktopSwipe = (_event: MouseEvent | TouchEvent | PointerEvent, info: DragInfo) => {
-    const swipe = info.offset.x + info.velocity.x * 0.5;
-    if (swipe < -50) nextDesk();
-    else if (swipe > 50) prevDesk();
-  };
-
-  const handleMobileSwipe = (_event: MouseEvent | TouchEvent | PointerEvent, info: DragInfo) => {
-    const swipe = info.offset.x + info.velocity.x * 0.5;
-    if (swipe < -50) nextMob();
-    else if (swipe > 50) prevMob();
-  };
+  const desktop = useInfiniteCarousel(homepageEvents.length, 24);
+  const mobile = useInfiniteCarousel(homepageEvents.length, 16);
 
   return (
     <div>
       <div className="hidden md:block">
-        <div className="overflow-hidden">
-          <motion.div
-            className="flex gap-6 cursor-grab active:cursor-grabbing select-none"
-            animate={{ x: `calc(-${deskIndex} * (50% + 12px))` }}
-            transition={{ type: "spring", stiffness: 200, damping: 30 }}
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.2}
-            onDragEnd={handleDesktopSwipe}
+        <div
+          className="overflow-hidden cursor-grab active:cursor-grabbing select-none"
+          style={{ touchAction: "pan-y" }}
+          onPointerDown={desktop.onPointerDown}
+          onPointerMove={desktop.onPointerMove}
+          onPointerUp={desktop.onPointerUpOrCancel}
+          onPointerCancel={desktop.onPointerUpOrCancel}
+        >
+          <div
+            ref={desktop.scrollRef}
+            className="flex gap-6 will-change-transform"
+            style={{ width: "max-content" }}
           >
-            {homepageEvents.map((event, i) => (
+            {tripled.map((event, i) => (
               <div
                 key={i}
-                className="flex-shrink-0 bg-white border border-gray-200 rounded-sm overflow-hidden"
-                style={{ width: "calc(50% - 12px)" }}
-                data-testid={`card-event-home-${i}`}
+                className="flex-shrink-0 bg-white border border-gray-200 rounded-sm overflow-hidden w-[calc(50vw-36px)] lg:w-[500px]"
+                data-testid={`card-event-home-${i % homepageEvents.length}`}
               >
                 <div className="aspect-[16/9] overflow-hidden">
                   <img src={event.image} alt={event.title} className="w-full h-full object-cover" loading="lazy" />
@@ -726,34 +821,19 @@ function EventsCarousel() {
                 </div>
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
         <div className="flex justify-center items-center gap-4 mt-8">
           <button
-            onClick={prevDesk}
+            onClick={() => desktop.smoothScrollByCard(1)}
             className="w-11 h-11 rounded-full border border-gray-300 flex items-center justify-center transition-colors text-gray-500 hover:text-[#C9A96E] hover:border-[#C9A96E]"
             aria-label="Previous events"
             data-testid="button-event-prev"
           >
             <ChevronLeft size={18} />
           </button>
-          <div className="flex gap-1">
-            {Array.from({ length: maxDesktopIndex + 1 }).map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setDeskIndex(i)}
-                className="p-2 flex items-center justify-center"
-                aria-label={`Go to event set ${i + 1}`}
-                data-testid={`button-event-dot-${i}`}
-              >
-                <span className={`block w-2 h-2 rounded-full transition-all duration-300 ${
-                  i === deskIndex ? "bg-[#C9A96E] w-6" : "bg-gray-300"
-                }`} />
-              </button>
-            ))}
-          </div>
           <button
-            onClick={nextDesk}
+            onClick={() => desktop.smoothScrollByCard(-1)}
             className="w-11 h-11 rounded-full border border-gray-300 flex items-center justify-center transition-colors text-gray-500 hover:text-[#C9A96E] hover:border-[#C9A96E]"
             aria-label="Next events"
             data-testid="button-event-next"
@@ -763,58 +843,48 @@ function EventsCarousel() {
         </div>
       </div>
 
-      <div className="md:hidden overflow-hidden">
-        <motion.div
-          className="flex gap-4 cursor-grab active:cursor-grabbing select-none"
-          animate={{ x: `calc(-${mobIndex} * (100% + 16px))` }}
-          transition={{ type: "spring", stiffness: 200, damping: 30 }}
-          drag="x"
-          dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={0.2}
-          onDragEnd={handleMobileSwipe}
+      <div className="md:hidden">
+        <div
+          className="overflow-hidden cursor-grab active:cursor-grabbing select-none"
+          style={{ touchAction: "pan-y" }}
+          onPointerDown={mobile.onPointerDown}
+          onPointerMove={mobile.onPointerMove}
+          onPointerUp={mobile.onPointerUpOrCancel}
+          onPointerCancel={mobile.onPointerUpOrCancel}
         >
-          {homepageEvents.map((event, i) => (
-            <div
-              key={i}
-              className="flex-shrink-0 w-full bg-white border border-gray-200 rounded-sm overflow-hidden"
-              data-testid={`card-event-home-mobile-${i}`}
-            >
-              <div className="aspect-[16/9] overflow-hidden">
-                <img src={event.image} alt={event.title} className="w-full h-full object-cover" loading="lazy" />
+          <div
+            ref={mobile.scrollRef}
+            className="flex gap-4 will-change-transform"
+            style={{ width: "max-content" }}
+          >
+            {tripled.map((event, i) => (
+              <div
+                key={i}
+                className="flex-shrink-0 w-[calc(100vw-48px)] bg-white border border-gray-200 rounded-sm overflow-hidden"
+                data-testid={`card-event-home-mobile-${i % homepageEvents.length}`}
+              >
+                <div className="aspect-[16/9] overflow-hidden">
+                  <img src={event.image} alt={event.title} className="w-full h-full object-cover" loading="lazy" />
+                </div>
+                <div className="p-6">
+                  <h3 className="font-serif text-xl text-[#1A1A1A] mb-2">{event.title}</h3>
+                  <p className="text-sm font-light text-gray-600 leading-relaxed">{event.description}</p>
+                </div>
               </div>
-              <div className="p-6">
-                <h3 className="font-serif text-xl text-[#1A1A1A] mb-2">{event.title}</h3>
-                <p className="text-sm font-light text-gray-600 leading-relaxed">{event.description}</p>
-              </div>
-            </div>
-          ))}
-        </motion.div>
+            ))}
+          </div>
+        </div>
         <div className="flex justify-center items-center gap-4 mt-6">
           <button
-            onClick={prevMob}
+            onClick={() => mobile.smoothScrollByCard(1)}
             className="w-11 h-11 rounded-full border border-gray-300 flex items-center justify-center transition-colors text-gray-500 hover:text-[#C9A96E] hover:border-[#C9A96E]"
             aria-label="Previous event"
             data-testid="button-event-prev-mobile"
           >
             <ChevronLeft size={18} />
           </button>
-          <div className="flex gap-1">
-            {homepageEvents.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setMobIndex(i)}
-                className="p-2 flex items-center justify-center"
-                aria-label={`Go to event ${i + 1}`}
-                data-testid={`button-event-dot-mobile-${i}`}
-              >
-                <span className={`block w-2 h-2 rounded-full transition-all duration-300 ${
-                  i === mobIndex ? "bg-[#C9A96E] w-6" : "bg-gray-300"
-                }`} />
-              </button>
-            ))}
-          </div>
           <button
-            onClick={nextMob}
+            onClick={() => mobile.smoothScrollByCard(-1)}
             className="w-11 h-11 rounded-full border border-gray-300 flex items-center justify-center transition-colors text-gray-500 hover:text-[#C9A96E] hover:border-[#C9A96E]"
             aria-label="Next event"
             data-testid="button-event-next-mobile"
