@@ -14,7 +14,7 @@ import {
   Dumbbell,
   ChevronLeft,
   ChevronRight,
-  Shield,
+  Briefcase,
   HeartPulse,
   Search,
   TrendingUp,
@@ -61,7 +61,7 @@ const whoWeWorkWith = [
   {
     title: "You're busy and want to protect your long-term health",
     description: "Without compromising your performance, time or lifestyle.",
-    icon: "Shield",
+    icon: "Briefcase",
   },
   {
     title: "Your weight, blood pressure, or blood sugar is rising",
@@ -951,7 +951,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 md:gap-8 max-w-4xl mx-auto">
             {whoWeWorkWith.map((card, i) => {
-              const IconComponent = { Shield, TrendingUp, HeartPulse, Search }[card.icon];
+              const IconComponent = { Briefcase, TrendingUp, HeartPulse, Search }[card.icon];
               return (
                 <motion.div
                   key={i}
