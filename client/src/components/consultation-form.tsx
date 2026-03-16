@@ -110,7 +110,7 @@ export function ConsultationForm({ onSuccess }: { onSuccess?: () => void } = {})
         </div>
         <h3 className="font-serif text-3xl text-[#F9F8F6] mb-4">Request Submitted</h3>
         <p className="text-[#F9F8F6]/70 leading-relaxed mb-8" data-testid="text-success-message">
-          Thank you for your interest in Thrive Doctor. One of our doctors will contact you within 24 hours to arrange your consultation.
+          Thank you for your interest in Thrive Doctor. A member of our team will respond to you within 24 hours.
         </p>
         <button
           onClick={() => mutation.reset()}
