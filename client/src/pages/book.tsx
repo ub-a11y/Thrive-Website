@@ -24,7 +24,7 @@ function CalendarSkeleton() {
         ))}
       </div>
 
-      <div className="grid grid-cols-7 gap-1 flex-1">
+      <div className="grid grid-cols-7 gap-1">
         {Array.from({ length: 35 }).map((_, i) => (
           <div key={i} className="flex items-center justify-center">
             <div

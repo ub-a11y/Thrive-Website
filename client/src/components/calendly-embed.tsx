@@ -77,7 +77,7 @@ interface CalendlyEmbedProps {
   onReady?: () => void;
 }
 
-const MIN_EMBED_HEIGHT = 660;
+const MIN_EMBED_HEIGHT = 480;
 
 export function CalendlyEmbed({ url = CALENDLY_BASE_URL, onReady }: CalendlyEmbedProps) {
   const embedUrl = buildCalendlyUrl(url);
@@ -100,7 +100,7 @@ export function CalendlyEmbed({ url = CALENDLY_BASE_URL, onReady }: CalendlyEmbe
       if (typeof e.origin === "string" && e.origin.includes("calendly.com")) {
         if (e.data?.event === "calendly.page_height") {
           const height = parseFloat(e.data?.payload?.height);
-          if (height && height >= MIN_EMBED_HEIGHT) {
+          if (height && height >= 400) {
             setEmbedHeight(height);
           }
           fireReady();
