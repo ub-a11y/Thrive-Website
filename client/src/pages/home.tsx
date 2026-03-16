@@ -507,6 +507,20 @@ function GoogleReviewsCarousel() {
   const isAnimatingArrow = useRef(false);
   const snapAnimFrameRef = useRef<number>(0);
   const cachedCardWidthRef = useRef(0);
+  const [dynamicCardWidth, setDynamicCardWidth] = useState<number | null>(null);
+
+  const computeCardWidth = useCallback(() => {
+    if (!containerRef.current) return;
+    const isMd = window.innerWidth >= 768;
+    if (isMd) {
+      const containerW = containerRef.current.getBoundingClientRect().width;
+      const gap = 24;
+      const w = (containerW - gap * 2) / 3;
+      setDynamicCardWidth(w);
+    } else {
+      setDynamicCardWidth(null);
+    }
+  }, []);
 
   const tripled = [...googleReviews, ...googleReviews, ...googleReviews];
 
@@ -606,6 +620,7 @@ function GoogleReviewsCarousel() {
   }, [getCardWidth, snapToNearest, smoothAnimateTo]);
 
   useEffect(() => {
+    computeCardWidth();
     measureSetWidth();
     getCardWidth();
     offsetRef.current = -setWidthRef.current;
@@ -614,10 +629,11 @@ function GoogleReviewsCarousel() {
     return () => {
       cancelSnapAnimation();
     };
-  }, [measureSetWidth, applyTransform, getCardWidth, cancelSnapAnimation]);
+  }, [computeCardWidth, measureSetWidth, applyTransform, getCardWidth, cancelSnapAnimation]);
 
   useEffect(() => {
     const handleResize = () => {
+      computeCardWidth();
       measureSetWidth();
       getCardWidth();
       offsetRef.current = wrapOffset(offsetRef.current);
@@ -634,7 +650,14 @@ function GoogleReviewsCarousel() {
       window.removeEventListener("blur", stopDrag);
       document.removeEventListener("visibilitychange", handleVisChange);
     };
-  }, [measureSetWidth, wrapOffset, applyTransform, stopDrag]);
+  }, [computeCardWidth, measureSetWidth, getCardWidth, wrapOffset, applyTransform, stopDrag]);
+
+  useEffect(() => {
+    measureSetWidth();
+    getCardWidth();
+    offsetRef.current = wrapOffset(offsetRef.current);
+    applyTransform(offsetRef.current);
+  }, [dynamicCardWidth, measureSetWidth, getCardWidth, wrapOffset, applyTransform]);
 
   const onPointerDown = useCallback((e: React.PointerEvent) => {
     cancelSnapAnimation();
@@ -675,7 +698,8 @@ function GoogleReviewsCarousel() {
             {tripled.map((review, i) => (
               <div
                 key={i}
-                className="bg-black/20 p-6 rounded-sm flex-shrink-0 w-[85vw] sm:w-[60vw] md:w-[calc(33.333vw-48px)] lg:w-[380px]"
+                className={`bg-black/20 p-6 rounded-sm flex-shrink-0 ${dynamicCardWidth != null ? '' : 'w-[85vw] sm:w-[60vw]'}`}
+                style={dynamicCardWidth != null ? { width: `${dynamicCardWidth}px` } : undefined}
                 data-testid={`card-review-${i % googleReviews.length}`}
               >
                 <div className="flex gap-1.5 mb-4">
