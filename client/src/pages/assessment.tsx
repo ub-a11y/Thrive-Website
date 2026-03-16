@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ArrowLeft, CheckCircle, Loader2, Shield } from "lucide-react";
+import { ArrowRight, ArrowLeft, CheckCircle, Loader2, Stethoscope } from "lucide-react";
 import { Link } from "wouter";
 import { Layout } from "@/components/layout";
 import { PageHead } from "@/components/page-head";
@@ -570,7 +570,7 @@ export default function AssessmentPage() {
             <div className="mb-10 flex gap-4 items-start" data-testid="intro-message-block">
               <div className="flex-shrink-0 mt-0.5">
                 <div className="w-9 h-9 rounded-full bg-[#1D5536]/8 flex items-center justify-center">
-                  <Shield size={16} className="text-[#1D5536]" aria-hidden="true" />
+                  <Stethoscope size={16} className="text-[#1D5536]" aria-hidden="true" />
                 </div>
               </div>
               <div>
