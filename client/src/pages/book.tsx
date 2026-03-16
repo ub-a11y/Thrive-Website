@@ -50,9 +50,9 @@ function CalendarSkeleton() {
   );
 }
 
-const whatToExpectItems = [
+const youWillItems = [
   "Discuss your concerns and any relevant results (blood tests or wearables)",
-  "Identify the key drivers limiting your progress",
+  "Identify the key drivers limiting progress",
   "Understand reversible risks and optimisation opportunities",
   "Receive a clear, prioritised action plan",
 ];
@@ -105,23 +105,23 @@ export default function Book() {
               className="w-full lg:w-[360px] lg:flex-shrink-0 order-1 lg:order-1"
             >
               <div className="bg-white border border-gray-100 shadow-sm p-8 md:p-10">
-                <p className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] mb-3" data-testid="text-book-consultation-label">
-                  30-Minute Video Consultation
-                </p>
                 <h2 className="font-serif text-2xl md:text-[28px] text-[#1A1A1A] leading-tight mb-5" data-testid="text-book-consultation-title">
-                  Initial Consultation
+                  Private Consultation 30‑Minute Video
                 </h2>
 
                 <div className="w-10 h-px bg-[#C9A96E] mb-6" />
 
                 <p className="text-gray-600 text-sm font-light leading-relaxed mb-6" data-testid="text-book-intro">
-                  A focused consultation to understand your priorities and determine the most effective next steps for your health.
+                  A focused consultation to understand your priorities and determine the most effective next steps.
                 </p>
 
-                <div className="inline-flex items-center gap-2 border border-[#C9A96E]/30 bg-[#C9A96E]/5 text-[#1A1A1A] text-sm px-4 py-2 mb-6" data-testid="text-book-price">
-                  <span className="font-serif text-lg text-[#1D5536]">£50</span>
-                  <span className="text-gray-500 font-light">— fully credited towards any programme</span>
+                <div className="inline-flex items-center border border-[#C9A96E]/30 bg-[#C9A96E]/5 text-[#1A1A1A] text-sm font-medium px-4 py-2 mb-4" data-testid="text-book-price">
+                  £50 credited
                 </div>
+
+                <p className="text-gray-500 text-sm font-light leading-relaxed mb-6" data-testid="text-book-credit-explanation">
+                  Your booking secures the appointment and is fully credited towards any Thrive Doctor assessment or programme if you choose to continue.
+                </p>
 
                 <div className="flex gap-4 mb-6 p-4 bg-[#F9F8F6] border border-gray-100" data-testid="text-book-feature-highlight">
                   <div className="w-10 h-10 rounded-full bg-white border border-gray-100 flex items-center justify-center flex-shrink-0">
@@ -135,10 +135,10 @@ export default function Book() {
 
                 <div className="w-10 h-px bg-[#C9A96E] mb-6" />
 
-                <p className="font-heading text-[10px] uppercase tracking-[0.2em] text-[#1A1A1A]/50 mb-4" data-testid="text-book-expect-heading">What to Expect</p>
+                <p className="font-heading text-[10px] uppercase tracking-[0.2em] text-[#1A1A1A]/50 mb-4" data-testid="text-book-you-will-heading">You Will</p>
                 <ul className="space-y-3 mb-6">
-                  {whatToExpectItems.map((item, i) => (
-                    <li key={i} className="flex gap-3 text-gray-600 text-sm font-light leading-relaxed" data-testid={`text-book-expect-${i}`}>
+                  {youWillItems.map((item, i) => (
+                    <li key={i} className="flex gap-3 text-gray-600 text-sm font-light leading-relaxed" data-testid={`text-book-you-will-${i}`}>
                       <span className="w-1 h-1 rounded-full bg-[#C9A96E] mt-2 flex-shrink-0"></span>
                       <span>{item}</span>
                     </li>
@@ -148,7 +148,7 @@ export default function Book() {
                 <div className="w-10 h-px bg-[#C9A96E] mb-6" />
 
                 <p className="font-serif text-sm text-gray-500 leading-relaxed italic" data-testid="text-book-closing">
-                  You will leave with clarity, a prioritised plan, and the best next step — with or without Thrive Doctor.
+                  You will leave with clarity, a prioritised plan, and the best next step, with or without Thrive Doctor.
                 </p>
               </div>
             </motion.div>
