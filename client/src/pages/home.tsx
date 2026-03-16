@@ -508,6 +508,7 @@ function GoogleReviewsCarousel() {
   const setWidthRef = useRef(0);
   const pausedUntilRef = useRef(0);
   const isAnimatingArrow = useRef(false);
+  const snapAnimFrameRef = useRef<number>(0);
   const speed = 35;
   const PAUSE_DURATION = 3000;
   const cachedCardWidthRef = useRef(0);
@@ -549,6 +550,51 @@ function GoogleReviewsCarousel() {
     }
   }, []);
 
+  const snapToNearest = useCallback((offset: number) => {
+    const cardW = cachedCardWidthRef.current || getCardWidth();
+    if (cardW <= 0) return offset;
+    return Math.round(offset / cardW) * cardW;
+  }, [getCardWidth]);
+
+  const cancelSnapAnimation = useCallback(() => {
+    if (snapAnimFrameRef.current) {
+      cancelAnimationFrame(snapAnimFrameRef.current);
+      snapAnimFrameRef.current = 0;
+    }
+    isAnimatingArrow.current = false;
+  }, []);
+
+  const smoothAnimateTo = useCallback((target: number, duration: number, onDone?: () => void) => {
+    cancelSnapAnimation();
+    isAnimatingArrow.current = true;
+
+    const startOffset = offsetRef.current;
+    const startTime = performance.now();
+
+    const animate = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      const currentRaw = startOffset + (target - startOffset) * eased;
+      offsetRef.current = wrapOffset(currentRaw);
+      applyTransform(offsetRef.current);
+
+      if (progress < 1) {
+        snapAnimFrameRef.current = requestAnimationFrame(animate);
+      } else {
+        offsetRef.current = wrapOffset(target);
+        applyTransform(offsetRef.current);
+        isAnimatingArrow.current = false;
+        snapAnimFrameRef.current = 0;
+        lastTimeRef.current = 0;
+        onDone?.();
+      }
+    };
+
+    snapAnimFrameRef.current = requestAnimationFrame(animate);
+  }, [wrapOffset, applyTransform, cancelSnapAnimation]);
+
   const pauseAutoScroll = useCallback(() => {
     pausedUntilRef.current = Date.now() + PAUSE_DURATION;
   }, []);
@@ -557,7 +603,9 @@ function GoogleReviewsCarousel() {
     isDragging.current = false;
     lastTimeRef.current = 0;
     pauseAutoScroll();
-  }, [pauseAutoScroll]);
+    const snapped = snapToNearest(offsetRef.current);
+    smoothAnimateTo(snapped, 300);
+  }, [pauseAutoScroll, snapToNearest, smoothAnimateTo]);
 
   const tick = useCallback((timestamp: number) => {
     if (!lastTimeRef.current) lastTimeRef.current = timestamp;
@@ -570,44 +618,20 @@ function GoogleReviewsCarousel() {
       applyTransform(offsetRef.current);
     }
 
-
     animFrameRef.current = requestAnimationFrame(tick);
   }, [wrapOffset, applyTransform]);
 
   const smoothScrollByCard = useCallback((direction: 1 | -1) => {
     if (isAnimatingArrow.current) return;
-    const cardW = getCardWidth();
+    const cardW = cachedCardWidthRef.current || getCardWidth();
     if (cardW <= 0) return;
 
-    isAnimatingArrow.current = true;
     pauseAutoScroll();
 
-    const startOffset = offsetRef.current;
-    const rawTarget = startOffset + cardW * direction;
-    const duration = 400;
-    const startTime = performance.now();
-
-    const animate = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-
-      const currentRaw = startOffset + (rawTarget - startOffset) * eased;
-      offsetRef.current = wrapOffset(currentRaw);
-      applyTransform(offsetRef.current);
-
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      } else {
-        offsetRef.current = wrapOffset(rawTarget);
-        applyTransform(offsetRef.current);
-        isAnimatingArrow.current = false;
-        lastTimeRef.current = 0;
-      }
-    };
-
-    requestAnimationFrame(animate);
-  }, [getCardWidth, wrapOffset, applyTransform, pauseAutoScroll]);
+    const snappedStart = snapToNearest(offsetRef.current);
+    const rawTarget = snappedStart + cardW * direction;
+    smoothAnimateTo(rawTarget, 400);
+  }, [getCardWidth, snapToNearest, smoothAnimateTo, pauseAutoScroll]);
 
   useEffect(() => {
     measureSetWidth();
@@ -640,11 +664,12 @@ function GoogleReviewsCarousel() {
   }, [measureSetWidth, wrapOffset, applyTransform, stopDrag]);
 
   const onPointerDown = useCallback((e: React.PointerEvent) => {
+    cancelSnapAnimation();
     isDragging.current = true;
     dragStartX.current = e.clientX;
     dragStartOffset.current = offsetRef.current;
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-  }, []);
+  }, [cancelSnapAnimation]);
 
   const onPointerMove = useCallback((e: React.PointerEvent) => {
     if (!isDragging.current) return;
@@ -726,6 +751,7 @@ function useInfiniteCarousel(itemCount: number, gap: number) {
   const dragStartOffset = useRef(0);
   const setWidthRef = useRef(0);
   const isAnimatingArrow = useRef(false);
+  const snapAnimFrameRef = useRef<number>(0);
 
   const measureSetWidth = useCallback(() => {
     if (!scrollRef.current) return 0;
@@ -758,16 +784,25 @@ function useInfiniteCarousel(itemCount: number, gap: number) {
     }
   }, []);
 
-  const smoothScrollByCard = useCallback((direction: 1 | -1) => {
-    if (isAnimatingArrow.current) return;
+  const snapToNearest = useCallback((offset: number) => {
     const cardW = getCardWidth();
-    if (cardW <= 0) return;
+    if (cardW <= 0) return offset;
+    return Math.round(offset / cardW) * cardW;
+  }, [getCardWidth]);
 
+  const cancelSnapAnimation = useCallback(() => {
+    if (snapAnimFrameRef.current) {
+      cancelAnimationFrame(snapAnimFrameRef.current);
+      snapAnimFrameRef.current = 0;
+    }
+    isAnimatingArrow.current = false;
+  }, []);
+
+  const smoothAnimateTo = useCallback((target: number, duration: number, onDone?: () => void) => {
+    cancelSnapAnimation();
     isAnimatingArrow.current = true;
 
     const startOffset = offsetRef.current;
-    const rawTarget = startOffset + cardW * direction;
-    const duration = 400;
     const startTime = performance.now();
 
     const animate = (now: number) => {
@@ -775,21 +810,33 @@ function useInfiniteCarousel(itemCount: number, gap: number) {
       const progress = Math.min(elapsed / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
 
-      const currentRaw = startOffset + (rawTarget - startOffset) * eased;
+      const currentRaw = startOffset + (target - startOffset) * eased;
       offsetRef.current = wrapOffset(currentRaw);
       applyTransform(offsetRef.current);
 
       if (progress < 1) {
-        requestAnimationFrame(animate);
+        snapAnimFrameRef.current = requestAnimationFrame(animate);
       } else {
-        offsetRef.current = wrapOffset(rawTarget);
+        offsetRef.current = wrapOffset(target);
         applyTransform(offsetRef.current);
         isAnimatingArrow.current = false;
+        snapAnimFrameRef.current = 0;
+        onDone?.();
       }
     };
 
-    requestAnimationFrame(animate);
-  }, [getCardWidth, wrapOffset, applyTransform]);
+    snapAnimFrameRef.current = requestAnimationFrame(animate);
+  }, [wrapOffset, applyTransform, cancelSnapAnimation]);
+
+  const smoothScrollByCard = useCallback((direction: 1 | -1) => {
+    if (isAnimatingArrow.current) return;
+    const cardW = getCardWidth();
+    if (cardW <= 0) return;
+
+    const snappedStart = snapToNearest(offsetRef.current);
+    const rawTarget = snappedStart + cardW * direction;
+    smoothAnimateTo(rawTarget, 400);
+  }, [getCardWidth, snapToNearest, smoothAnimateTo]);
 
   useEffect(() => {
     measureSetWidth();
@@ -810,11 +857,12 @@ function useInfiniteCarousel(itemCount: number, gap: number) {
   }, [measureSetWidth, wrapOffset, applyTransform]);
 
   const onPointerDown = useCallback((e: React.PointerEvent) => {
+    cancelSnapAnimation();
     isDragging.current = true;
     dragStartX.current = e.clientX;
     dragStartOffset.current = offsetRef.current;
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-  }, []);
+  }, [cancelSnapAnimation]);
 
   const onPointerMove = useCallback((e: React.PointerEvent) => {
     if (!isDragging.current) return;
@@ -825,7 +873,9 @@ function useInfiniteCarousel(itemCount: number, gap: number) {
 
   const onPointerUpOrCancel = useCallback(() => {
     isDragging.current = false;
-  }, []);
+    const snapped = snapToNearest(offsetRef.current);
+    smoothAnimateTo(snapped, 300);
+  }, [snapToNearest, smoothAnimateTo]);
 
   return { scrollRef, smoothScrollByCard, onPointerDown, onPointerMove, onPointerUpOrCancel };
 }
