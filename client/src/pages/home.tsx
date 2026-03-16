@@ -212,6 +212,10 @@ function VideoCard({ video, index }: { video: typeof videoTestimonials[number]; 
         videoRef.current.pause();
         setIsPlaying(false);
       } else {
+        if (videoRef.current.muted) {
+          videoRef.current.currentTime = 0;
+          videoRef.current.muted = false;
+        }
         videoRef.current.play().catch(() => {});
         setIsPlaying(true);
       }
@@ -312,6 +316,7 @@ function MobileVideoCarousel() {
   const autoPlayVideo = useCallback((index: number) => {
     const vid = videoRefs.current[index];
     if (!vid) return;
+    vid.currentTime = 0;
     vid.muted = !hasUserInteractedRef.current;
     vid.play().then(() => setPlayingIndex(index)).catch(() => {
       vid.muted = true;
@@ -322,7 +327,10 @@ function MobileVideoCarousel() {
   const goTo = useCallback((index: number) => {
     const clamped = Math.max(0, Math.min(index, videoTestimonials.length - 1));
     videoRefs.current.forEach((v, i) => {
-      if (v && i !== clamped) v.pause();
+      if (v && i !== clamped) {
+        v.pause();
+        v.currentTime = 0;
+      }
     });
     setPlayingIndex(null);
     isUserPausedRef.current = false;
@@ -365,12 +373,15 @@ function MobileVideoCarousel() {
     }
     const vid = videoRefs.current[index];
     if (vid) {
-      if (playingIndex === index) {
+      if (playingIndex === index && !vid.muted) {
         vid.pause();
         setPlayingIndex(null);
         isUserPausedRef.current = true;
       } else {
         isUserPausedRef.current = false;
+        if (vid.muted) {
+          vid.currentTime = 0;
+        }
         vid.muted = false;
         vid.play().catch(() => {});
         setPlayingIndex(index);
