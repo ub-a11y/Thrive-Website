@@ -477,6 +477,12 @@ export default function AssessmentPage() {
     window.scrollTo(0, 0);
   }, []);
 
+  useEffect(() => {
+    if (mutation.isSuccess) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [mutation.isSuccess]);
+
   if (mutation.isSuccess) {
     return (
       <Layout>
@@ -497,7 +503,7 @@ export default function AssessmentPage() {
               Thank You
             </h1>
             <p className="text-gray-600 font-light leading-relaxed mb-10" data-testid="text-success-message">
-              Your assessment has been submitted. A doctor from the Thrive team will review your answers and be in touch to discuss your recommended next step.
+              Your assessment has been submitted. A member of our team will respond to you within 24 hours.
             </p>
             <Link
               href="/"
