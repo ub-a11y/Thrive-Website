@@ -46,6 +46,32 @@ function waitForCalendly(): Promise<void> {
   return calendlyReadyPromise;
 }
 
+const prewarmedUrls = new Set<string>();
+
+function prewarmCalendlyIframe(url: string) {
+  if (prewarmedUrls.has(url)) return;
+  prewarmedUrls.add(url);
+
+  const iframe = document.createElement("iframe");
+  iframe.src = url;
+  iframe.setAttribute("aria-hidden", "true");
+  iframe.tabIndex = -1;
+  iframe.style.cssText =
+    "position:fixed;width:1px;height:1px;top:-9999px;left:-9999px;opacity:0;pointer-events:none;border:none;";
+
+  const cleanup = () => {
+    if (iframe.parentNode) iframe.remove();
+  };
+
+  iframe.addEventListener("load", () => {
+    setTimeout(cleanup, 2000);
+  });
+
+  setTimeout(cleanup, 20000);
+
+  document.body.appendChild(iframe);
+}
+
 interface CalendlyEmbedProps {
   url?: string;
 }
@@ -91,6 +117,34 @@ export function CalendlyButton({
 } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'>) {
   const popupUrl = buildCalendlyUrl(url);
   const [loading, setLoading] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const el = buttonRef.current;
+    if (!el) return;
+
+    const triggerPrewarm = () => prewarmCalendlyIframe(popupUrl);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          triggerPrewarm();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+    observer.observe(el);
+
+    el.addEventListener("pointerenter", triggerPrewarm, { once: true });
+    el.addEventListener("focusin", triggerPrewarm, { once: true });
+
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("pointerenter", triggerPrewarm);
+      el.removeEventListener("focusin", triggerPrewarm);
+    };
+  }, [popupUrl]);
 
   const handleClick: React.MouseEventHandler<HTMLButtonElement> = useCallback((e) => {
     if (window.Calendly) {
@@ -109,6 +163,7 @@ export function CalendlyButton({
 
   return (
     <button
+      ref={buttonRef}
       onClick={handleClick}
       className={className}
       aria-label="Book a consultation"
