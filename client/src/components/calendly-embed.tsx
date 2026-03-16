@@ -77,9 +77,12 @@ interface CalendlyEmbedProps {
   onReady?: () => void;
 }
 
+const MIN_EMBED_HEIGHT = 660;
+
 export function CalendlyEmbed({ url = CALENDLY_BASE_URL, onReady }: CalendlyEmbedProps) {
   const embedUrl = buildCalendlyUrl(url);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [embedHeight, setEmbedHeight] = useState<number>(MIN_EMBED_HEIGHT);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -95,7 +98,13 @@ export function CalendlyEmbed({ url = CALENDLY_BASE_URL, onReady }: CalendlyEmbe
 
     const handleMessage = (e: MessageEvent) => {
       if (typeof e.origin === "string" && e.origin.includes("calendly.com")) {
-        if (e.data?.event === "calendly.page_height" || e.data?.event === "calendly.event_type_viewed") {
+        if (e.data?.event === "calendly.page_height") {
+          const height = parseFloat(e.data?.payload?.height);
+          if (height && height >= MIN_EMBED_HEIGHT) {
+            setEmbedHeight(height);
+          }
+          fireReady();
+        } else if (e.data?.event === "calendly.event_type_viewed") {
           fireReady();
         }
       }
@@ -122,7 +131,13 @@ export function CalendlyEmbed({ url = CALENDLY_BASE_URL, onReady }: CalendlyEmbe
   return (
     <div
       ref={containerRef}
-      style={{ minWidth: "320px", height: "660px", border: "none" }}
+      style={{
+        minWidth: "320px",
+        minHeight: `${MIN_EMBED_HEIGHT}px`,
+        height: `${embedHeight}px`,
+        border: "none",
+        transition: "height 0.3s ease",
+      }}
       aria-label="Book a consultation calendar"
     />
   );

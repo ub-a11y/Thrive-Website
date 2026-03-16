@@ -159,7 +159,6 @@ export default function Book() {
             >
               <div
                 className="relative overflow-hidden"
-                style={{ minHeight: "660px" }}
                 data-testid="calendly-embed-container"
               >
                 {!calendlyReady && <CalendarSkeleton />}
