@@ -454,21 +454,6 @@ function MobileVideoCarousel() {
         </motion.div>
       </div>
 
-      <div className="flex justify-center gap-1 mt-6">
-        {videoTestimonials.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => { hasUserInteractedRef.current = true; goTo(i); }}
-            className="p-2 flex items-center justify-center"
-            aria-label={`Go to video ${i + 1}`}
-            data-testid={`button-video-dot-${i}`}
-          >
-            <span className={`block w-2 h-2 rounded-full transition-all duration-300 ${
-              i === currentIndex ? "bg-[#C9A96E] w-6" : "bg-[#F9F8F6]/30"
-            }`} />
-          </button>
-        ))}
-      </div>
     </div>
   );
 }
