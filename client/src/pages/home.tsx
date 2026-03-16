@@ -1186,7 +1186,7 @@ export default function Home() {
             <p className="font-heading text-[11px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] text-gray-500 text-center">
               Trusted by leading fitness and wellness partners
             </p>
-            <div className="flex flex-nowrap justify-center items-center gap-2 sm:gap-6 md:gap-14 w-full">
+            <div className="flex flex-nowrap justify-center items-center gap-2 sm:gap-6 md:gap-10 max-w-3xl mx-auto">
               {partnerLogos.map((partner, i) => (
                 <div
                   key={i}
