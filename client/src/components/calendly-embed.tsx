@@ -74,15 +74,35 @@ function prewarmCalendlyIframe(url: string) {
 
 interface CalendlyEmbedProps {
   url?: string;
+  onReady?: () => void;
 }
 
-export function CalendlyEmbed({ url = CALENDLY_BASE_URL }: CalendlyEmbedProps) {
+export function CalendlyEmbed({ url = CALENDLY_BASE_URL, onReady }: CalendlyEmbedProps) {
   const embedUrl = buildCalendlyUrl(url);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
+    let fired = false;
+
+    const fireReady = () => {
+      if (!fired) {
+        fired = true;
+        onReady?.();
+      }
+    };
+
+    const handleMessage = (e: MessageEvent) => {
+      if (typeof e.origin === "string" && e.origin.includes("calendly.com")) {
+        if (e.data?.event === "calendly.page_height" || e.data?.event === "calendly.event_type_viewed") {
+          fireReady();
+        }
+      }
+    };
+    window.addEventListener("message", handleMessage);
+
+    const fallbackTimer = setTimeout(fireReady, 12000);
 
     waitForCalendly().then(() => {
       if (window.Calendly && el) {
@@ -92,7 +112,12 @@ export function CalendlyEmbed({ url = CALENDLY_BASE_URL }: CalendlyEmbedProps) {
         });
       }
     });
-  }, [embedUrl]);
+
+    return () => {
+      window.removeEventListener("message", handleMessage);
+      clearTimeout(fallbackTimer);
+    };
+  }, [embedUrl, onReady]);
 
   return (
     <div
