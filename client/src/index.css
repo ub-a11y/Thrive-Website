@@ -199,10 +199,13 @@ h1, h2, h3, h4, h5, h6 {
   border: none !important;
   overflow: hidden;
   background: transparent !important;
+  margin-top: -20px !important;
 }
 
 .calendly-inline-widget iframe {
   border: none !important;
+  margin-top: -30px !important;
+  height: calc(100% + 30px) !important;
 }
 
 .calendly-spinner-container,

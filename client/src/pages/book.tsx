@@ -160,7 +160,7 @@ export default function Book() {
               className="w-full lg:flex-1 order-2 lg:order-2 lg:sticky lg:top-28"
             >
               <div
-                className="relative overflow-hidden"
+                className="relative overflow-hidden rounded-sm"
                 data-testid="calendly-embed-container"
               >
                 {!calendlyReady && <CalendarSkeleton />}
