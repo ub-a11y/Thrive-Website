@@ -88,10 +88,10 @@ const AGE_RANGE_OPTIONS = [
 ];
 
 const LIFESTYLE_OPTIONS = [
-  "I already live quite healthily but want more precision",
-  "I know what I should be doing but struggle with consistency",
-  "I feel I've lost momentum and need structure",
-  "I'm managing health issues and want medical guidance",
+  "Mostly whole foods with limited sugar or processed foods",
+  "Generally healthy but inconsistent",
+  "Frequent processed foods or sugary snacks",
+  "I'm unsure what a healthy diet looks like",
 ];
 
 const SLEEP_OPTIONS = [
@@ -763,7 +763,7 @@ function StepLifestyle({ data, errors, onRadioChange }: StepProps) {
     <div className="space-y-10">
       <div className="space-y-3">
         <p className="text-sm text-[#1A1A1A] font-light">
-          Which statement best describes your current lifestyle? <span className="text-[#C9A96E]">*</span>
+          How would you describe your current diet? <span className="text-[#C9A96E]">*</span>
         </p>
         <SingleChoiceList
           name="lifestyleStatement"

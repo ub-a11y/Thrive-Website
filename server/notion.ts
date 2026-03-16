@@ -91,7 +91,7 @@ export async function createAssessmentPage(data: AssessmentSubmission): Promise<
     'Prescription Medication': {
       select: { name: data.prescriptionMedication },
     },
-    'Lifestyle': {
+    'Nutrition': {
       select: { name: data.lifestyleStatement },
     },
     'Sleep Quality': {
