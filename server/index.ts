@@ -95,22 +95,12 @@ process.on("unhandledRejection", (reason) => {
   console.error("UNHANDLED REJECTION:", reason);
 });
 
-httpServer.listen(
-  {
-    port,
-    host: "0.0.0.0",
-    reusePort: true,
-  },
-  () => {
-    log(`serving on port ${port}`);
-  },
-);
-
-(async () => {
+async function startServer() {
   try {
     await registerRoutes(httpServer, app);
   } catch (err) {
     console.error("Failed to register routes:", err);
+    process.exit(1);
   }
 
   app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
@@ -141,4 +131,38 @@ httpServer.listen(
   }
 
   log("all routes registered");
-})();
+
+  httpServer.keepAliveTimeout = 65000;
+  httpServer.headersTimeout = 66000;
+
+  httpServer.listen(
+    {
+      port,
+      host: "0.0.0.0",
+      reusePort: true,
+    },
+    () => {
+      log(`serving on port ${port}`);
+    },
+  );
+}
+
+function gracefulShutdown(signal: string) {
+  log(`${signal} received, shutting down gracefully`);
+  httpServer.close(() => {
+    log("HTTP server closed");
+    process.exit(0);
+  });
+  setTimeout(() => {
+    log("Forcing shutdown after timeout");
+    process.exit(1);
+  }, 10000);
+}
+
+process.on("SIGTERM", () => gracefulShutdown("SIGTERM"));
+process.on("SIGINT", () => gracefulShutdown("SIGINT"));
+
+startServer().catch((err) => {
+  console.error("Failed to start server:", err);
+  process.exit(1);
+});

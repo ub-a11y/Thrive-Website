@@ -13,11 +13,15 @@ externalPort = 5000
 localPort = 23636
 externalPort = 80
 
+[[ports]]
+localPort = 23637
+externalPort = 3000
+
 [env]
 PORT = "5000"
 
 [deployment]
-deploymentTarget = "cloudrun"
+deploymentTarget = "autoscale"
 build = ["npm", "run", "build"]
 run = ["node", "./dist/index.cjs"]
 
