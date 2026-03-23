@@ -1106,7 +1106,7 @@ export default function Home() {
               </motion.h1>
 
               <motion.div variants={fadeIn} className="ml-12 md:ml-24 max-w-lg">
-                <p className="text-lg text-gray-600 font-light leading-relaxed mb-8" data-testid="text-hero-subtitle">A personalised, doctor-led plan to identify risks early and optimise your health and performance.</p>
+                <p className="text-lg text-gray-600 font-light leading-relaxed mb-4" data-testid="text-hero-subtitle">A personalised, doctor-led plan to identify risks early and optimise your health and performance.</p>
 
                 <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start mb-8">
                   <Link
