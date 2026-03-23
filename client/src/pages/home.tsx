@@ -1201,6 +1201,46 @@ export default function Home() {
         </div>
       </section>
 
+      {/* WHAT WORKING TOGETHER LOOKS LIKE */}
+      <section id="how-it-works" className="py-24 bg-[#F9F8F6] px-6 md:px-12" aria-label="What working together looks like" data-testid="section-how-it-works">
+        <div className="container mx-auto">
+          <div className="text-center mb-20">
+            <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">The Process</span>
+            <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536]">What Working Together Looks Like</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto relative">
+            <div className="hidden md:block absolute top-8 left-[15%] right-[15%] h-[1px] bg-[#1D5536]/20"></div>
+
+            {[
+              {
+                num: "01",
+                title: "Initial Consultation",
+                desc: "Begin with a 30-minute consultation to discuss your goals, review your health background, and decide on the right starting point.",
+              },
+              {
+                num: "02",
+                title: "2-Week Metabolic Assessment",
+                desc: "Complete an assessment using continuous glucose monitoring, VO₂ max testing, and doctor review to identify key risks and opportunities.",
+              },
+              {
+                num: "03",
+                title: "Doctor-Led Programme",
+                desc: "Enter a personalised programme with a dedicated doctor, regular consultations, tracking, and ongoing adjustments to improve your long-term health and performance.",
+              },
+            ].map((step, i) => (
+              <div key={i} className="relative text-center group" data-testid={`card-step-${i + 1}`}>
+                <div className="w-16 h-16 bg-[#F9F8F6] border border-[#1D5536] text-[#1D5536] rounded-full flex items-center justify-center mx-auto mb-8 font-serif text-2xl relative z-10 group-hover:bg-[#1D5536] group-hover:text-[#F9F8F6] transition-colors duration-500">
+                  {step.num}
+                </div>
+                <h3 className="font-serif text-2xl text-[#1A1A1A] mb-4">{step.title}</h3>
+                <p className="font-light text-gray-600 leading-relaxed text-sm px-4">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* WHO WE WORK BEST WITH */}
       <section className="py-20 md:py-24 bg-[#F9F8F6] px-6 md:px-12" aria-label="Who we work best with" data-testid="section-who-we-work-with">
         <div className="container mx-auto max-w-5xl">
@@ -1365,46 +1405,6 @@ export default function Home() {
                   <div className="lg:hidden w-24 h-[1px] bg-[#1D5536]/10 mx-auto mb-8"></div>
                 )}
               </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WHAT WORKING TOGETHER LOOKS LIKE */}
-      <section id="how-it-works" className="py-24 bg-[#F9F8F6] px-6 md:px-12" aria-label="What working together looks like" data-testid="section-how-it-works">
-        <div className="container mx-auto">
-          <div className="text-center mb-20">
-            <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">The Process</span>
-            <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536]">What Working Together Looks Like</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto relative">
-            <div className="hidden md:block absolute top-8 left-[15%] right-[15%] h-[1px] bg-[#1D5536]/20"></div>
-
-            {[
-              {
-                num: "01",
-                title: "Initial Consultation",
-                desc: "Begin with a 30-minute consultation to discuss your goals, review your health background, and decide on the right starting point.",
-              },
-              {
-                num: "02",
-                title: "2-Week Metabolic Assessment",
-                desc: "Complete an assessment using continuous glucose monitoring, VO₂ max testing, and doctor review to identify key risks and opportunities.",
-              },
-              {
-                num: "03",
-                title: "Doctor-Led Programme",
-                desc: "Enter a personalised programme with a dedicated doctor, regular consultations, tracking, and ongoing adjustments to improve your long-term health and performance.",
-              },
-            ].map((step, i) => (
-              <div key={i} className="relative text-center group" data-testid={`card-step-${i + 1}`}>
-                <div className="w-16 h-16 bg-[#F9F8F6] border border-[#1D5536] text-[#1D5536] rounded-full flex items-center justify-center mx-auto mb-8 font-serif text-2xl relative z-10 group-hover:bg-[#1D5536] group-hover:text-[#F9F8F6] transition-colors duration-500">
-                  {step.num}
-                </div>
-                <h3 className="font-serif text-2xl text-[#1A1A1A] mb-4">{step.title}</h3>
-                <p className="font-light text-gray-600 leading-relaxed text-sm px-4">{step.desc}</p>
-              </div>
             ))}
           </div>
         </div>
