@@ -195,6 +195,18 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+.calendly-clip-wrapper {
+  margin-top: -20px;
+  margin-bottom: -20px;
+}
+
+@media (max-width: 1023px) {
+  .calendly-clip-wrapper {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+
 .calendly-inline-widget {
   border: none !important;
   overflow: hidden;

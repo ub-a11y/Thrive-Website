@@ -152,16 +152,14 @@ export default function Book() {
               className="w-full lg:flex-1 order-2 lg:order-2 lg:sticky lg:top-28"
             >
               <div
-                className="relative overflow-hidden rounded-sm"
+                className="relative rounded-sm"
                 data-testid="calendly-embed-container"
               >
                 {!calendlyReady && <CalendarSkeleton />}
                 <div
-                  className="transition-opacity duration-500"
+                  className="calendly-clip-wrapper transition-opacity duration-500"
                   style={{
                     opacity: calendlyReady ? 1 : 0,
-                    transform: "translateY(-50px)",
-                    marginBottom: "-50px",
                   }}
                 >
                   <CalendlyEmbed onReady={handleReady} />
