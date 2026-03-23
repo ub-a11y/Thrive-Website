@@ -1202,7 +1202,7 @@ export default function Home() {
         <div className="container mx-auto">
           <div className="text-center mb-20">
             <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">The Process</span>
-            <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536]">What Working Together Looks Like</h2>
+            <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536]">How It Works</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto relative">
