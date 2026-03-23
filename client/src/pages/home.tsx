@@ -1125,7 +1125,7 @@ export default function Home() {
                   </Link>
                 </div>
 
-                <p className="font-serif text-lg italic text-[#1D5536]/80" data-testid="text-hero-tagline">
+                <p className="font-serif text-xl italic text-[#1D5536]/90 mt-3" data-testid="text-hero-tagline">
                   One dedicated doctor. Total clarity.
                 </p>
               </motion.div>
