@@ -1239,13 +1239,13 @@ export default function Home() {
             <p className="font-serif text-lg md:text-xl text-[#1A1A1A] font-medium mb-6" data-testid="text-value-line">
               One dedicated doctor throughout your journey.
             </p>
-            <a
-              href="#contact"
+            <Link
+              href="/book"
               className="inline-block font-serif text-[#1D5536] text-base md:text-lg md:hover:underline transition-all duration-300"
               data-testid="link-process-cta"
             >
               Start with a consultation <span aria-hidden="true">→</span>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
