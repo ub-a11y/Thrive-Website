@@ -1267,6 +1267,56 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FIVE PILLARS (Longevity Framework) */}
+      <section id="pillars" className="py-24 md:py-32 px-6 md:px-12 bg-white overflow-hidden" aria-label="Our approach — Five Pillars of Longevity" data-testid="section-pillars">
+        <div className="container mx-auto">
+          <div className="text-center mb-20">
+            <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">The Framework</span>
+            <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536] mb-4">Five Pillars of Longevity</h2>
+            <p className="text-gray-500 font-light max-w-lg mx-auto">
+              A structured, evidence-based approach covering every aspect of your long-term health.
+            </p>
+          </div>
+
+          <div className="flex flex-col lg:flex-row gap-0 max-w-6xl mx-auto">
+            {pillars.map((pillar, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.12, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                className="group relative flex-1 flex flex-col items-center text-center"
+                data-testid={`card-pillar-${i}`}
+              >
+                <div className="relative w-full flex flex-col items-center">
+                  <div className="w-16 h-16 bg-[#1D5536] flex items-center justify-center relative z-10 group-hover:bg-[#C9A96E] transition-colors duration-500">
+                    <pillar.icon className="w-7 h-7 text-[#F9F8F6]" strokeWidth={1.5} aria-hidden="true" />
+                  </div>
+
+                  <div className="w-[2px] h-20 bg-gradient-to-b from-[#1D5536] to-[#C9A96E]/40 group-hover:to-[#C9A96E] transition-colors duration-500"></div>
+
+                  <div className="w-full px-4 lg:px-6 pb-8">
+                    <div className="font-heading text-[9px] uppercase tracking-[0.3em] text-[#C9A96E] mb-3">
+                      {String(i + 1).padStart(2, '0')}
+                    </div>
+                    <h3 className="font-serif text-xl lg:text-2xl text-[#1A1A1A] mb-4">{pillar.title}</h3>
+                    <p className="font-light text-gray-600 leading-relaxed text-sm">{pillar.desc}</p>
+                  </div>
+                </div>
+
+                {i < pillars.length - 1 && (
+                  <div className="hidden lg:block absolute top-8 -right-px w-[1px] h-[calc(100%-2rem)] bg-[#1D5536]/10"></div>
+                )}
+                {i < pillars.length - 1 && (
+                  <div className="lg:hidden w-24 h-[1px] bg-[#1D5536]/10 mx-auto mb-8"></div>
+                )}
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* VIDEO TESTIMONIALS + GOOGLE REVIEWS (One Proof Block) */}
       <section
         id="testimonials"
@@ -1356,56 +1406,6 @@ export default function Home() {
             >
               View All Events <ArrowRight size={14} aria-hidden="true" />
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* FIVE PILLARS (Longevity Framework) */}
-      <section id="pillars" className="py-24 md:py-32 px-6 md:px-12 bg-white overflow-hidden" aria-label="Our approach — Five Pillars of Longevity" data-testid="section-pillars">
-        <div className="container mx-auto">
-          <div className="text-center mb-20">
-            <span className="font-heading text-[10px] uppercase tracking-[0.3em] text-[#C9A96E] block mb-6">The Framework</span>
-            <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536] mb-4">Five Pillars of Longevity</h2>
-            <p className="text-gray-500 font-light max-w-lg mx-auto">
-              A structured, evidence-based approach covering every aspect of your long-term health.
-            </p>
-          </div>
-
-          <div className="flex flex-col lg:flex-row gap-0 max-w-6xl mx-auto">
-            {pillars.map((pillar, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.12, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative flex-1 flex flex-col items-center text-center"
-                data-testid={`card-pillar-${i}`}
-              >
-                <div className="relative w-full flex flex-col items-center">
-                  <div className="w-16 h-16 bg-[#1D5536] flex items-center justify-center relative z-10 group-hover:bg-[#C9A96E] transition-colors duration-500">
-                    <pillar.icon className="w-7 h-7 text-[#F9F8F6]" strokeWidth={1.5} aria-hidden="true" />
-                  </div>
-
-                  <div className="w-[2px] h-20 bg-gradient-to-b from-[#1D5536] to-[#C9A96E]/40 group-hover:to-[#C9A96E] transition-colors duration-500"></div>
-
-                  <div className="w-full px-4 lg:px-6 pb-8">
-                    <div className="font-heading text-[9px] uppercase tracking-[0.3em] text-[#C9A96E] mb-3">
-                      {String(i + 1).padStart(2, '0')}
-                    </div>
-                    <h3 className="font-serif text-xl lg:text-2xl text-[#1A1A1A] mb-4">{pillar.title}</h3>
-                    <p className="font-light text-gray-600 leading-relaxed text-sm">{pillar.desc}</p>
-                  </div>
-                </div>
-
-                {i < pillars.length - 1 && (
-                  <div className="hidden lg:block absolute top-8 -right-px w-[1px] h-[calc(100%-2rem)] bg-[#1D5536]/10"></div>
-                )}
-                {i < pillars.length - 1 && (
-                  <div className="lg:hidden w-24 h-[1px] bg-[#1D5536]/10 mx-auto mb-8"></div>
-                )}
-              </motion.div>
-            ))}
           </div>
         </div>
       </section>
