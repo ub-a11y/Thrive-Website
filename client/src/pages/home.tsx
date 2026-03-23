@@ -1212,17 +1212,17 @@ export default function Home() {
               {
                 num: "01",
                 title: "Initial Consultation",
-                desc: "Begin with a 30-minute consultation to discuss your goals, review your health background, and decide on the right starting point.",
+                desc: "Understand your current health, priorities, and where to focus first.",
               },
               {
                 num: "02",
                 title: "2-Week Metabolic Assessment",
-                desc: "Complete an assessment using continuous glucose monitoring, VO₂ max testing, and doctor review to identify key risks and opportunities.",
+                desc: "Track your glucose in real time, VO₂ max, and key health markers.",
               },
               {
                 num: "03",
                 title: "Doctor-Led Programme",
-                desc: "Enter a personalised programme with a dedicated doctor, regular consultations, tracking, and ongoing adjustments to improve your long-term health and performance.",
+                desc: "A personalised plan with continuous doctor oversight, analysis, and adjustments.",
               },
             ].map((step, i) => (
               <div key={i} className="relative text-center group" data-testid={`card-step-${i + 1}`}>
@@ -1233,6 +1233,19 @@ export default function Home() {
                 <p className="font-light text-gray-600 leading-relaxed text-sm px-4">{step.desc}</p>
               </div>
             ))}
+          </div>
+
+          <div className="text-center mt-16" data-testid="process-cta-block">
+            <p className="font-serif text-lg md:text-xl text-[#1A1A1A] font-medium mb-6" data-testid="text-value-line">
+              One dedicated doctor throughout your journey.
+            </p>
+            <a
+              href="#contact"
+              className="inline-block font-serif text-[#1D5536] text-base md:text-lg md:hover:underline transition-all duration-300"
+              data-testid="link-process-cta"
+            >
+              Start with a consultation <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </section>
