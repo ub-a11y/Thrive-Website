@@ -1106,9 +1106,7 @@ export default function Home() {
               </motion.h1>
 
               <motion.div variants={fadeIn} className="ml-12 md:ml-24 max-w-lg">
-                <p className="text-lg text-gray-600 font-light leading-relaxed mb-8" data-testid="text-hero-subtitle">
-                  A personalised, doctor-led plan for your health and performance.
-                </p>
+                <p className="text-lg text-gray-600 font-light leading-relaxed mb-8" data-testid="text-hero-subtitle">A personalised, doctor-led plan to identify risks early and optimise your health and performance.</p>
 
                 <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start mb-8">
                   <Link
@@ -1173,7 +1171,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* TRUSTED BY */}
       <section className="py-14 md:py-20 bg-white" aria-label="Trusted by leading fitness and wellness partners" data-testid="section-trusted-by">
         <div className="container mx-auto px-6 md:px-12">
@@ -1200,7 +1197,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* WHAT WORKING TOGETHER LOOKS LIKE */}
       <section id="how-it-works" className="py-24 bg-[#F9F8F6] px-6 md:px-12" aria-label="What working together looks like" data-testid="section-how-it-works">
         <div className="container mx-auto">
@@ -1240,7 +1236,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* WHO WE WORK BEST WITH */}
       <section className="py-20 md:py-24 bg-[#F9F8F6] px-6 md:px-12" aria-label="Who we work best with" data-testid="section-who-we-work-with">
         <div className="container mx-auto max-w-5xl">
@@ -1266,7 +1261,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* FIVE PILLARS (Longevity Framework) */}
       <section id="pillars" className="py-24 md:py-32 px-6 md:px-12 bg-white overflow-hidden" aria-label="Our approach — Five Pillars of Longevity" data-testid="section-pillars">
         <div className="container mx-auto">
@@ -1316,7 +1310,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* VIDEO TESTIMONIALS + GOOGLE REVIEWS (One Proof Block) */}
       <section
         id="testimonials"
@@ -1329,7 +1322,6 @@ export default function Home() {
           <GoogleReviewsCarousel />
         </div>
       </section>
-
       {/* THE MEDICAL DIRECTOR */}
       <section id="doctor" className="py-32 bg-white px-6 md:px-12" aria-label="About the Medical Director" data-testid="section-doctor">
         <div className="container mx-auto max-w-6xl">
@@ -1384,7 +1376,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* EVENTS & SPEAKING */}
       <section id="events" className="py-24 md:py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="Events and speaking" data-testid="section-events">
         <div className="container mx-auto max-w-5xl">
@@ -1409,7 +1400,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* FAQ */}
       <section className="py-32 bg-[#F9F8F6] px-6 md:px-12" aria-label="Frequently asked questions" data-testid="section-faq">
         <div className="container mx-auto max-w-3xl">
@@ -1441,7 +1431,6 @@ export default function Home() {
           </Accordion>
         </div>
       </section>
-
       {/* THE LONGEVITY BRIEFING — Newsletter */}
       <section id="longevity-briefing" className="py-20 bg-[#F9F8F6] px-6 md:px-12 border-t border-[#1D5536]/15" aria-label="Newsletter signup" data-testid="section-longevity-briefing">
         <div className="container mx-auto max-w-xl text-center">
@@ -1453,7 +1442,6 @@ export default function Home() {
           <NewsletterForm variant="light" />
         </div>
       </section>
-
       {/* FINAL CTA - Vertically Stacked */}
       <section id="contact" className="py-24 bg-[#F9F8F6] px-6 md:px-12" aria-label="Start your longevity journey" data-testid="section-final-cta">
         <div className="container mx-auto max-w-2xl">
@@ -1504,7 +1492,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* WhatsApp Floating Button */}
       <a
         href="https://wa.me/447766449078"
