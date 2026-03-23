@@ -1205,7 +1205,7 @@ export default function Home() {
             <h2 className="font-serif text-4xl md:text-5xl text-[#1D5536]">How It Works</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto relative">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-12 max-w-5xl mx-auto relative">
             <div className="hidden md:block absolute top-8 left-[15%] right-[15%] h-[1px] bg-[#1D5536]/20"></div>
 
             {[
@@ -1226,10 +1226,10 @@ export default function Home() {
               },
             ].map((step, i) => (
               <div key={i} className="relative text-center group" data-testid={`card-step-${i + 1}`}>
-                <div className="w-16 h-16 bg-[#F9F8F6] border border-[#1D5536] text-[#1D5536] rounded-full flex items-center justify-center mx-auto mb-8 font-serif text-2xl relative z-10 group-hover:bg-[#1D5536] group-hover:text-[#F9F8F6] transition-colors duration-500">
+                <div className="w-16 h-16 bg-[#F9F8F6] border border-[#1D5536] text-[#1D5536] rounded-full flex items-center justify-center mx-auto mb-10 md:mb-8 font-serif text-2xl relative z-10 group-hover:bg-[#1D5536] group-hover:text-[#F9F8F6] transition-colors duration-500">
                   {step.num}
                 </div>
-                <h3 className="font-serif text-2xl text-[#1A1A1A] mb-4">{step.title}</h3>
+                <h3 className="font-serif text-2xl text-[#1A1A1A] mb-6 md:mb-4">{step.title}</h3>
                 <p className="font-light text-gray-600 leading-relaxed text-sm px-4">{step.desc}</p>
               </div>
             ))}
