@@ -90,7 +90,7 @@ export default function Book() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="text-lg text-gray-600 font-light leading-relaxed max-w-xl mx-auto"
               data-testid="text-book-subtitle"
-            >Choose a time</motion.p>
+            >Choose a Time</motion.p>
           </div>
 
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
