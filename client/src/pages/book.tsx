@@ -83,9 +83,7 @@ export default function Book() {
               transition={{ duration: 0.5 }}
               className="font-serif text-4xl md:text-5xl text-[#1A1A1A] mb-4"
               data-testid="text-book-title"
-            >
-              Book Your Longevity Consultation
-            </motion.h1>
+            >Book Your Consultation</motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
