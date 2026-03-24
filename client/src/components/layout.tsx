@@ -30,8 +30,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
   }, [location]);
 
   const navItems = [
-    { label: "The Pillars", href: "#pillars" },
     { label: "How It Works", href: "#how-it-works" },
+    { label: "The Pillars", href: "#pillars" },
     { label: "Speaking & Events", href: "/events" },
     { label: "Testimonials", href: "#testimonials" },
     { label: "FAQ", href: "/faq" },
