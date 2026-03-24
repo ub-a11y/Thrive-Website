@@ -7,5 +7,8 @@ export const modules: ModuleMap = {
   "./components/mockups/hero-designs/EditorialDeepened.tsx": () => import("../components/mockups/hero-designs/EditorialDeepened.tsx"),
   "./components/mockups/hero-designs/EditorialTightened.tsx": () => import("../components/mockups/hero-designs/EditorialTightened.tsx"),
   "./components/mockups/hero-designs/Prestige.tsx": () => import("../components/mockups/hero-designs/Prestige.tsx"),
-  "./components/mockups/hero-designs/Sovereign.tsx": () => import("../components/mockups/hero-designs/Sovereign.tsx")
+  "./components/mockups/hero-designs/Sovereign.tsx": () => import("../components/mockups/hero-designs/Sovereign.tsx"),
+  "./components/mockups/hero-mobile/OptionA.tsx": () => import("../components/mockups/hero-mobile/OptionA.tsx"),
+  "./components/mockups/hero-mobile/OptionB.tsx": () => import("../components/mockups/hero-mobile/OptionB.tsx"),
+  "./components/mockups/hero-mobile/OptionC.tsx": () => import("../components/mockups/hero-mobile/OptionC.tsx")
 };
