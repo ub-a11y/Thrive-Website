@@ -1132,7 +1132,7 @@ export default function Home() {
             </motion.div>
 
             <motion.div
-              className="lg:col-span-5 relative mt-12 lg:mt-0"
+              className="lg:col-span-5 relative mt-6 lg:mt-0"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
