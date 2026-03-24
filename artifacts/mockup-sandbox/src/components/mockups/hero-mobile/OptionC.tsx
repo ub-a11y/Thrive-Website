@@ -82,6 +82,17 @@ export default function OptionC() {
               </motion.div>
             </motion.div>
           </motion.div>
+
+          <div className="hidden md:block mt-8">
+            <div className="relative aspect-[4/5] w-full max-w-sm mx-auto overflow-hidden shadow-2xl bg-gray-100">
+              <img
+                src="/__mockup/images/editorial-hero.webp"
+                alt="Luxury Medical Consultation Space"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-[#1D5536]/10 mix-blend-multiply"></div>
+            </div>
+          </div>
         </div>
       </section>
     </div>
