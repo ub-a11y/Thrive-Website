@@ -59,15 +59,11 @@ export default function Landing() {
       {/* MINIMAL TOP BAR */}
       <nav className="sticky top-0 z-50 bg-[#F9F8F6]/95 backdrop-blur-md py-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
         <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
-          <div className="flex items-center gap-3 md:gap-5">
-            <img src="/__mockup/images/fitnessgenes-logo.jpg" alt="FitnessGenes" className="h-8 md:h-10 w-auto object-contain" />
-            <span className="text-gray-300 font-light text-lg select-none">×</span>
-            <div className="flex items-center gap-1.5">
-              <img src="/__mockup/images/thrive-logo.webp" alt="" className="h-8 md:h-10 w-auto object-contain" />
-              <span className="font-['Cormorant_Garamond'] text-base md:text-lg tracking-widest uppercase text-[#1D5536] hidden sm:inline">
-                Thrive Doctor
-              </span>
-            </div>
+          <div className="flex items-center gap-1.5">
+            <img src="/__mockup/images/thrive-logo.webp" alt="Thrive Doctor" className="h-8 md:h-10 w-auto object-contain" />
+            <span className="font-['Cormorant_Garamond'] text-base md:text-lg tracking-widest uppercase text-[#1D5536] hidden sm:inline">
+              Thrive Doctor
+            </span>
           </div>
           <span className="px-5 py-2.5 bg-[#1D5536] text-[#F9F8F6] font-['Montserrat'] text-[9px] md:text-[10px] uppercase tracking-[0.2em] cursor-pointer hover:bg-[#163f28] transition-colors">
             Book Now

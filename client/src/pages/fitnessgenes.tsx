@@ -134,15 +134,11 @@ export default function FitnessGenes() {
       {/* MINIMAL TOP BAR */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[#F9F8F6]/95 backdrop-blur-md py-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)]" role="navigation" aria-label="Page navigation">
         <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
-          <div className="flex items-center gap-3 md:gap-5" data-testid="fg-co-brand-logos">
-            <SafeImage src={fgLogo} alt="FitnessGenes" className="h-8 md:h-10 w-auto object-contain" />
-            <span className="text-gray-300 font-light text-lg select-none">×</span>
-            <div className="flex items-center gap-1.5">
-              <SafeImage src={logoImg} alt="" className="h-8 md:h-10 w-auto object-contain" aria-hidden="true" />
-              <span className="font-serif text-base md:text-lg tracking-widest uppercase text-[#1D5536] hidden sm:inline">
-                Thrive Doctor
-              </span>
-            </div>
+          <div className="flex items-center gap-1.5" data-testid="fg-nav-logo">
+            <SafeImage src={logoImg} alt="Thrive Doctor" className="h-8 md:h-10 w-auto object-contain" />
+            <span className="font-serif text-base md:text-lg tracking-widest uppercase text-[#1D5536] hidden sm:inline">
+              Thrive Doctor
+            </span>
           </div>
           <a
             href="#booking"
