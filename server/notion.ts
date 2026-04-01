@@ -1,5 +1,5 @@
 import { ReplitConnectors } from '@replit/connectors-sdk';
-import type { ConsultationRequest, AssessmentSubmission, NewsletterSubscriber } from '@shared/schema';
+import type { ConsultationRequest, AssessmentSubmission, NewsletterSubscriber, LongevityAssessment } from '@shared/schema';
 
 async function notionCreatePage(properties: Record<string, any>, databaseId: string): Promise<void> {
   const connectors = new ReplitConnectors();
@@ -121,6 +121,90 @@ export async function createAssessmentPage(data: AssessmentSubmission): Promise<
     properties['Doctor Notes'] = {
       rich_text: [{ text: { content: data.doctorNotes.substring(0, 2000) } }],
     };
+  }
+
+  await notionCreatePage(properties, dbId);
+}
+
+export async function createLongevityPage(data: LongevityAssessment): Promise<void> {
+  const dbId = process.env.NOTION_LONGEVITY_DB_ID;
+  if (!dbId) {
+    console.warn('NOTION_LONGEVITY_DB_ID not set, skipping Notion sync');
+    return;
+  }
+
+  const properties: Record<string, any> = {
+    'Name': {
+      title: [{ text: { content: data.fullName } }],
+    },
+    'Phone': {
+      phone_number: data.phone,
+    },
+    'Date of Birth': {
+      rich_text: [{ text: { content: data.dateOfBirth } }],
+    },
+    'Chronic Illnesses': {
+      select: { name: data.chronicIllnesses },
+    },
+    'Current Medications': {
+      select: { name: data.currentMedications },
+    },
+    'Daily Diet': {
+      rich_text: [{ text: { content: data.dailyDiet.substring(0, 2000) } }],
+    },
+    'Main Goals': {
+      rich_text: [{ text: { content: data.mainGoals.substring(0, 2000) } }],
+    },
+    'Consent Given': {
+      select: { name: data.consentGiven },
+    },
+    'Submitted': {
+      date: { start: new Date(data.createdAt).toISOString() },
+    },
+  };
+
+  const optionalSelects: [string, string | null][] = [
+    ['Surgeries/Hospital Stays', data.surgeriesHospitalStays],
+    ['Known Allergies', data.knownAllergies],
+    ['Family Illnesses', data.familyIllnesses],
+    ['Sleep Hours', data.sleepHours],
+    ['Feeling Depressed', data.feelingDepressed],
+    ['Low Interest', data.feelingLowInterest],
+    ['Anxiety/Stress', data.anxietyStress],
+    ['Smokes Tobacco', data.smokesTobacco],
+    ['Alcohol Consumption', data.alcoholConsumption],
+    ['Recreational Drugs', data.recreationalDrugs],
+    ['Health Satisfaction', data.healthSatisfaction],
+    ['Accessibility Needs', data.accessibilityNeeds],
+  ];
+
+  for (const [key, val] of optionalSelects) {
+    if (val) {
+      properties[key] = { select: { name: val } };
+    }
+  }
+
+  const optionalTexts: [string, string | null | undefined][] = [
+    ['Chronic Illnesses Details', data.chronicIllnessesDetails],
+    ['Surgeries Details', data.surgeriesDetails],
+    ['Medications Details', data.medicationsDetails],
+    ['Allergies Details', data.allergiesDetails],
+    ['Family Illnesses Details', data.familyIllnessesDetails],
+    ['Weekly Activity', data.weeklyActivity],
+    ['Daily Routine', data.dailyRoutine],
+    ['Anxiety Details', data.anxietyDetails],
+    ['Recreational Drugs Details', data.recreationalDrugsDetails],
+    ['Past Programmes', data.pastProgrammes],
+    ['Accessibility Details', data.accessibilityDetails],
+    ['Anything Else', data.anythingElse],
+  ];
+
+  for (const [key, val] of optionalTexts) {
+    if (val) {
+      properties[key] = {
+        rich_text: [{ text: { content: val.substring(0, 2000) } }],
+      };
+    }
   }
 
   await notionCreatePage(properties, dbId);

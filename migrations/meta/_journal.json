@@ -8,6 +8,20 @@
       "when": 1773601972881,
       "tag": "0000_far_invisible_woman",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1775032523509,
+      "tag": "0001_steady_bulldozer",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1775032689131,
+      "tag": "0002_condemned_black_cat",
+      "breakpoints": true
     }
   ]
 }

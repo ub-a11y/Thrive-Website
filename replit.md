@@ -54,6 +54,13 @@ The frontend follows a component-based architecture with pages in `client/src/pa
 - **API**: POST `/api/assessments` saves to `assessment_submissions` table
 - **All "Start Assessment" buttons** on home page link to `/assessment` via wouter `<Link>`
 
+### Longevity Assessment (longevity-assessment.tsx)
+- **Route**: `/longevity-assessment` — private page (not linked from nav/header/footer), accessible only via direct URL
+- **21 questions** across 7 step sections: Contact Info, Medical History, Lifestyle & Routine, Mental Fitness, Substance Use, Additional + Consent, Closing
+- **Features**: Same UX as `/assessment` — progress bar, animated step transitions (Framer Motion), conditional follow-up fields with smooth reveal, client-side + server-side validation
+- **API**: POST `/api/longevity-assessments` saves to `longevity_assessments` table, syncs to Notion via `NOTION_LONGEVITY_DB_ID` env var
+- **Intro text**: "Your responses will be reviewed by a doctor, not support staff. Please set aside at least 10–20 minutes…"
+
 ### Page Sections (home.tsx)
 1. Hero with oversized serif typography + two CTAs (Initial Consultation primary + Begin Assessment secondary) + floating testimonial card + "One dedicated doctor. Total clarity." tagline
 2. Trusted By social proof (Goldman Sachs, McKinsey, Google, NHS, BBC) — greyscale/desaturated style

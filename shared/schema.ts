@@ -101,3 +101,57 @@ export const insertAssessmentSchema = createInsertSchema(assessmentSubmissions, 
 
 export type InsertAssessment = z.infer<typeof insertAssessmentSchema>;
 export type AssessmentSubmission = typeof assessmentSubmissions.$inferSelect;
+
+export const longevityAssessments = pgTable("longevity_assessments", {
+  id: serial("id").primaryKey(),
+  fullName: text("full_name").notNull(),
+  phone: text("phone").notNull(),
+  dateOfBirth: text("date_of_birth").notNull(),
+  chronicIllnesses: text("chronic_illnesses").notNull(),
+  chronicIllnessesDetails: text("chronic_illnesses_details"),
+  surgeriesHospitalStays: text("surgeries_hospital_stays"),
+  surgeriesDetails: text("surgeries_details"),
+  currentMedications: text("current_medications").notNull(),
+  medicationsDetails: text("medications_details"),
+  knownAllergies: text("known_allergies"),
+  allergiesDetails: text("allergies_details"),
+  familyIllnesses: text("family_illnesses"),
+  familyIllnessesDetails: text("family_illnesses_details"),
+  dailyDiet: text("daily_diet").notNull(),
+  weeklyActivity: text("weekly_activity"),
+  dailyRoutine: text("daily_routine"),
+  sleepHours: text("sleep_hours"),
+  feelingDepressed: text("feeling_depressed"),
+  feelingLowInterest: text("feeling_low_interest"),
+  anxietyStress: text("anxiety_stress"),
+  anxietyDetails: text("anxiety_details"),
+  smokesTobacco: text("smokes_tobacco"),
+  alcoholConsumption: text("alcohol_consumption"),
+  recreationalDrugs: text("recreational_drugs"),
+  recreationalDrugsDetails: text("recreational_drugs_details"),
+  mainGoals: text("main_goals").notNull(),
+  pastProgrammes: text("past_programmes"),
+  healthSatisfaction: text("health_satisfaction"),
+  consentGiven: text("consent_given").notNull(),
+  accessibilityNeeds: text("accessibility_needs"),
+  accessibilityDetails: text("accessibility_details"),
+  anythingElse: text("anything_else"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertLongevityAssessmentSchema = createInsertSchema(longevityAssessments, {
+  fullName: z.string().min(1, "Full name is required"),
+  phone: z.string().min(1, "Phone number is required"),
+  dateOfBirth: z.string().min(1, "Date of birth is required"),
+  chronicIllnesses: z.string().min(1, "This field is required"),
+  currentMedications: z.string().min(1, "This field is required"),
+  dailyDiet: z.string().min(1, "This field is required"),
+  mainGoals: z.string().min(1, "This field is required"),
+  consentGiven: z.string().min(1, "Consent is required"),
+}).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertLongevityAssessment = z.infer<typeof insertLongevityAssessmentSchema>;
+export type LongevityAssessment = typeof longevityAssessments.$inferSelect;
