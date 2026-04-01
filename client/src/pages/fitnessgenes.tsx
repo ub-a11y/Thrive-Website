@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
@@ -118,10 +118,23 @@ function scrollToBooking(e: React.MouseEvent) {
 
 export default function FitnessGenes() {
   const [calendlyReady, setCalendlyReady] = useState(false);
+  const [showCoBrand, setShowCoBrand] = useState(false);
+  const heroBrandRef = useRef<HTMLDivElement>(null);
   const handleReady = useCallback(() => setCalendlyReady(true), []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    const el = heroBrandRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowCoBrand(!entry.isIntersecting),
+      { threshold: 0, rootMargin: "-64px 0px 0px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -134,11 +147,31 @@ export default function FitnessGenes() {
       {/* MINIMAL TOP BAR */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[#F9F8F6]/95 backdrop-blur-md py-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)]" role="navigation" aria-label="Page navigation">
         <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
-          <div className="flex items-center gap-1.5" data-testid="fg-nav-logo">
-            <SafeImage src={logoImg} alt="Thrive Doctor" className="h-8 md:h-10 w-auto object-contain" />
-            <span className="font-serif text-base md:text-lg tracking-widest uppercase text-[#1D5536] hidden sm:inline">
-              Thrive Doctor
-            </span>
+          <div className="relative h-10 flex items-center" data-testid="fg-nav-logo">
+            <div
+              className={`flex items-center gap-1.5 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                showCoBrand ? "opacity-0 scale-95 pointer-events-none absolute" : "opacity-100 scale-100"
+              }`}
+            >
+              <SafeImage src={logoImg} alt="Thrive Doctor" className="h-8 md:h-10 w-auto object-contain" />
+              <span className="font-serif text-base md:text-lg tracking-widest uppercase text-[#1D5536] hidden sm:inline">
+                Thrive Doctor
+              </span>
+            </div>
+            <div
+              className={`flex items-center gap-2.5 md:gap-4 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                showCoBrand ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none absolute"
+              }`}
+            >
+              <SafeImage src={fgLogo} alt="FitnessGenes" className="h-7 md:h-9 w-auto object-contain" />
+              <span className="text-gray-300 font-light text-base select-none">×</span>
+              <div className="flex items-center gap-1.5">
+                <SafeImage src={logoImg} alt="" className="h-7 md:h-9 w-auto object-contain" aria-hidden="true" />
+                <span className="font-serif text-sm md:text-base tracking-widest uppercase text-[#1D5536] hidden sm:inline">
+                  Thrive Doctor
+                </span>
+              </div>
+            </div>
           </div>
           <a
             href="#booking"
@@ -156,7 +189,7 @@ export default function FitnessGenes() {
         <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-6" data-testid="section-fg-hero">
           <div className="container mx-auto max-w-3xl text-center">
             <motion.div initial="hidden" animate="visible" variants={stagger}>
-              <motion.div variants={fadeIn} className="flex items-center justify-center gap-3 md:gap-5 mb-10">
+              <motion.div ref={heroBrandRef} variants={fadeIn} className="flex items-center justify-center gap-3 md:gap-5 mb-10">
                 <SafeImage src={fgLogo} alt="FitnessGenes" className="h-10 md:h-14 w-auto object-contain" />
                 <span className="text-gray-300 font-light text-2xl select-none">×</span>
                 <div className="flex items-center gap-2">
