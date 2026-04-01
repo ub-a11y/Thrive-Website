@@ -14,6 +14,7 @@ const Terms = lazy(() => import("@/pages/terms"));
 const Complaints = lazy(() => import("@/pages/complaints"));
 const Events = lazy(() => import("@/pages/events"));
 const Book = lazy(() => import("@/pages/book"));
+const FitnessGenes = lazy(() => import("@/pages/fitnessgenes"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 function Router() {
@@ -28,6 +29,7 @@ function Router() {
         <Route path="/terms" component={Terms} />
         <Route path="/complaints" component={Complaints} />
         <Route path="/events" component={Events} />
+        <Route path="/fitnessgenes" component={FitnessGenes} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>

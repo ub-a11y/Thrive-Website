@@ -67,6 +67,14 @@ The frontend follows a component-based architecture with pages in `client/src/pa
 10. WhatsApp floating button (bottom-right, green, placeholder URL)
 11. Sticky "Initial Consultation" button appears in navbar when scrolled past hero
 
+### FitnessGenes Landing Page (/fitnessgenes)
+- Private co-branded landing page for FitnessGenes partnership — not linked from navbar or footer
+- Single-column conversion page: hero with co-branded logos (FitnessGenes × Thrive Doctor), offer block, 6 content sections, embedded Calendly booking, FAQ
+- Calendly URL: `calendly.com/thrivedoctor/fitnessgenes` (separate from main consultation)
+- Price: £60 for 30-minute Genetic Review Consultation (credited towards further programmes)
+- Uses its own minimal layout (slim top bar + minimal footer) — no full site navbar
+- FitnessGenes logo: `attached_assets/fitness_genes_logo_1775031194281.jpg` imported via `@assets/`
+
 ### FAQ Page (/faq)
 - Dedicated page with all 11 FAQ questions (including homepage ones)
 - Registered in router at `/faq`
