@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useMemo } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowLeft, CheckCircle, Loader2, Stethoscope } from "lucide-react";
@@ -249,6 +249,172 @@ function TextInput({ label, name, value, onChange, error, placeholder, type = "t
         data-testid={`input-${name}`}
       />
       {error && <p className="text-xs text-red-500 mt-1" role="alert">{error}</p>}
+    </div>
+  );
+}
+
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+function getDaysInMonth(month: number, year: number): number {
+  if (!month) return 31;
+  if (!year) {
+    if (month === 2) return 29;
+    return new Date(2000, month, 0).getDate();
+  }
+  return new Date(year, month, 0).getDate();
+}
+
+function DateOfBirthInput({ value, onChange, error, required = true }: {
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  error?: string;
+  required?: boolean;
+}) {
+  const parsed = useMemo(() => {
+    if (!value) return { day: "", month: "", year: "" };
+    const parts = value.split("-");
+    if (parts.length === 3) {
+      return { year: parts[0], month: String(parseInt(parts[1], 10)), day: String(parseInt(parts[2], 10)) };
+    }
+    return { day: "", month: "", year: "" };
+  }, [value]);
+
+  const [day, setDay] = useState(parsed.day);
+  const [month, setMonth] = useState(parsed.month);
+  const [year, setYear] = useState(parsed.year);
+
+  useEffect(() => {
+    setDay(parsed.day);
+    setMonth(parsed.month);
+    setYear(parsed.year);
+  }, [parsed.day, parsed.month, parsed.year]);
+
+  const maxDays = useMemo(() => getDaysInMonth(Number(month), Number(year)), [month, year]);
+
+  useEffect(() => {
+    if (day && Number(day) > maxDays) {
+      setDay(String(maxDays));
+    }
+  }, [maxDays, day]);
+
+  const emitChange = useCallback((d: string, m: string, y: string) => {
+    let dateStr = "";
+    if (d && m && y) {
+      dateStr = `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+    }
+    const syntheticEvent = {
+      target: { name: "dateOfBirth", value: dateStr },
+    } as React.ChangeEvent<HTMLInputElement>;
+    onChange(syntheticEvent);
+  }, [onChange]);
+
+  const handleDayChange = useCallback((e: React.ChangeEvent<HTMLSelectElement>) => {
+    const newDay = e.target.value;
+    setDay(newDay);
+    emitChange(newDay, month, year);
+  }, [month, year, emitChange]);
+
+  const handleMonthChange = useCallback((e: React.ChangeEvent<HTMLSelectElement>) => {
+    const newMonth = e.target.value;
+    setMonth(newMonth);
+    const newMaxDays = getDaysInMonth(Number(newMonth), Number(year));
+    const adjustedDay = day && Number(day) > newMaxDays ? String(newMaxDays) : day;
+    if (adjustedDay !== day) setDay(adjustedDay);
+    emitChange(adjustedDay, newMonth, year);
+  }, [day, year, emitChange]);
+
+  const handleYearChange = useCallback((e: React.ChangeEvent<HTMLSelectElement>) => {
+    const newYear = e.target.value;
+    setYear(newYear);
+    const newMaxDays = getDaysInMonth(Number(month), Number(newYear));
+    const adjustedDay = day && Number(day) > newMaxDays ? String(newMaxDays) : day;
+    if (adjustedDay !== day) setDay(adjustedDay);
+    emitChange(adjustedDay, month, newYear);
+  }, [day, month, emitChange]);
+
+  const selectBaseClass = `w-full border-b py-3 focus:outline-none transition-colors duration-300 bg-transparent text-sm appearance-none cursor-pointer`;
+  const selectErrorClass = error ? "border-red-400" : "border-gray-200";
+  const selectFocusClass = "focus:border-[#1D5536]";
+
+  const years = useMemo(() => {
+    const arr = [];
+    for (let y = 2010; y >= 1920; y--) arr.push(y);
+    return arr;
+  }, []);
+
+  const days = useMemo(() => {
+    const arr = [];
+    for (let d = 1; d <= maxDays; d++) arr.push(d);
+    return arr;
+  }, [maxDays]);
+
+  const errorId = error ? "dob-error" : undefined;
+
+  return (
+    <div className="space-y-2">
+      <label id="dob-label" className="block text-xs font-heading font-bold uppercase tracking-[0.15em] text-[#1A1A1A]/60">
+        Date of birth {required && <span className="text-[#C9A96E]">*</span>}
+      </label>
+      <div className="grid grid-cols-3 gap-3 sm:gap-4" role="group" aria-labelledby="dob-label">
+        <div className="relative">
+          <select
+            aria-label="Day"
+            aria-describedby={errorId}
+            value={day}
+            onChange={handleDayChange}
+            className={`${selectBaseClass} ${selectErrorClass} ${selectFocusClass} ${!day ? "text-gray-300" : "text-[#1A1A1A]"}`}
+            data-testid="select-dob-day"
+          >
+            <option value="" disabled>Day</option>
+            {days.map((d) => (
+              <option key={d} value={String(d)}>{d}</option>
+            ))}
+          </select>
+          <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-[#1A1A1A]/30">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </div>
+        </div>
+        <div className="relative">
+          <select
+            aria-label="Month"
+            aria-describedby={errorId}
+            value={month}
+            onChange={handleMonthChange}
+            className={`${selectBaseClass} ${selectErrorClass} ${selectFocusClass} ${!month ? "text-gray-300" : "text-[#1A1A1A]"}`}
+            data-testid="select-dob-month"
+          >
+            <option value="" disabled>Month</option>
+            {MONTHS.map((m, i) => (
+              <option key={m} value={String(i + 1)}>{m}</option>
+            ))}
+          </select>
+          <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-[#1A1A1A]/30">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </div>
+        </div>
+        <div className="relative">
+          <select
+            aria-label="Year"
+            aria-describedby={errorId}
+            value={year}
+            onChange={handleYearChange}
+            className={`${selectBaseClass} ${selectErrorClass} ${selectFocusClass} ${!year ? "text-gray-300" : "text-[#1A1A1A]"}`}
+            data-testid="select-dob-year"
+          >
+            <option value="" disabled>Year</option>
+            {years.map((y) => (
+              <option key={y} value={String(y)}>{y}</option>
+            ))}
+          </select>
+          <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-[#1A1A1A]/30">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+      {error && <p id="dob-error" className="text-xs text-red-500 mt-1" role="alert" data-testid="error-dob">{error}</p>}
     </div>
   );
 }
@@ -631,7 +797,7 @@ function StepContact({ data, errors, onChange }: StepProps) {
     <div className="space-y-8">
       <TextInput label="Full name" name="fullName" value={data.fullName} onChange={onChange!} error={errors.fullName} placeholder="Jane Smith" />
       <TextInput label="Phone number" name="phone" value={data.phone} onChange={onChange!} error={errors.phone} placeholder="+44 20 1234 5678" type="tel" />
-      <TextInput label="Date of birth" name="dateOfBirth" value={data.dateOfBirth} onChange={onChange!} error={errors.dateOfBirth} type="date" />
+      <DateOfBirthInput value={data.dateOfBirth} onChange={onChange!} error={errors.dateOfBirth} />
     </div>
   );
 }
