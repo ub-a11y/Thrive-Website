@@ -58,7 +58,7 @@ The frontend follows a component-based architecture with pages in `client/src/pa
 - **Route**: `/longevity-assessment` — private page (not linked from nav/header/footer), accessible only via direct URL
 - **21 questions** across 7 step sections: Contact Info, Medical History, Lifestyle & Routine, Mental Fitness, Substance Use, Additional + Consent, Closing
 - **Features**: Same UX as `/assessment` — progress bar, animated step transitions (Framer Motion), conditional follow-up fields with smooth reveal, client-side + server-side validation
-- **API**: POST `/api/longevity-assessments` saves to `longevity_assessments` table, syncs to Notion database "21 Q Health Assessment" via `NOTION_LONGEVITY_DB_ID` env var (DB ID: `335f33a4-c51c-8114-8321-c90e1b32b6a6`)
+- **API**: POST `/api/longevity-assessments` saves to `longevity_assessments` table, syncs to Notion database "21 Q Health Assessment" via `NOTION_LONGEVITY_DB_ID` env var (DB ID: `335f33a4-c51c-81c8-a2f6-e5f6e72eb735`)
 - **Intro text**: "Your responses will be reviewed by a doctor, not support staff. Please set aside at least 10–20 minutes…"
 
 ### Page Sections (home.tsx)
