@@ -1,0 +1,324 @@
+1. STRATEGIC BRIEF FOR WEBDEV
+Purpose of the page
+This is a co-branded landing page for FitnessGenes clients.
+The page should be designed to:
+convert warm FitnessGenes traffic into a £60 paid consultation 
+feel like a natural next step after receiving a FitnessGenes report 
+position Thrive Doctor as a doctor-led interpretation and action layer 
+make FitnessGenes look stronger, not weaker 
+Key positioning
+This page must not imply that FitnessGenes is insufficient, confusing, or generic.
+It must communicate:
+FitnessGenes gives valuable personalised insight 
+this consultation helps clients get more value from that insight 
+the role of Thrive Doctor is to help clients understand: 
+what matters most 
+what to prioritise 
+what to do next 
+Tone
+premium 
+calm 
+medically credible 
+clear 
+not salesy 
+not hypey 
+not “biohacker” 
+not coach-like 
+Think:
+Harley Street 
+high-end medical concierge 
+Apple-level clarity 
+partner-safe 
+
+2. PRIMARY CONVERSION GOAL
+Main CTA
+Book a 30-Minute Genetic Review Consultation - £60
+Secondary conversion objective
+None.
+This page should have one main conversion path only: Book consultation
+Do not add:
+newsletter signup 
+lead magnet 
+contact form 
+multiple competing CTAs 
+
+3. PAGE STRUCTURE
+Recommended page sections in order
+1. Hero section
+FitnessGenes logo + Thrive Doctor logo 
+headline 
+subheadline 
+offer block 
+CTA button 
+2. “A powerful starting point” section
+brief partner-safe bridge reinforcing FitnessGenes value 
+3. “This is ideal if” section
+skimmable bullets 
+high conversion section 
+4. “What you’ll get” section
+concise benefit bullets 
+5. “Why this is useful” section
+short explanatory section 
+reinforces action + prioritisation 
+6. “If you want deeper support” section
+optional next-step framing 
+no hard sell 
+7. Final CTA section
+restate offer 
+CTA button 
+8. FAQ
+short, simple, high-trust 
+
+4. FINAL PAGE COPY
+HERO
+Top co-brand line
+FITNESSGENES × THRIVE DOCTOR
+Headline
+You’ve done the test. Now turn your results into clear, doctor-led action.
+Subheadline
+Your FitnessGenes report provides valuable insight into how your body may respond to training, nutrition, recovery, and long-term health strategies.
+This consultation helps you get more value from those insights by understanding what matters most, what to prioritise, and what to do next.
+
+OFFER BLOCK
+Title
+30-Minute Genetic Review Consultation - £60
+Intro line
+Your longevity doctor will:
+Bullets
+review your FitnessGenes report ahead of your consultation 
+explain the findings most relevant to you 
+help you identify your highest-priority next steps 
+send you a short written summary afterwards 
+Pricing reassurance
+£60 credited towards any further Thrive Doctor assessment or programme, should you choose to continue.
+CTA
+[Book Your Consultation]
+
+SECTION 2
+Heading
+A powerful starting point
+Copy
+FitnessGenes gives you a highly personalised view of your genetic tendencies.
+This consultation helps translate that insight into clear, practical next steps - so you can act on your results with confidence.
+
+SECTION 3
+Heading
+This is ideal if:
+Bullets
+you’ve completed a FitnessGenes report and want help interpreting it properly 
+you’re unsure which findings matter most 
+you want to know what to prioritise first 
+you’d like a doctor to explain how to act on your results 
+you want help translating your results into clear, personalised next steps 
+
+SECTION 4
+Heading
+What you’ll get
+Intro
+In your consultation, you will:
+Bullets
+understand what your results may mean for your long-term health and performance 
+identify your highest-priority areas to focus on now 
+learn which training, nutrition, and recovery strategies are most relevant to you 
+receive clear, personalised recommendations you can apply in real life 
+ask questions about your report, risks, and next steps 
+receive a short written summary afterwards 
+
+SECTION 5
+Heading
+Why this is useful
+Copy
+Genetics show tendencies - not destiny.
+Your report highlights important tendencies - this consultation helps you understand how to act on them.
+This consultation helps you understand:
+what is most relevant to you 
+what deserves action first 
+what is lower priority 
+and what to do next in real life 
+The goal is not more information - it’s clearer decisions.
+
+SECTION 6
+Heading
+If you want deeper support
+Copy
+For some people, this consultation provides enough clarity to move forward confidently.
+If appropriate, your doctor may also outline optional next steps such as:
+deeper metabolic assessment 
+continuous glucose monitoring 
+cardiovascular or VO₂ max testing 
+more structured, doctor-led support 
+There is no obligation to continue beyond the consultation.
+The purpose of the session is clarity.
+
+FINAL CTA SECTION
+Heading
+Book your consultation
+Copy
+Turn your FitnessGenes report into clear, personalised action.
+Offer
+30-Minute Genetic Review Consultation - £60
+Your doctor will review your report ahead of time and help you understand what matters most and what to do next.
+£60 credited towards any further Thrive Doctor assessment or programme, should you choose to continue.
+CTA
+[Book Your Consultation]
+
+FAQ
+Do I need to send my report in advance?
+No. If you book using the same name and email address you used for FitnessGenes, your doctor will retrieve your report and review it ahead of your consultation.
+Is this just someone reading the report back to me?
+No. The consultation is designed to help you understand what is most relevant, what to prioritise, and what practical next steps make sense for you.
+Is this suitable even if I already feel healthy and active?
+Yes. Many people book because they want help deciding what matters most and how to use their results intelligently.
+Will I be pushed into a programme?
+No. The purpose of the consultation is clarity. If further support would be helpful, your doctor can outline options - but only if they are genuinely relevant to you.
+Is the £60 credited if I continue?
+Yes. If you go on to any further Thrive Doctor assessment or programme, your £60 consultation fee is credited.
+
+5. DESIGN INSTRUCTIONS FOR WEBDEV
+Overall feel
+The page should feel:
+premium 
+light 
+calm 
+high-trust 
+uncluttered 
+Avoid:
+busy layouts 
+too many icons 
+aggressive gradients 
+loud marketing-style sections 
+Layout
+single-column, conversion-focused landing page 
+no top navigation if possible 
+if nav exists, minimal only 
+no footer clutter 
+Width / spacing
+generous whitespace 
+readable line length 
+skimmable sections 
+section spacing should feel luxurious, not cramped 
+Typography
+Use existing Thrive Doctor typography system.
+General hierarchy:
+strong serif or refined display style for main headline if already part of brand 
+clean sans serif for body copy 
+body text should be very readable, not too small 
+Colour palette
+Stick to Thrive Doctor palette:
+dark/forest green 
+muted gold 
+white/off-white background 
+subtle grey for secondary text 
+FitnessGenes branding should be present but not dominate.
+
+6. CO-BRANDING INSTRUCTIONS
+Logo placement
+At top of hero:
+FitnessGenes logo on left 
+Thrive Doctor logo on right 
+simple “×” or “partnered with” feel between them 
+Keep it elegant and understated.
+Important
+The page should not feel like:
+Thrive Doctor hijacking the relationship 
+a separate unrelated offer 
+It should feel like:
+a partner extension 
+a trusted next step 
+
+7. CTA / BOOKING INSTRUCTIONS
+Primary CTA text
+Use: Book Your Consultation
+Alternative acceptable: Book Your Genetic Review Consultation
+Button style
+Thrive Doctor green primary button 
+clear hover state 
+no unnecessary secondary buttons 
+CTA placement
+CTA button should appear:
+in hero 
+in final CTA section 
+That is enough.
+
+8. CALENDLY / BOOKING FLOW
+Recommendation
+If possible, this should go to a dedicated booking flow or embedded Calendly specifically for this offer.
+Booking page title
+FitnessGenes Genetic Review Consultation
+Booking description
+Use something like:
+A 30-minute consultation with a longevity doctor to review your FitnessGenes report, identify your highest-priority findings, and guide your next steps.
+Your report will be reviewed ahead of time, and a short written summary will be provided afterwards.
+£60 credited towards any further Thrive Doctor assessment or programme, should you choose to continue.
+
+9. CONVERSION NOTES FOR WEBDEV
+Important UX principles
+make the page highly scannable 
+bullets should be easy to read on mobile 
+CTA must be visible without friction 
+no distracting animation 
+mobile version should be very clean 
+Mobile
+This page will likely be opened from email on mobile.
+So:
+headline should stack cleanly 
+offer block should appear early 
+logos should not take too much space 
+FAQ should be collapsible if possible 
+no unnecessary image-heavy sections 
+Images
+This page does not need a big lifestyle hero image.
+Priority is:
+clarity 
+co-brand trust 
+conversion 
+If any visual is used, keep it subtle and non-distracting.
+
+10. WHAT TO AVOID
+Do not use wording that implies:
+FitnessGenes is confusing 
+the report is incomplete 
+the report is generic 
+Thrive Doctor is correcting FitnessGenes 
+Avoid phrases like:
+“your report is only useful if…” 
+“generic advice” 
+“you still need someone to explain it” 
+“what FitnessGenes doesn’t tell you” 
+These may hurt partner approval.
+
+11. WHAT MAKES THE CEO HAPPY
+The page should signal:
+1. FitnessGenes is valuable
+Use language like:
+valuable insight 
+highly personalised view 
+powerful starting point 
+2. This improves client outcomes
+The page should imply:
+clients naturally want help acting on results 
+this helps them get more value from the report 
+3. This is complementary, not competitive
+The page should feel like:
+interpretation 
+prioritisation 
+next steps 
+Not:
+replacement 
+rival service 
+critique of their product 
+
+12. OPTIONAL SMALL TRUST LINE
+If you want a small reassurance line near hero or CTA, use:
+Doctor-led interpretation. Clear priorities. Actionable next steps.
+That works well.
+
+13. IDEAL META TITLE / META DESCRIPTION
+Meta title
+FitnessGenes × Thrive Doctor | Genetic Review Consultation
+Meta description
+Turn your FitnessGenes report into clear, doctor-led action. Book a 30-minute Genetic Review Consultation with a longevity doctor for £60.
+
+14. FINAL NOTES TO WEBDEV
+You can paste this to them:
+Please build this as a clean, high-converting co-branded landing page for warm FitnessGenes traffic. The page should feel premium, medically credible, and partner-safe. It should reinforce the value of FitnessGenes while positioning Thrive Doctor as the doctor-led interpretation and next-step layer. No extra navigation, no competing CTAs, and no heavy imagery. Mobile performance and clarity are more important than decorative design.
