@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
@@ -6,7 +6,7 @@ import { PageHead } from "@/components/page-head";
 import { CalendlyEmbed } from "@/components/calendly-embed";
 import { SafeImage } from "@/components/safe-image";
 import logoImg from "@assets/naked_logo_optimized.webp";
-import fgLogo from "@assets/fitness_genes_logo_1775031194281.jpg";
+const fgLogo = "/images/fitnessgenes-logo.jpg";
 
 const CALENDLY_FG_URL = "https://calendly.com/thrivedoctor/fitnessgenes";
 
@@ -127,7 +127,7 @@ export default function FitnessGenes() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F9F8F6] text-[#1A1A1A] selection:bg-[#1D5536] selection:text-[#F9F8F6]">
       <PageHead
-        title="FitnessGenes × Thrive Doctor — Genetic Review Consultation"
+        title="FitnessGenes × Thrive Doctor | Genetic Review Consultation"
         description="Turn your FitnessGenes report into clear, doctor-led action. Book a 30-minute Genetic Review Consultation with a longevity doctor for £60."
       />
 
@@ -370,6 +370,17 @@ export default function FitnessGenes() {
                 <p className="text-gray-500 text-sm font-light italic">
                   £60 credited towards any further Thrive Doctor assessment or programme, should you choose to continue.
                 </p>
+              </motion.div>
+              <motion.div variants={fadeIn}>
+                <a
+                  href="#booking"
+                  onClick={scrollToBooking}
+                  className="group inline-flex items-center gap-3 px-10 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#163f28] transition-colors focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
+                  data-testid="button-fg-final-cta"
+                >
+                  Book Your Consultation
+                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </a>
               </motion.div>
             </motion.div>
 

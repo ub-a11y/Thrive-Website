@@ -7,7 +7,7 @@ interface PageHeadProps {
 }
 
 export function PageHead({ title, description, jsonLd }: PageHeadProps) {
-  const fullTitle = title === "Thrive Doctor | Doctor-led Longevity Medicine"
+  const fullTitle = (title === "Thrive Doctor | Doctor-led Longevity Medicine" || title.includes("| Thrive Doctor") || title.includes("| "))
     ? title
     : `${title} | Thrive Doctor`;
 
