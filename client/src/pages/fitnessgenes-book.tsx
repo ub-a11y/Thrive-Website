@@ -22,8 +22,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import fitnessGenesLogo from "@assets/fitness_genes_logo_1775241750481.jpg";
-import thriveDocLogo from "@assets/round_logo_w_text_1775242431912.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -298,13 +296,13 @@ export default function Home() {
         >
           <div className="flex items-center gap-2 sm:gap-4 min-w-0 shrink">
             <img
-              src={fitnessGenesLogo}
+              src="/images/fitnessgenes-logo.jpg"
               alt="FitnessGenes"
               className="w-auto object-contain shrink-0 h-8 sm:h-11"
             />
             <div className="w-px bg-border shrink-0 h-6 sm:h-8" />
             <img
-              src={thriveDocLogo}
+              src="/images/thrive-doctor-logo.png"
               alt="Thrive Doctor"
               className="w-auto object-contain shrink-0 h-7 sm:h-9"
             />
@@ -710,7 +708,7 @@ export default function Home() {
         <div className="container mx-auto flex flex-col items-center gap-4">
           <div className="flex items-center gap-5 flex-wrap justify-center">
             <img
-              src={fitnessGenesLogo}
+              src="/images/fitnessgenes-logo.jpg"
               alt="FitnessGenes"
               className="w-auto object-contain opacity-80"
               style={{ height: "36px" }}
@@ -719,7 +717,7 @@ export default function Home() {
               in partnership with
             </span>
             <img
-              src={thriveDocLogo}
+              src="/images/thrive-doctor-logo.png"
               alt="Thrive Doctor"
               className="w-auto object-contain opacity-80"
               style={{ height: "44px" }}
