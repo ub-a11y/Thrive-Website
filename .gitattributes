@@ -3,3 +3,5 @@ attached_assets/OLYMPIAN_TESTIMONIAL__1773496064940.mp4 filter=lfs diff=lfs merg
 client/public/OLYMPIAN_TESTIMONIAL.mp4 filter=lfs diff=lfs merge=lfs -text
 client/public/RUSSELL_TESTIMONIAL.mp4 filter=lfs diff=lfs merge=lfs -text
 client/public/JACKIE_TESTIMONIAL.mp4 filter=lfs diff=lfs merge=lfs -text
+attached_assets/Fitness-Genes-Landing-Page_1776710208647.zip filter=lfs diff=lfs merge=lfs -text
+client/public/Fitness-Genes-Landing-Page.zip filter=lfs diff=lfs merge=lfs -text
