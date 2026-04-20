@@ -1,271 +1,730 @@
-import { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
-import { PageHead } from "@/components/page-head";
-import { CalendlyEmbed } from "@/components/calendly-embed";
-import { SafeImage } from "@/components/safe-image";
-import logoImg from "@assets/naked_logo_optimized.webp";
+import {
+  CheckCircle2,
+  Dna,
+  Target,
+  FlaskConical,
+  Stethoscope,
+  BookOpen,
+  MessageCircle,
+  Shield,
+  ClipboardCheck,
+  Search,
+  ListOrdered,
+  UserCheck,
+  Compass,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import fitnessGenesLogo from "@assets/fitness_genes_logo_1775241750481.jpg";
+import thriveDocLogo from "@assets/round_logo_w_text_1775242431912.png";
 
-const fgLogo = "/images/fitnessgenes-logo.jpg";
-const CALENDLY_FG_URL = "https://calendly.com/thrivedoctor/fitnessgenes";
-
-const fadeIn = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  visible: (i: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: "easeOut", delay: i * 0.08 },
+  }),
 };
 
-const stagger = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
-};
+// Animated icon wrapper — continuous float + spring hover
+function AnimatedIcon({
+  children,
+  delay = 0,
+  restAnim = "float",
+  style,
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  restAnim?: "float" | "pulse" | "breathe";
+  style?: React.CSSProperties;
+}) {
+  const floatKF = { y: [0, -7, 0] };
+  const pulseKF = { scale: [1, 1.1, 1] };
+  const breatheKF = { scale: [1, 1.13, 1], opacity: [1, 0.82, 1] };
 
-function CalendarSkeleton() {
+  const kf =
+    restAnim === "pulse"
+      ? pulseKF
+      : restAnim === "breathe"
+        ? breatheKF
+        : floatKF;
+
   return (
-    <div className="absolute inset-0 flex flex-col p-6 md:p-8 bg-[#F9F8F6]" aria-hidden="true">
-      <div className="flex items-center justify-between mb-6">
-        <div className="h-5 w-32 bg-gray-200/60 rounded animate-pulse" />
-        <div className="flex gap-2">
-          <div className="h-8 w-8 bg-gray-200/60 rounded animate-pulse" />
-          <div className="h-8 w-8 bg-gray-200/60 rounded animate-pulse" />
-        </div>
-      </div>
-      <div className="grid grid-cols-7 gap-1 mb-3">
-        {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
-          <div key={i} className="h-8 flex items-center justify-center">
-            <span className="text-xs text-gray-300 font-medium">{d}</span>
-          </div>
-        ))}
-      </div>
-      <div className="grid grid-cols-7 gap-1">
-        {Array.from({ length: 35 }).map((_, i) => (
-          <div key={i} className="flex items-center justify-center">
-            <div
-              className={`h-9 w-9 rounded-full animate-pulse ${
-                i % 7 === 0 || i === 4 || i === 12 || i === 18 || i === 25
-                  ? "bg-[#1D5536]/10"
-                  : "bg-gray-200/40"
-              }`}
-              style={{ animationDelay: `${i * 30}ms` }}
-            />
-          </div>
-        ))}
-      </div>
-      <div className="mt-6 flex items-center justify-center gap-2 text-gray-400">
-        <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
-          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
-          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-        </svg>
-        <span className="text-sm font-light">Loading available times…</span>
-      </div>
-    </div>
+    <motion.div
+      className="w-11 h-11 flex items-center justify-center text-primary shrink-0"
+      animate={kf}
+      transition={{
+        duration: restAnim === "pulse" ? 2.8 : 3.5,
+        repeat: Infinity,
+        ease: "easeInOut",
+        delay,
+      }}
+      whileHover={{
+        scale: 1.22,
+        y: restAnim === "float" ? -6 : 0,
+        rotate: -8,
+        transition: { type: "spring", stiffness: 380, damping: 14 },
+      }}
+      style={{
+        background:
+          "linear-gradient(135deg, rgba(56,152,236,0.13) 0%, rgba(9,177,248,0.08) 100%)",
+        borderRadius: "10px",
+        cursor: "default",
+        ...style,
+      }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
-function scrollToBooking(e: React.MouseEvent) {
-  e.preventDefault();
-  const el = document.getElementById("booking");
-  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-}
+// Realistic diagonal DNA double helix with proper z-ordering
+function RealisticDnaBackground() {
+  const W = 1200,
+    H = 420;
+  const nTurns = 2.5;
+  const period = 330;
+  const amp = 100;
+  const cy = H / 2;
+  const helixW = nTurns * period;
+  const sx = (W - helixW) / 2;
+  const N = 320;
 
-export default function FitnessGenesBook() {
-  const [calendlyReady, setCalendlyReady] = useState(false);
-  const handleReady = useCallback(() => setCalendlyReady(true), []);
+  const getY = (i: number, strand: 0 | 1): number => {
+    const t = i / N;
+    const theta = t * nTurns * 2 * Math.PI + (strand === 1 ? Math.PI : 0);
+    return cy + amp * Math.sin(theta);
+  };
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  const getX = (i: number): number => sx + (i / N) * helixW;
+
+  // Build full strand path strings
+  const strandPath = (strand: 0 | 1): string => {
+    const pts: string[] = [];
+    for (let i = 0; i <= N; i++) {
+      const x = getX(i);
+      const y = getY(i, strand);
+      pts.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    return pts.join(" ");
+  };
+
+  // Rungs: connect strands at regular intervals
+  const nRungs = Math.round(nTurns * 9);
+  const rungs = Array.from({ length: nRungs + 1 }, (_, ri) => {
+    const t = ri / nRungs;
+    const idx = Math.round(t * N);
+    const x = getX(idx);
+    const y1 = getY(idx, 0);
+    const y2 = getY(idx, 1);
+    const theta = t * nTurns * 2 * Math.PI;
+    const cosAbs = Math.abs(Math.cos(theta));
+    return { x, y1, y2, cosAbs, t, theta };
+  });
+
+  // Segment-based z-ordering: split into half-period segments
+  const halfN = Math.floor(N / (nTurns * 2));
+  const totalHalves = Math.ceil(nTurns * 2) + 1;
+  const elements: React.ReactNode[] = [];
+
+  for (let seg = 0; seg < totalHalves; seg++) {
+    const startIdx = seg * halfN;
+    const endIdx = Math.min((seg + 1) * halfN + 1, N);
+    const midIdx = Math.round((startIdx + endIdx) / 2);
+    const theta_mid = (midIdx / N) * nTurns * 2 * Math.PI;
+    // When sin > 0, strand 0 is "above" (in front visually)
+    const s0Front = Math.sin(theta_mid) >= 0;
+
+    const segPath = (strand: 0 | 1): string => {
+      const pts: string[] = [];
+      for (let i = startIdx; i <= endIdx; i++) {
+        const x = getX(i);
+        const y = getY(i, strand);
+        pts.push(
+          `${i === startIdx ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`,
+        );
+      }
+      return pts.join(" ");
+    };
+
+    const segRungs = rungs.filter((r) => {
+      const idx = Math.round(r.t * N);
+      return idx >= startIdx && idx <= endIdx;
+    });
+
+    const p0 = (
+      <path
+        key={`s0-${seg}`}
+        d={segPath(0)}
+        stroke="white"
+        strokeWidth="5"
+        fill="none"
+        strokeLinecap="round"
+        opacity={s0Front ? 0.78 : 0.28}
+      />
+    );
+    const p1 = (
+      <path
+        key={`s1-${seg}`}
+        d={segPath(1)}
+        stroke="white"
+        strokeWidth="5"
+        fill="none"
+        strokeLinecap="round"
+        opacity={s0Front ? 0.28 : 0.78}
+      />
+    );
+    const rungEls = segRungs.map((r, ri) => (
+      <line
+        key={`rung-${seg}-${ri}`}
+        x1={r.x}
+        y1={r.y1}
+        x2={r.x}
+        y2={r.y2}
+        stroke="white"
+        strokeWidth="3"
+        strokeLinecap="round"
+        opacity={r.cosAbs * 0.32}
+      />
+    ));
+
+    if (s0Front) {
+      elements.push(p1, ...rungEls, p0);
+    } else {
+      elements.push(p0, ...rungEls, p1);
+    }
+  }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F8F6] text-[#1A1A1A] selection:bg-[#1D5536] selection:text-[#F9F8F6]">
-      <PageHead
-        title="FitnessGenes × Thrive Doctor | 30-Minute Genetic Review"
-        description="You've done the test. Now turn your results into a clear, doctor-led plan. Book a £75 30-Minute Genetic Review Consultation with a longevity doctor."
-      />
+    <svg
+      width="100%"
+      height="100%"
+      viewBox={`0 0 ${W} ${H}`}
+      preserveAspectRatio="xMidYMid slice"
+      className="pointer-events-none"
+      style={{
+        transform: "rotate(-38deg) scale(1.65)",
+        transformOrigin: "center",
+      }}
+    >
+      {elements}
+    </svg>
+  );
+}
 
-      {/* CO-BRANDED HEADER */}
-      <header
-        className="fixed top-0 left-0 right-0 z-50 bg-[#F9F8F6]/95 backdrop-blur-md py-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)]"
-        role="banner"
-      >
-        <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
-          <div className="flex items-center gap-2.5 md:gap-4" data-testid="header-cobrand">
-            <SafeImage
-              src={fgLogo}
+export default function Home() {
+  const calendlyRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://assets.calendly.com/assets/external/widget.js";
+    script.async = true;
+    document.body.appendChild(script);
+    return () => {
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
+    };
+  }, []);
+
+  const scrollToBook = (e: React.MouseEvent) => {
+    e.preventDefault();
+    calendlyRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const idealIfItems = [
+    {
+      icon: <ClipboardCheck className="w-4 h-4" />,
+      text: "You've completed a FitnessGenes report and want help interpreting it properly",
+      restAnim: "float" as const,
+    },
+    {
+      icon: <Search className="w-4 h-4" />,
+      text: "You're unsure which findings matter most",
+      restAnim: "pulse" as const,
+    },
+    {
+      icon: <ListOrdered className="w-4 h-4" />,
+      text: "You want a doctor to help you turn your results into clear, personalised action",
+      restAnim: "float" as const,
+    },
+
+  ];
+
+  const consultationCards = [
+
+    {
+      icon: <Stethoscope className="w-5 h-5" />,
+      title: "Focused Discussion",
+      desc: "A dedicated space to ask questions and focus on what is most relevant to your goals, health, and next steps.",
+      restAnim: "float" as const,
+    },
+    {
+      icon: <Target className="w-5 h-5" />,
+      title: "Clear Priorities",
+      desc: "Identify your highest-priority areas to focus on right now.",
+      restAnim: "pulse" as const,
+    },
+    {
+      icon: <FlaskConical className="w-5 h-5" />,
+      title: "Targeted Strategies",
+      desc: "Learn which training, nutrition, and recovery strategies are most relevant to you.",
+      restAnim: "breathe" as const,
+    },
+    {
+      icon: <BookOpen className="w-5 h-5" />,
+      title: "Written Summary",
+      desc: "Receive a short written summary from your doctor to refer back to.",
+      restAnim: "pulse" as const,
+    },
+
+  ];
+
+  return (
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/92 backdrop-blur-md border-b border-border">
+        <div
+          className="container mx-auto px-4 sm:px-6 flex items-center justify-between gap-3"
+          style={{ height: "72px" }}
+        >
+          <div className="flex items-center gap-2 sm:gap-4 min-w-0 shrink">
+            <img
+              src={fitnessGenesLogo}
               alt="FitnessGenes"
-              className="h-7 md:h-9 w-auto object-contain"
+              className="w-auto object-contain shrink-0 h-8 sm:h-11"
             />
-            <span className="text-gray-300 font-light text-base select-none">×</span>
-            <div className="flex items-center gap-1.5">
-              <SafeImage
-                src={logoImg}
-                alt=""
-                className="h-7 md:h-9 w-auto object-contain"
-                aria-hidden="true"
-              />
-              <span className="font-serif text-sm md:text-base tracking-widest uppercase text-[#1D5536] hidden sm:inline">
-                Thrive Doctor
-              </span>
-            </div>
+            <div className="w-px bg-border shrink-0 h-6 sm:h-8" />
+            <img
+              src={thriveDocLogo}
+              alt="Thrive Doctor"
+              className="w-auto object-contain shrink-0 h-7 sm:h-9"
+            />
           </div>
-          <a
-            href="#booking"
-            onClick={scrollToBooking}
-            className="px-5 py-2.5 bg-[#1D5536] text-[#F9F8F6] font-heading text-[9px] md:text-[10px] uppercase tracking-[0.2em] hover:bg-[#163f28] transition-colors focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
-            data-testid="button-header-book"
+          <Button
+            onClick={scrollToBook}
+            variant="default"
+            className="px-3 sm:px-6 font-semibold text-xs sm:text-sm shrink-0 whitespace-nowrap"
+            style={{ borderRadius: "4px" }}
           >
             Book Consultation
-          </a>
+          </Button>
         </div>
-      </header>
-
-      <main className="flex-grow">
-        {/* HERO + OFFER */}
-        <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-6" data-testid="section-hero">
-          <div className="container mx-auto max-w-3xl text-center">
-            <motion.div initial="hidden" animate="visible" variants={stagger}>
+      </nav>
+      <main style={{ paddingTop: "72px" }}>
+        {/* Hero */}
+        <section className="relative px-4 sm:px-6 pt-14 sm:pt-20 pb-16 sm:pb-24 lg:pt-32 lg:pb-36 overflow-hidden">
+          <div className="absolute inset-0 z-0">
+            <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/85 to-white/60 z-10" />
+            <img
+              src="/images/hero-clinic.png"
+              alt="Premium medical clinic"
+              className="w-full h-full object-cover object-center opacity-35"
+            />
+          </div>
+          <div className="container mx-auto relative z-10">
+            <div className="max-w-3xl">
               <motion.h1
-                variants={fadeIn}
-                className="font-serif text-4xl md:text-5xl lg:text-[56px] leading-tight tracking-[-0.01em] text-[#1D5536] mb-6"
-                data-testid="text-hero-title"
-              >
-                You've done the test. Now turn your results into a clear, doctor-led plan.
-              </motion.h1>
-
+                initial="hidden"
+                animate="visible"
+                variants={fadeUp}
+                className="text-4xl md:text-6xl lg:text-7xl mb-5 sm:mb-6 text-foreground font-semibold"
+              >You've done the test. Now turn your results into a clear, doctor-led plan.</motion.h1>
               <motion.p
-                variants={fadeIn}
-                className="text-lg text-gray-600 font-light leading-relaxed max-w-2xl mx-auto mb-12"
-                data-testid="text-hero-subtitle"
-              >
-                Your FitnessGenes report gives valuable insight. Now turn it into action.
-              </motion.p>
+                initial="hidden"
+                animate="visible"
+                custom={1}
+                variants={fadeUp}
+                className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-4 sm:mb-5 max-w-xl"
+              >Your FitnessGenes report gives valuable insight. Now turn it into action.</motion.p>
 
-              {/* OFFER CARD */}
+              {/* CTA Card */}
               <motion.div
-                variants={fadeIn}
-                className="bg-white border border-gray-100 shadow-sm p-8 md:p-10 max-w-lg mx-auto text-left mb-10"
-                data-testid="offer-card"
+                initial="hidden"
+                animate="visible"
+                custom={2}
+                variants={fadeUp}
+                className="bg-white/90 backdrop-blur-sm border border-border max-w-sm w-full"
+                style={{
+                  borderRadius: "10px",
+                  boxShadow: "0 2px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.05)",
+                  padding: "18px 22px 20px"
+                }}
               >
-                <h2
-                  className="font-serif text-2xl text-[#1A1A1A] mb-2"
-                  data-testid="text-offer-title"
-                >
-                  30-Minute Genetic Review with a Doctor — £75
-                </h2>
-                <p
-                  className="text-gray-500 text-sm font-light"
-                  data-testid="text-offer-subtitle"
-                >
-                  Fully credited towards any further assessment or programme.
+                <div className="max-w-xs mx-auto">
+                {/* Consultation info */}
+                <div className="mb-4">
+                  <div className="text-sm text-muted-foreground flex flex-col">
+                    <span className="font-semibold text-foreground block leading-snug">
+                      30-Minute Genetic Review with a Doctor for £75
+                    </span>
+                    <span className="mt-0.5"> Fully credited towards any further assessment or programme</span>
+                  </div>
+                </div>
+
+                {/* Divider */}
+                <div className="border-t border-border/50 mb-4" />
+
+                {/* Your doctor will bullets */}
+                <p className="text-xs font-bold text-foreground mb-3 tracking-wider">
+                  Your doctor will
                 </p>
-                <div className="w-10 h-px bg-[#C9A96E] my-6" />
-                <p className="text-gray-500 text-xs font-heading uppercase tracking-[0.2em] mb-4">
-                  Your doctor will:
-                </p>
-                <ul className="space-y-3 mb-2" data-testid="list-offer-bullets">
+                <div className="grid grid-cols-1 gap-2 mb-5">
                   {[
                     "Review your report ahead of consultation",
                     "Explain findings most relevant to you",
                     "Identify highest-priority next steps",
                   ].map((item, i) => (
-                    <li
-                      key={i}
-                      className="flex gap-3 text-gray-700 text-[15px] font-light leading-relaxed"
-                      data-testid={`item-offer-bullet-${i}`}
-                    >
-                      <Check
-                        size={18}
-                        className="text-[#1D5536] flex-shrink-0 mt-0.5"
-                        strokeWidth={2}
-                      />
-                      <span>{item}</span>
-                    </li>
+                    <div key={i} className="flex items-start gap-2.5">
+                      <motion.div
+                        whileHover={{
+                          scale: 1.25,
+                          rotate: -10,
+                          transition: { type: "spring", stiffness: 380, damping: 14 },
+                        }}
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                      </motion.div>
+                      <span className="text-sm text-muted-foreground leading-tight">{item}</span>
+                    </div>
                   ))}
-                </ul>
-              </motion.div>
-
-              <motion.div variants={fadeIn}>
-                <a
-                  href="#booking"
-                  onClick={scrollToBooking}
-                  className="group inline-flex items-center gap-3 px-10 py-4 bg-[#1D5536] text-[#F9F8F6] font-heading text-[11px] uppercase tracking-[0.2em] hover:bg-[#163f28] transition-colors focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
-                  data-testid="button-hero-cta"
+                  </div>
+                </div>
+                <div className="pl-2">
+                {/* Button */}
+                <Button
+                  onClick={scrollToBook}
+                  size="lg"
+                  className="h-12 text-base w-[85%] sm:w-auto font-semibold px-6 mt-4 self-start mx-auto sm:mx-0"
+                  style={{ borderRadius: "5px" }}
                 >
                   Book Your Consultation
-                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                </a>
+                </Button>
+                  </div>
               </motion.div>
-
-              <motion.p
-                variants={fadeIn}
-                className="mt-6 text-sm text-gray-400 font-light"
-                data-testid="text-hero-footnote"
-              >
-                Doctor-led interpretation. Clear priorities. Actionable next steps.
-              </motion.p>
-            </motion.div>
+            </div>
           </div>
         </section>
 
-        {/* BOOKING / CALENDLY */}
-        <section
-          id="booking"
-          className="py-16 md:py-24 px-6 bg-white"
-          data-testid="section-booking"
-        >
-          <div className="container mx-auto max-w-3xl">
+        {/* Ideal If */}
+        <section className="py-24 bg-card px-6 border-y border-border">
+          <div className="container mx-auto max-w-5xl">
             <motion.div
-              className="text-center mb-10"
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, margin: "-60px" }}
-              variants={stagger}
+              viewport={{ once: true, amount: 0.3 }}
+              variants={fadeUp}
+              className="text-center mb-16"
             >
-              <motion.h2
-                variants={fadeIn}
-                className="font-serif text-3xl md:text-4xl text-[#1D5536] mb-4"
-                data-testid="text-booking-title"
-              >
-                Book your consultation
-              </motion.h2>
-              <motion.p
-                variants={fadeIn}
-                className="text-lg text-gray-600 font-light leading-relaxed max-w-xl mx-auto"
-                data-testid="text-booking-subtitle"
-              >
-                Choose a time that suits you. Your doctor will review your FitnessGenes report ahead of the call.
-              </motion.p>
-            </motion.div>
+              <h2 className="text-3xl md:text-4xl mb-4">Doctor interpretation. Actionable next steps.</h2>
 
-            <div className="relative" data-testid="calendly-embed-wrapper">
-              {!calendlyReady && <CalendarSkeleton />}
-              <div
-                className="calendly-clip-wrapper transition-opacity duration-500"
-                style={{ opacity: calendlyReady ? 1 : 0 }}
+            </motion.div>
+            <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+              <div className="order-2 md:order-1 space-y-6">
+                <h3 className="text-2xl mb-4">This is ideal if:</h3>
+                <ul className="space-y-3">
+                  {idealIfItems.map((item, i) => (
+                    <motion.li
+                      key={i}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true, amount: 0.2 }}
+                      custom={i}
+                      variants={fadeUp}
+                      className="flex items-start gap-4 bg-white p-4 border-l-4 border-l-primary border border-border"
+                      style={{
+                        borderRadius: "5px",
+                        boxShadow: "0 2px 8px rgba(56,152,236,0.06)",
+                      }}
+                    >
+                      <AnimatedIcon delay={i * 0.3} restAnim={item.restAnim}>
+                        {item.icon}
+                      </AnimatedIcon>
+                      <span className="text-foreground text-sm font-medium leading-snug self-center">
+                        {item.text}
+                      </span>
+                    </motion.li>
+                  ))}
+                </ul>
+              </div>
+              <motion.div
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.3 }}
+                variants={fadeUp}
+                className="order-1 md:order-2 overflow-hidden shadow-2xl relative aspect-[4/5]"
+                style={{ borderRadius: "8px" }}
               >
-                <CalendlyEmbed url={CALENDLY_FG_URL} onReady={handleReady} />
+                <img
+                  src="/images/doctor-review.png"
+                  alt="Doctor reviewing reports"
+                  className="w-full h-full object-cover"
+                />
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* What You'll Get */}
+        <section className="py-24 px-6 bg-background">
+          <div className="container mx-auto max-w-6xl">
+            <div className="flex flex-col md:flex-row gap-12 lg:gap-24">
+              <motion.div
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.3 }}
+                variants={fadeUp}
+                className="md:w-1/3"
+              >
+                <h2 className="text-3xl md:text-4xl mb-6 sticky top-32">What you'll get in your 30-minute video consultation</h2>
+              </motion.div>
+              <div className="md:w-2/3 grid sm:grid-cols-2 gap-6">
+                {consultationCards.map((feature, i) => (
+                  <motion.div
+                    key={i}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.2 }}
+                    custom={i % 2}
+                    variants={fadeUp}
+                    className="bg-white p-7 border border-border"
+                    style={{
+                      borderRadius: "8px",
+                      boxShadow:
+                        "0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04)",
+                      borderTop: "3px solid #3898EC",
+                    }}
+                  >
+                    <AnimatedIcon
+                      delay={i * 0.25}
+                      restAnim={feature.restAnim}
+                      style={{ marginBottom: "20px" }}
+                    >
+                      {feature.icon}
+                    </AnimatedIcon>
+                    <h4 className="text-base mb-2 text-foreground">
+                      {feature.title}
+                    </h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {feature.desc}
+                    </p>
+                  </motion.div>
+                ))}
               </div>
             </div>
           </div>
         </section>
-      </main>
 
-      {/* MINIMAL FOOTER */}
-      <footer className="py-10 bg-[#163f28] px-6 text-[#F9F8F6]" role="contentinfo">
-        <div className="container mx-auto max-w-3xl flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="flex items-center gap-2" data-testid="footer-brand">
-            <SafeImage
-              src={logoImg}
-              alt=""
-              className="h-8 w-8 object-contain"
-              aria-hidden="true"
-            />
-            <span className="font-serif text-base uppercase tracking-widest text-[#F9F8F6]">
-              Thrive Doctor
-            </span>
+        {/* Philosophy — Realistic diagonal DNA helix */}
+        <section className="py-32 px-6 bg-primary text-primary-foreground text-center relative overflow-hidden">
+          <div className="absolute inset-0 z-0 opacity-[0.2]">
+            <RealisticDnaBackground />
           </div>
-          <p className="text-xs text-[#F9F8F6]/60 font-heading" data-testid="text-footer-copyright">
-            &copy; 2026 Thrive Doctor. All rights reserved.
-          </p>
+          <div className="container mx-auto max-w-3xl relative z-10">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.3 }}
+              variants={fadeUp}
+            >
+              <h2 className="text-3xl md:text-5xl mb-8 leading-tight">Genetics show tendencies - 
+              not destiny.</h2>
+
+
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Next Steps */}
+        <section className="py-24 px-6 bg-card border-b border-border">
+          <div className="container mx-auto max-w-4xl">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={fadeUp}
+              className="bg-white p-8 md:p-12 border border-border"
+              style={{
+                borderRadius: "8px",
+                boxShadow: "0 4px 24px rgba(0,0,0,0.06)",
+              }}
+            >
+              <h2 className="text-2xl md:text-3xl mb-6">
+                If further support would be helpful
+              </h2>
+              <p className="text-muted-foreground mb-8 text-lg">
+                For many people, this consultation provides enough clarity to move forward confidently. If further support would be helpful, your doctor may outline relevant next steps.
+              </p>
+              <div className="grid sm:grid-cols-2 gap-4 mb-8">
+                {[
+                  "Deeper metabolic assessment",
+                  "Continuous glucose monitoring",
+                  "Cardiovascular or VO₂ max testing",
+                  "Structured, doctor-led support",
+                ].map((item, i) => (
+                  <div
+                    key={i}
+                    className="flex items-center gap-3 p-4 bg-card border border-border"
+                    style={{
+                      borderRadius: "6px",
+                      boxShadow: "0 1px 3px rgba(0,0,0,0.04)",
+                    }}
+                  >
+                    <div className="w-2 h-2 rounded-full bg-primary shrink-0" />
+                    <span className="text-sm font-medium">{item}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="bg-primary/5 p-6" style={{ borderRadius: "6px" }}>
+                <div className="flex items-start gap-3">
+                  <motion.div
+                    whileHover={{
+                      scale: 1.2,
+                      rotate: -8,
+                      transition: {
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 14,
+                      },
+                    }}
+                  >
+                    <Shield className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                  </motion.div>
+                  <div>
+                    <p className="text-sm font-medium text-foreground">
+                      £75 credited towards any
+                      further assessment or programme, if you choose to continue.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="py-24 px-6 bg-background">
+          <div className="container mx-auto max-w-3xl">
+            <motion.h2
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.3 }}
+              variants={fadeUp}
+              className="text-3xl md:text-4xl mb-12 text-center"
+            >
+              Frequently Asked Questions
+            </motion.h2>
+            <Accordion type="single" collapsible className="w-full">
+              {[
+                {
+                  q: "Do I need to send my report in advance?",
+                  a: "No. If you book using the same name and email address you used for FitnessGenes, your doctor will retrieve your report and review it ahead of your consultation.",
+                },
+                {
+                  q: "Will this just repeat what’s already in my report?",
+                  a: "No. The purpose of the consultation is interpretation, prioritisation, and practical next steps - not simply repeating information already in your report.",
+                },
+                {
+                  q: "Is this suitable even if I already feel healthy and active?",
+                  a: "Yes. Many people book because they want help deciding what matters most and how to use their results intelligently.",
+                },
+                {
+                  q: "Is the £75 credited if I continue?",
+                  a: "Yes. If you go on to any further Thrive Doctor assessment or programme, your £75 consultation fee is credited.",
+                },
+              ].map((item, i) => (
+                <motion.div
+                  key={i}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.1 }}
+                  custom={i}
+                  variants={fadeUp}
+                >
+                  <AccordionItem value={`item-${i + 1}`}>
+                    <AccordionTrigger className="text-left font-serif text-base font-bold">
+                      {item.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground text-base">
+                      {item.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                </motion.div>
+              ))}
+            </Accordion>
+          </div>
+        </section>
+
+        {/* Pre-Calendly CTA */}
+        <section className="py-16 px-6 bg-card border-t border-border text-center">
+          <div className="container mx-auto max-w-3xl">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.3 }}
+              variants={fadeUp}
+            >
+              <h2 className="text-3xl md:text-4xl mb-4">
+                Book your doctor-led FitnessGenes review.
+              </h2>
+              <p className="text-muted-foreground text-lg mb-4 max-w-2xl mx-auto">
+                A 30-minute video consultation to give you clear priorities, personalised next steps, and greater confidence in what to do next.
+              </p>
+              <p className="text-sm text-muted-foreground">
+                £75 credited towards any further assessment or programme, if you choose to continue.
+              </p>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Calendly */}
+        <section
+          ref={calendlyRef}
+          id="book"
+          className="px-6 pb-16 bg-background"
+        >
+          <div className="container mx-auto max-w-4xl">
+            <div
+              className="calendly-inline-widget w-full border border-border overflow-hidden"
+              data-url="https://calendly.com/thrivedoctor/fitnessgenes?hide_event_type_details=1&hide_gdpr_banner=1"
+              style={{
+                minWidth: "320px",
+                height: "700px",
+                borderRadius: "8px",
+                boxShadow: "0 4px 24px rgba(0,0,0,0.08)",
+              }}
+            />
+          </div>
+        </section>
+      </main>
+      {/* Footer */}
+      <footer className="py-12 px-6 bg-card border-t border-border text-center text-sm text-muted-foreground">
+        <div className="container mx-auto flex flex-col items-center gap-4">
+          <div className="flex items-center gap-5 flex-wrap justify-center">
+            <img
+              src={fitnessGenesLogo}
+              alt="FitnessGenes"
+              className="w-auto object-contain opacity-80"
+              style={{ height: "36px" }}
+            />
+            <span className="text-xs text-muted-foreground font-medium tracking-widest uppercase">
+              in partnership with
+            </span>
+            <img
+              src={thriveDocLogo}
+              alt="Thrive Doctor"
+              className="w-auto object-contain opacity-80"
+              style={{ height: "44px" }}
+            />
+          </div>
         </div>
       </footer>
     </div>
