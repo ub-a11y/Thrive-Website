@@ -22,6 +22,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import fgOfficeBg from "@assets/FG_Office_1776760832106.png";
+import zoomDoctorConsult from "@assets/Zoom_Doctor_Consult_1776760832119.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -337,11 +339,19 @@ export default function Home() {
         {/* Hero */}
         <section className="relative px-4 sm:px-6 pt-14 sm:pt-20 pb-16 sm:pb-24 lg:pt-32 lg:pb-36 overflow-hidden">
           <div className="absolute inset-0 z-0">
-            <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/85 to-white/60 z-10" />
             <img
-              src="/images/hero-clinic.png"
-              alt="Premium medical clinic"
-              className="w-full h-full object-cover object-center opacity-35"
+              src={fgOfficeBg}
+              alt=""
+              aria-hidden="true"
+              className="w-full h-full object-cover object-center"
+              style={{ opacity: 0.32, filter: "saturate(0.85)" }}
+            />
+            <div
+              className="absolute inset-0 z-10"
+              style={{
+                background:
+                  "linear-gradient(to bottom, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 40%, rgba(255,255,255,0.75) 100%)",
+              }}
             />
           </div>
           <div className="container mx-auto relative z-10">
@@ -478,8 +488,8 @@ export default function Home() {
                 style={{ borderRadius: "8px" }}
               >
                 <img
-                  src="/images/doctor-review.png"
-                  alt="Doctor reviewing reports"
+                  src={zoomDoctorConsult}
+                  alt="Doctor consultation over video call"
                   className="w-full h-full object-cover"
                 />
               </motion.div>
