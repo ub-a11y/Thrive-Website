@@ -1,0 +1,67 @@
+modules = ["nodejs-20", "web", "postgresql-16"]
+run = "npm run dev"
+hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
+
+[nix]
+channel = "stable-24_05"
+
+[[ports]]
+localPort = 5000
+externalPort = 5000
+
+[[ports]]
+localPort = 23636
+externalPort = 80
+
+[[ports]]
+localPort = 23637
+externalPort = 3000
+
+[[ports]]
+localPort = 23638
+externalPort = 3001
+
+[env]
+PORT = "5000"
+
+[deployment]
+deploymentTarget = "autoscale"
+build = ["npm", "run", "build"]
+run = ["node", "./dist/index.cjs"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[agent]
+mockupState = "PNPM_WORKSPACE"
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 120000
+
+[userenv]
+
+[userenv.shared]
+ADMIN_API_KEY = "f22be2ba7e12ccc341085bf89b0d745c2279c32c897c4c34a34e373c27cdb033"
+NOTION_CONSULTATION_DB_ID = "cc28f5f2829143faa310eb99b4eb63a4"
+NOTION_ASSESSMENT_DB_ID = "9fe6e32c6ba848fdb9ef40ce75204380"
+NOTION_NEWSLETTER_DB_ID = "abb171935b8842e5876e005bfba30a7a"
+NOTION_LONGEVITY_DB_ID = "335f33a4-c51c-81ce-a14f-c8120f061519"
