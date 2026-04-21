@@ -1,0 +1,76 @@
+* [32mmain            [m be52847 Initial commit
+  replit-agent    [m c794ee7 Published your App
+  subrepl-0rkos7lp[m c7c92e4 Task #109: Refine hero tagline styling
+  subrepl-0v27n3ty[m d5c7c2a Task #67: Replace Shield icon with Briefcase in "Who We Work Best With" section
+  subrepl-16fh57ym[m b403a78 Task #85: Events page text & content updates
+  subrepl-1c6shdgz[m e3af8ad Fix FitnessGenes logo import for deployment (Task #121)
+  subrepl-1f01fa96[m 34d98f7 Task #52: Update Events section heading text
+  subrepl-2kbl9eih[m 77d2787 Update preview image for sharing on social media platforms
+  subrepl-3n3kxkbw[m 298d5bf Task #60: Overhaul assessment form — new 5-step structure from document
+  subrepl-5rtst10r[m 86101d2 Task #26: Update FAQ section questions on homepage
+  subrepl-5zn6j8qm[m e055bc1 Rearrange homepage content to improve user flow
+  subrepl-6q4sdcm3[m 6c697d3 Remove carousel dot indicators and related state tracking
+  subrepl-6qwdb4el[m f08d107 Update website logos and improve mobile display
+  subrepl-8bhm6mfs[m 6fb2fb6 Task #8: Reorder video testimonials — feature Patient's Longevity Journey first
+  subrepl-8djcqc95[m 1bb1ff8 Task #2: Integrate real assets & UX polish
+  subrepl-8ju2mmsa[m 0a64d3f Task #72: Add arrows & polish reviews carousel
+  subrepl-8ozgcm1o[m 0709d8e Fix booking page Calendly alignment and back button (Task #103)
+  subrepl-8vylmqly[m fa17625 Task #95: Update Book Page Title & Subtitle
+  subrepl-98zapjt6[m 77b86ca Fix 'Who We Work Best With' section copy and design (Task #32)
+  subrepl-9x7max05[m d17edd3 Task #21: Update Five Pillars copy
+  subrepl-bbyh41gd[m 276c5f0 Update website icon and bookmark display for better branding
+  subrepl-bhkfjfgl[m 6b0f274 Fix cross-page hash navigation & point Events link to /events page (Task #69)
+  subrepl-c3hdwg1e[m 607afc0 Task #23: Replace reviews carousel with new content + smooth carousel fix
+  subrepl-cjr8ydy5[m 73aef88 Update confirmation message shown after submitting consultation request
+  subrepl-d7xuq278[m 2e05fb8 Task #110: Increase How It Works spacing on mobile
+  subrepl-du1zqpjd[m 7da988e Task #10: Auto-play main featured video on load
+  subrepl-dvmpj1at[m 8ba9abf Update website visual elements and improve mobile layout responsiveness
+  subrepl-dwox645v[m 01370d8 Task #30: Update hero quote text and attribution
+  subrepl-ea6rpftp[m d8ae5f9 Task #115: 21-Question Longevity Assessment private form page
+  subrepl-ebkr8h4k[m 042d5a1 Task #73: Remove video testimonial dot indicators
+  subrepl-eyxo5101[m d50f302 Task #107: Update Process section copy and add CTA
+  subrepl-f9n0s5pl[m 9e98f88 Fix iOS Safari favicon (Task #102)
+  subrepl-gizrza4z[m 2503dc7 Fix reviews carousel arrow navigation for mobile (Task #75)
+  subrepl-hp3w09ef[m 73bb81d Task #42: Mobile navbar scroll improvements
+  subrepl-ifcapanb[m f202e43 Improve trusted partners logo section appearance and responsiveness
+  subrepl-ihwmxidg[m cf4a05f Task #53: Update navbar with correct page sections
+  subrepl-j5scuhmu[m 236c869 Task #111: Process CTA link to booking page
+  subrepl-jj0b2ay3[m ffbff4e Revert unrelated opengraph.jpg change from task branch
+  subrepl-kjp7e3k8[m 97ae914 Task #25: Flip final CTA hierarchy — Consultation dominant, Assessment secondary
+  subrepl-kwxoumhz[m ee058e3 Task #70: Premium mobile animations for 'Who We Work Best With' cards
+  subrepl-lspw10sj[m 4bdfef1 Task #54: Update WhatsApp contact number
+  subrepl-mjuwv3kz[m c7207b0 Task #98: Replace favicon with Thrive Doctor logo
+  subrepl-nkv5lcwt[m e4224f3 Task #64: Fix assessment database schema sync in production
+  subrepl-o36g3886[m 1fb393c Task #106: Move Five Pillars section after Who We Work With
+  subrepl-odk1uyj6[m 674f5b5 Adjust spacing to center the calendar booking widget visually
+  subrepl-offl52fb[m c32b577 Task #108: Reduce hero CTA button spacing
+  subrepl-oje4g8sh[m c613752 Task #79: Add video progress indicator
+  subrepl-otf5e8fq[m 89db05b Task #90: Show success confirmation in contact form modal before closing
+  subrepl-ouzyls1f[m 76a0cfb Task #7: Premium assessment onboarding flow
+  subrepl-p1644t4v[m 7f3776e Update the website's open graph image to reflect current branding
+  subrepl-p8qlydph[m 72957a9 Add hidden /fitnessgenes-book page (Task #117)
+  subrepl-r026hdgo[m 0d8c6d4 Saved progress at the end of the loop
+  subrepl-r03bcey6[m fda4e0e Add Privacy Policy, Terms of Use & Complaints pages (Task #17)
+  subrepl-rg56nxvj[m 3393e2c UX-driven site redesign with live site alignment (Task #1)
+  subrepl-s8mioy5s[m 65f2428 Task #116: Premium DOB picker for longevity assessment
+  subrepl-salq4qnq[m 2872d83 Task #91: Replace Exclusive Fitness logo with cleaner white-background version
+  subrepl-t22qdg8b[m a3016b9 Fix FAQ spelling (Enquiries) and scroll-to-top
+  subrepl-t5j0pz9k[m 16dcae8 Fix Google Reviews carousel: show 3 full cards with no cutoff on md+ screens
+  subrepl-t91sjez9[m 26dd3f4 Task #65: Premium infinite-loop reviews carousel
+  subrepl-tfitlfdd[m 3b18799 Improve video testimonial carousel display and behavior on all devices
+  subrepl-tixav6f5[m e882dd7 Replace generic icons with a gold diamond accent on homepage cards
+  subrepl-trro91dl[m 8ee6974 Task #38: Swap site logo to naked emblem
+  subrepl-v0nb4s8n[m bad6fa2 Task #12: Premium Calendly embed integration
+  subrepl-v1q647r6[m b199de0 Task #74: Events carousel — infinite loop & smooth drag
+  subrepl-vtocidzd[m 38cb502 Task #43: Change button text to "Send Message"
+  subrepl-vu8icwp7[m 42fcf1a Update booking page content for improved clarity and user engagement
+  subrepl-vyw3z2lp[m 1b664b8 Task #71: Video restart-from-beginning with sound on tap/swipe
+  subrepl-wwp790ch[m 7b0b536 Task #39: Remove inline booking section from homepage
+  subrepl-x12fc521[m 110ed48 Task #68: Change assessment intro icon from Shield to Stethoscope
+  subrepl-xgrk9t4w[m ab44a6a Update Notion integration documentation for clarity
+  subrepl-y0hs9tnu[m 8f8a308 Site-wide performance optimization — videos, images, compression, caching & code splitting
+  subrepl-y95hf4y4[m 30923c8 Task #97: Stop written testimonials auto-scrolling
+  subrepl-yito8dr5[m 611e659 Task #76: Calm card animations — scroll-only motion
+  subrepl-ym2och2i[m 485ba33 Task #35: Update legal pages with correct copy from document
+  subrepl-zja8pw00[m c097593 Task #78: Swap Exclusive Fitness partner logo
+  subrepl-zsz36bhe[m ae53622 Task #48: Format legal pages for readability — bold labels & bullet lists
