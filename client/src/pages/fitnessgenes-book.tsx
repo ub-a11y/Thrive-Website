@@ -287,9 +287,25 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div
+      className="min-h-screen bg-background text-foreground overflow-x-hidden"
+      style={
+        {
+          ["--primary" as any]: "209 78% 57%",
+          ["--primary-foreground" as any]: "0 0% 100%",
+          ["--background" as any]: "0 0% 97%",
+          ["--foreground" as any]: "222 22% 15%",
+          ["--muted-foreground" as any]: "215 10% 43%",
+          ["--border" as any]: "36 32% 79%",
+          ["--card" as any]: "0 0% 97%",
+        } as React.CSSProperties
+      }
+    >
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/92 backdrop-blur-md border-b border-border">
+      <nav
+        className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b"
+        style={{ backgroundColor: "rgba(255,255,255,0.92)", borderBottomColor: "#E4E4E4" }}
+      >
         <div
           className="container mx-auto px-4 sm:px-6 flex items-center justify-between gap-3"
           style={{ height: "72px" }}
@@ -300,7 +316,7 @@ export default function Home() {
               alt="FitnessGenes"
               className="w-auto object-contain shrink-0 h-8 sm:h-11"
             />
-            <div className="w-px bg-border shrink-0 h-6 sm:h-8" />
+            <div className="w-px shrink-0 h-6 sm:h-8" style={{ backgroundColor: "#D9D9D9" }} />
             <img
               src="/images/thrive-doctor-logo.png"
               alt="Thrive Doctor"
@@ -398,14 +414,14 @@ export default function Home() {
                 </div>
                 <div className="pl-2">
                 {/* Button */}
-                <Button
-                  onClick={scrollToBook}
-                  size="lg"
-                  className="h-12 text-base w-[85%] sm:w-auto font-semibold px-6 mt-4 self-start mx-auto sm:mx-0"
-                  style={{ borderRadius: "5px" }}
-                >
-                  Book Your Consultation
-                </Button>
+                  <Button
+                    onClick={scrollToBook}
+                    size="lg"
+                    className="h-12 text-base w-[85%] sm:w-auto font-semibold px-6 mt-4 self-start mx-auto sm:mx-0 text-white border-0"
+                    style={{ borderRadius: "5px", backgroundColor: "#3898EC" }}
+                  >
+                    Book Your Consultation
+                  </Button>
                   </div>
               </motion.div>
             </div>
@@ -522,7 +538,10 @@ export default function Home() {
         </section>
 
         {/* Philosophy — Realistic diagonal DNA helix */}
-        <section className="py-32 px-6 bg-primary text-primary-foreground text-center relative overflow-hidden">
+        <section
+          className="py-32 px-6 text-center relative overflow-hidden"
+          style={{ backgroundColor: "#4A97E2", color: "#FFFFFF" }}
+        >
           <div className="absolute inset-0 z-0 opacity-[0.2]">
             <RealisticDnaBackground />
           </div>
@@ -576,12 +595,18 @@ export default function Home() {
                       boxShadow: "0 1px 3px rgba(0,0,0,0.04)",
                     }}
                   >
-                    <div className="w-2 h-2 rounded-full bg-primary shrink-0" />
+                    <div
+                      className="w-2 h-2 rounded-full shrink-0"
+                      style={{ backgroundColor: "#3898EC" }}
+                    />
                     <span className="text-sm font-medium">{item}</span>
                   </div>
                 ))}
               </div>
-              <div className="bg-primary/5 p-6" style={{ borderRadius: "6px" }}>
+              <div
+                className="p-6"
+                style={{ borderRadius: "6px", backgroundColor: "#EEF5FC" }}
+              >
                 <div className="flex items-start gap-3">
                   <motion.div
                     whileHover={{
@@ -713,7 +738,10 @@ export default function Home() {
               className="w-auto object-contain opacity-80"
               style={{ height: "36px" }}
             />
-            <span className="text-xs text-muted-foreground font-medium tracking-widest uppercase">
+              <span
+                className="text-xs font-medium tracking-widest uppercase"
+                style={{ color: "#7A7A7A" }}
+              >
               in partnership with
             </span>
             <img
