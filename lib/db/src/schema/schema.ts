@@ -1,7 +1,9 @@
 import { sql } from "drizzle-orm";
 import { pgTable, text, varchar, serial, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
-import { z } from "zod/v4";
+// drizzle-zod produces Zod v3 schemas, so the per-field overrides passed to
+// createInsertSchema must also be Zod v3. Do not switch this to "zod/v4".
+import { z } from "zod";
 
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
