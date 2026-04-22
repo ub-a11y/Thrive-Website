@@ -2,6 +2,7 @@ import express, { type Request, Response, NextFunction } from "express";
 import compression from "compression";
 import helmet from "helmet";
 import { registerRoutes } from "./routes/routes";
+import { serveStatic } from "./static";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -34,6 +35,10 @@ app.get("/api/health", (_req, res) => {
 
 (async () => {
   await registerRoutes(app);
+
+  if (!isDev) {
+    serveStatic(app);
+  }
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;

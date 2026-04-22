@@ -14,7 +14,7 @@ export default function Complaints() {
     <Layout>
       <PageHead
         title="Complaints"
-        description="How to make a complaint about Thrive Doctor services. We are committed to resolving concerns fairly and promptly."
+        description="How to make a complaint about Thrive Doctor services. We are committed to resolving all concerns fairly and promptly."
       />
       <section className="pt-32 pb-32 px-6 md:px-12 bg-[#F9F8F6]" data-testid="section-complaints-page">
         <div className="container mx-auto max-w-3xl">
